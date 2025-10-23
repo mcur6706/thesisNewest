@@ -1,0 +1,25 @@
+{
+  "data_directory": "models2",
+  "model_file": "2050_newest_scaled_3p7_75percent.xlsx",
+  "demand_directory": "final demand traces 3",
+  "solar_directory": "Solar Traces Hourly Resolution",
+  "wind_directory": "Wind Traces Hourly Resolution",
+  "trace": {
+    "year": 2050,
+    "month": 7,
+    "day": 1
+  },
+  "planning": {
+    "horizon_days": 32,
+    "rolling_horizon_days": 8,
+    "overlap_days": 1,
+    "voll": 18600,
+    "curtailment_penalty": 600
+  },
+  "network_model": "Nodal",
+  "loss_factor": 0.1, 
+  "reserve_margin": 0,
+  "solver_name": "Gurobi",
+  "mipgap": 0.01,
+  "plot_horizon_days": 3
+}  

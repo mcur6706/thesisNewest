@@ -1,0 +1,1793 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>premast_batch_simple.m</title>
+<meta name="generator" content="MATLAB 24.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2025-10-18">
+<meta name="DC.source" content="compute_premast_metrics.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h1>premast_batch_simple.m</h1>
+<!--introduction-->
+<p>Minimal pre-MAST batch: - Baseline vs every "*_demand_MW_final.csv" in the same state - Runs July of 2024, 2040, 2050 - Prints a compact metrics table to console - Saves ONE PNG per (scenario, year): first-week demand comparison only - Ignores header rows automatically</p>
+<!--/introduction-->
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">=== USER INPUTS ===</a>
+</li>
+<li>
+<a href="#2">=== Find scenario files (same state as baseline) ===</a>
+</li>
+<li>
+<a href="#3">=== Outer loop over years ===</a>
+</li>
+<li>
+<a href="#4">===== helper functions =====</a>
+</li>
+</ul>
+</div>
+<h2 id="1">=== USER INPUTS ===</h2>
+<pre class="codeinput">baselineCsv = <span class="string">'NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv'</span>;
+
+yearsToRun   = [2024 2040 2050];
+monthToRun   = 7;        <span class="comment">% July</span>
+dtH          = 1;        <span class="comment">% hours</span>
+topN         = 100;      <span class="comment">% for "top-N peak avg"</span>
+evStart      = 16;       <span class="comment">% evening ramp window start hour (0..23)</span>
+evHrs        = 3;        <span class="comment">% evening ramp window length (hours)</span>
+weekStartIdx = 160;      <span class="comment">% first-week plot start index within filtered month (1-based)</span>
+</pre>
+<h2 id="2">=== Find scenario files (same state as baseline) ===</h2>
+<pre class="codeinput">tokens = regexp(baselineCsv, <span class="string">'^([A-Z]{2,3})_'</span>, <span class="string">'tokens'</span>, <span class="string">'once'</span>);
+assert(~isempty(tokens), <span class="string">'Could not infer state prefix from baseline filename.'</span>);
+statePrefix = tokens{1}; <span class="comment">% e.g., 'NSW'</span>
+
+allFiles = dir(sprintf(<span class="string">'%s_*_demand_MW_final.csv'</span>, statePrefix));
+allFiles = allFiles(~strcmpi({allFiles.name}, baselineCsv)); <span class="comment">% exclude baseline itself</span>
+
+fprintf(<span class="string">'Found %d scenario files for state %s.\n'</span>, numel(allFiles), statePrefix);
+</pre>
+<pre class="codeoutput">Found 24 scenario files for state NSW.
+</pre>
+<h2 id="3">=== Outer loop over years ===</h2>
+<pre class="codeinput">
+<span class="keyword">for</span> targetYear = yearsToRun
+    targetMonth = monthToRun;
+    outDir = sprintf(<span class="string">'premast_out_%04d-%02d'</span>, targetYear, targetMonth);
+    <span class="keyword">if</span> ~exist(outDir, <span class="string">'dir'</span>), mkdir(outDir); <span class="keyword">end</span>
+
+    fprintf(<span class="string">'\n########## %s vs ALL (%04d-%02d) ##########\n'</span>, baselineCsv, targetYear, targetMonth);
+
+    <span class="comment">% Load baseline (once per year for speed)</span>
+    B = safeReadMatrix(baselineCsv);
+    assert(size(B,2) &gt;= 27, <span class="string">'Baseline CSV must have at least 27 columns (Y,M,D + 24 hours).'</span>);
+    B = B(:,1:27);
+    [b_time_full, b_val_full] = wideToLongMatrix(B);
+    bm = year(b_time_full)==targetYear &amp; month(b_time_full)==targetMonth;
+    b_time_full = b_time_full(bm);
+    b_val_full  = b_val_full(bm);
+
+    <span class="keyword">for</span> k = 1:numel(allFiles)
+        reshapedCsv = allFiles(k).name;
+        fprintf(<span class="string">'\n=== %s vs %s ===\n'</span>, baselineCsv, reshapedCsv);
+
+        <span class="comment">% Load scenario</span>
+        R = safeReadMatrix(reshapedCsv);
+        assert(size(R,2) &gt;= 27, <span class="string">'Reshaped CSV must have at least 27 columns (Y,M,D + 24 hours).'</span>);
+        R = R(:,1:27);
+
+        <span class="comment">% Wide -&gt; long</span>
+        [r_time_full, r_val_full] = wideToLongMatrix(R);
+        rm = year(r_time_full)==targetYear &amp; month(r_time_full)==targetMonth;
+        r_time_full = r_time_full(rm);
+        r_val_full  = r_val_full(rm);
+
+        <span class="comment">% Align times for the month</span>
+        [timeCommon, ia, ib] = intersect(b_time_full, r_time_full);
+        <span class="keyword">if</span> isempty(timeCommon)
+            warning(<span class="string">'No overlapping timestamps in %04d-%02d for %s. Skipping.'</span>, targetYear, targetMonth, reshapedCsv);
+            <span class="keyword">continue</span>
+        <span class="keyword">end</span>
+        Db = b_val_full(ia);   <span class="comment">% baseline</span>
+        Dr = r_val_full(ib);   <span class="comment">% reshaped</span>
+
+        <span class="comment">% --- Metrics ---</span>
+        Mb = traceMetrics(timeCommon, Db, dtH, topN, evStart, evHrs);
+        Mr = traceMetrics(timeCommon, Dr, dtH, topN, evStart, evHrs);
+
+        D = struct();
+        D.peak_reduction_MW          = Mb.peak_MW - Mr.peak_MW;
+        D.load_factor_improvement    = Mr.load_factor - Mb.load_factor;
+        D.shifted_energy_MWh         = 0.5 * sum(abs(Dr - Db), <span class="string">'omitnan'</span>) * dtH; <span class="comment">% L1/2 shift proxy</span>
+        D.ramp_p95_reduction_MWph    = Mb.ramp_p95_MWph - Mr.ramp_p95_MWph;
+        D.ramp_max_reduction_MWph    = Mb.ramp_max_MWph - Mr.ramp_max_MWph;
+        D.evening_3h_ramp_reduction  = Mb.evening_3h_ramp_MW - Mr.evening_3h_ramp_MW;
+        D.topN_peak_avg_reduction_MW = Mb.topN_peak_avg_MW - Mr.topN_peak_avg_MW;
+        D.stddev_reduction_MW        = Mb.stddev_MW - Mr.stddev_MW;
+
+        <span class="comment">% --- Console summary table ---</span>
+        printHeader(sprintf(<span class="string">'Summary: %s (Baseline) vs %s (Reshaped)  [%04d-%02d]'</span>, <span class="keyword">...</span>
+            baselineCsv, reshapedCsv, targetYear, targetMonth));
+        printRow(<span class="string">'Peak (MW)'</span>,            Mb.peak_MW,          Mr.peak_MW,          D.peak_reduction_MW);
+        printRow(<span class="string">'Load factor'</span>,          Mb.load_factor,      Mr.load_factor,      D.load_factor_improvement);
+        printRow(<span class="string">'Top-N peak avg (MW)'</span>,  Mb.topN_peak_avg_MW, Mr.topN_peak_avg_MW, D.topN_peak_avg_reduction_MW);
+        printRow(<span class="string">'Ramp p95 (MW/h)'</span>,      Mb.ramp_p95_MWph,    Mr.ramp_p95_MWph,    D.ramp_p95_reduction_MWph);
+        printRow(<span class="string">'Ramp max (MW/h)'</span>,      Mb.ramp_max_MWph,    Mr.ramp_max_MWph,    D.ramp_max_reduction_MWph);
+        printRow(<span class="string">'Evening 3h ramp (MW)'</span>, Mb.evening_3h_ramp_MW, Mr.evening_3h_ramp_MW, D.evening_3h_ramp_reduction);
+        printRow(<span class="string">'Std dev (MW)'</span>,         Mb.stddev_MW,        Mr.stddev_MW,        D.stddev_reduction_MW);
+        fprintf(<span class="string">'%-24s  %-12s  %-12s  %-12s\n'</span>, <span class="string">'Shifted energy (MWh)'</span>, <span class="string">'-'</span>, <span class="string">'-'</span>, sprintf(<span class="string">'%10.3f'</span>, D.shifted_energy_MWh));
+        fprintf(<span class="string">'%s\n'</span>, repmat(<span class="string">'-'</span>,1,80));
+
+        <span class="comment">% --- First-week comparison PNG only ---</span>
+        [~, baseName] = fileparts(baselineCsv);
+        [~, reshName] = fileparts(reshapedCsv);
+        safeBase = regexprep(baseName, <span class="string">'[^\w\-]'</span>, <span class="string">'_'</span>);
+        safeResh = regexprep(reshName, <span class="string">'[^\w\-]'</span>, <span class="string">'_'</span>);
+
+        weekLen  = 168;
+        startIdx = max(1, floor(weekStartIdx));
+        endIdx   = min(startIdx + weekLen - 1, numel(timeCommon));
+
+        <span class="keyword">if</span> startIdx &lt;= numel(timeCommon)
+            tW  = timeCommon(startIdx:endIdx);
+            DbW = Db(startIdx:endIdx);
+            DrW = Dr(startIdx:endIdx);
+
+            figWeek = figure(<span class="string">'Color'</span>,<span class="string">'w'</span>,<span class="string">'Position'</span>,[100 100 1100 600],<span class="string">'Visible'</span>,<span class="string">'off'</span>);
+            tiledlayout(2,1,<span class="string">'TileSpacing'</span>,<span class="string">'compact'</span>,<span class="string">'Padding'</span>,<span class="string">'compact'</span>);
+
+            nexttile; plot(tW, DbW, <span class="string">'LineWidth'</span>,1.6); grid <span class="string">on</span>;
+            ylabel(<span class="string">'Demand (MW)'</span>);
+            title(sprintf(<span class="string">'Baseline (%s) &mdash; First week (h %d to %d)'</span>, baseName, startIdx, endIdx), <span class="string">'Interpreter'</span>,<span class="string">'none'</span>);
+
+            nexttile; plot(tW, DrW, <span class="string">'LineWidth'</span>,1.6); grid <span class="string">on</span>;
+            ylabel(<span class="string">'Demand (MW)'</span>); xlabel(sprintf(<span class="string">'Time (filtered %04d-%02d only)'</span>, targetYear, targetMonth));
+            title(sprintf(<span class="string">'Reshaped (%s) &mdash; First week (h %d to %d)'</span>, reshName, startIdx, endIdx), <span class="string">'Interpreter'</span>,<span class="string">'none'</span>);
+
+            drawnow; pause(0.05);
+
+            outPng = fullfile(outDir, sprintf(<span class="string">'firstweek_%04d-%02d_h%03d-%03d_%s_vs_%s.png'</span>, <span class="keyword">...</span>
+                             targetYear, targetMonth, startIdx, endIdx, safeBase, safeResh));
+            robustExport(figWeek, outPng, <span class="string">'Resolution'</span>, 200);
+            <span class="keyword">if</span> isvalid(figWeek), close(figWeek); <span class="keyword">end</span>
+            fprintf(<span class="string">'Saved first-week PNG: %s\n'</span>, outPng);
+        <span class="keyword">else</span>
+            warning(<span class="string">'First-week plot skipped for %s: startIdx=%d exceeds available hours (%d).'</span>, <span class="keyword">...</span>
+                    reshapedCsv, startIdx, numel(timeCommon));
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">
+########## NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs ALL (2024-07) ##########
+</pre>
+<h2 id="4">===== helper functions =====</h2>
+<pre class="codeinput">
+<span class="keyword">function</span> M = safeReadMatrix(pathStr)
+<span class="comment">% Robust numeric load that discards header automatically. Falls back to detectImportOptions if needed.</span>
+    <span class="keyword">try</span>
+        M = readmatrix(pathStr);             <span class="comment">% usually skips the text header row and returns numeric data</span>
+        <span class="keyword">if</span> isempty(M) || size(M,2) &lt; 4
+            error(<span class="string">'readmatrix returned empty or too few columns'</span>);
+        <span class="keyword">end</span>
+    <span class="keyword">catch</span>
+        <span class="comment">% Fallback: detect options, force one header line to be skipped</span>
+        opts = detectImportOptions(pathStr, <span class="string">'NumHeaderLines'</span>, 1, <span class="string">'Delimiter'</span>, <span class="string">','</span>);
+        T = readtable(pathStr, opts);
+        M = table2array(T);
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> [t, v] = wideToLongMatrix(M)
+<span class="comment">% M columns: [Year, Month, Day, h1 ... h24]</span>
+    y = M(:,1); m = M(:,2); d = M(:,3);
+    H = M(:,4:27);                <span class="comment">% hours 1..24 in columns</span>
+    n = size(M,1);
+
+    <span class="comment">% Vectorised reshape to long</span>
+    v = reshape(H.', [], 1);      <span class="comment">% 24*n x 1</span>
+    hr = repmat((0:23).', n, 1);  <span class="comment">% 24*n x 1 hours</span>
+    t  = datetime(repelem(y,24), repelem(m,24), repelem(d,24), hr, 0, 0);
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> M = traceMetrics(t, D, dtH, topN, evStart, evHrs)
+    D = double(D(:));
+    keep = ~isnan(D); D = D(keep); t = t(keep);
+    r = [NaN; diff(D)];          <span class="comment">% MW/h given hourly cadence</span>
+    absr = abs(r); absr = absr(~isnan(absr));
+    M = struct();
+    M.mean_MW       = mean(D, <span class="string">'omitnan'</span>);
+    M.peak_MW       = max(D, [], <span class="string">'omitnan'</span>);
+    M.load_factor   = M.mean_MW / M.peak_MW;
+    M.ramp_p95_MWph = prctile(absr, 95);
+    M.ramp_max_MWph = max(absr, [], <span class="string">'omitnan'</span>);
+    M.stddev_MW     = std(D, <span class="string">'omitnan'</span>);
+    <span class="comment">% Evening 3h ramp: max(D(t+evHrs)-D(t)) where a full window fits</span>
+    <span class="keyword">if</span> numel(D) &gt; evHrs
+        ahead = [D((1+evHrs):end); nan(evHrs,1)];
+        ok = hour(t) &gt;= evStart &amp; hour(t) &lt;= (23 - (evHrs - 1));
+        delta = ahead - D;
+        delta(~ok) = NaN;
+        M.evening_3h_ramp_MW = max(delta, [], <span class="string">'omitnan'</span>);
+    <span class="keyword">else</span>
+        M.evening_3h_ramp_MW = NaN;
+    <span class="keyword">end</span>
+    N = min(topN, numel(D));
+    <span class="keyword">if</span> N &gt; 0
+        M.topN_peak_avg_MW = mean(maxk(D, N), <span class="string">'omitnan'</span>);
+    <span class="keyword">else</span>
+        M.topN_peak_avg_MW = NaN;
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> printHeader(titleStr)
+    fprintf(<span class="string">'%s\n'</span>, repmat(<span class="string">'='</span>,1,80));
+    fprintf(<span class="string">'%s\n'</span>, titleStr);
+    fprintf(<span class="string">'%s\n'</span>, repmat(<span class="string">'-'</span>,1,80));
+    fprintf(<span class="string">'%-24s  %-12s  %-12s  %-12s\n'</span>, <span class="string">'Metric'</span>, <span class="string">'Baseline'</span>, <span class="string">'Reshaped'</span>, <span class="string">'Delta'</span>);
+    fprintf(<span class="string">'%s\n'</span>, repmat(<span class="string">'-'</span>,1,80));
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> printRow(lbl, b, r, d)
+    fprintf(<span class="string">'%-24s  %10.3f    %10.3f    %10.3f\n'</span>, lbl, b, r, d);
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> robustExport(fig, outPath, varargin)
+<span class="comment">% Safe export that avoids "invalid/deleted object" / AWT race issues.</span>
+    <span class="keyword">if</span> isempty(fig) || ~ishandle(fig) || ~isvalid(fig)
+        warning(<span class="string">'robustExport: invalid figure for %s (skipping).'</span>, outPath);
+        <span class="keyword">return</span>
+    <span class="keyword">end</span>
+    <span class="keyword">try</span>
+        drawnow; pause(0.05);
+        exportgraphics(fig, outPath, varargin{:});
+    <span class="keyword">catch</span> ME
+        warning(<span class="string">'exportgraphics failed for %s (%s). Falling back to print.'</span>, outPath, ME.message);
+        <span class="keyword">try</span>
+            set(fig,<span class="string">'Renderer'</span>,<span class="string">'painters'</span>);
+            print(fig, outPath, <span class="string">'-dpng'</span>,<span class="string">'-r200'</span>);
+        <span class="keyword">catch</span> ME2
+            warning(<span class="string">'Fallback print failed for %s: %s'</span>, outPath, ME2.message);
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p1_solar_soak_evening_v2g_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p1_solar_soak_evening_v2g_controlled_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12993.939        11.944
+Load factor                    0.716         0.717         0.001
+Top-N peak avg (MW)        11197.453     11194.650         2.804
+Ramp p95 (MW/h)             1155.986      1154.308         1.678
+Ramp max (MW/h)             1759.370      1757.682         1.689
+Evening 3h ramp (MW)        1331.747      1314.725        17.022
+Std dev (MW)                1301.135      1297.471         3.665
+Shifted energy (MWh)      -             -               2852.872  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p1_solar_soak_evening_v2g_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p2_peak_clipping_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p2_peak_clipping_controlled_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12994.322        11.562
+Load factor                    0.716         0.717         0.001
+Top-N peak avg (MW)        11197.453     11194.388         3.065
+Ramp p95 (MW/h)             1155.986      1156.571        -0.585
+Ramp max (MW/h)             1759.370      1757.949         1.421
+Evening 3h ramp (MW)        1331.747      1329.705         2.043
+Std dev (MW)                1301.135      1296.333         4.803
+Shifted energy (MWh)      -             -               2966.969  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p2_peak_clipping_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12994.322        11.562
+Load factor                    0.716         0.717         0.001
+Top-N peak avg (MW)        11197.453     11195.573         1.880
+Ramp p95 (MW/h)             1155.986      1153.911         2.075
+Ramp max (MW/h)             1759.370      1757.682         1.689
+Evening 3h ramp (MW)        1331.747      1329.705         2.043
+Std dev (MW)                1301.135      1297.877         3.259
+Shifted energy (MWh)      -             -               2765.318  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p4_workplace_day_evening_discharge_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p4_workplace_day_evening_discharge_controlled_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12993.939        11.944
+Load factor                    0.716         0.717         0.001
+Top-N peak avg (MW)        11197.453     11195.712         1.741
+Ramp p95 (MW/h)             1155.986      1156.396        -0.410
+Ramp max (MW/h)             1759.370      1756.828         2.542
+Evening 3h ramp (MW)        1331.747      1314.693        17.054
+Std dev (MW)                1301.135      1298.189         2.947
+Shifted energy (MWh)      -             -               2850.798  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p4_workplace_day_evening_discharge_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p5_night_valley_morning_discharge_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p5_night_valley_morning_discharge_controlled_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12994.322        11.562
+Load factor                    0.716         0.717         0.001
+Top-N peak avg (MW)        11197.453     11192.975         4.478
+Ramp p95 (MW/h)             1155.986      1153.596         2.390
+Ramp max (MW/h)             1759.370      1756.115         3.256
+Evening 3h ramp (MW)        1331.747      1329.705         2.043
+Std dev (MW)                1301.135      1294.872         6.264
+Shifted energy (MWh)      -             -               3195.982  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p5_night_valley_morning_discharge_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p6_near_optimal_flattening_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p6_near_optimal_flattening_controlled_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12993.939        11.944
+Load factor                    0.716         0.717         0.001
+Top-N peak avg (MW)        11197.453     11195.625         1.828
+Ramp p95 (MW/h)             1155.986      1154.502         1.484
+Ramp max (MW/h)             1759.370      1762.810        -3.440
+Evening 3h ramp (MW)        1331.747      1314.725        17.022
+Std dev (MW)                1301.135      1297.922         3.214
+Shifted energy (MWh)      -             -               2854.304  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p6_near_optimal_flattening_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     13001.445         4.439
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.949         0.505
+Ramp p95 (MW/h)             1155.986      1153.622         2.364
+Ramp max (MW/h)             1759.370      1755.675         3.695
+Evening 3h ramp (MW)        1331.747      1328.292         3.455
+Std dev (MW)                1301.135      1297.186         3.949
+Shifted energy (MWh)      -             -               2535.188  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     13001.472         4.411
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.951         0.503
+Ramp p95 (MW/h)             1155.986      1153.622         2.364
+Ramp max (MW/h)             1759.370      1755.675         3.695
+Evening 3h ramp (MW)        1331.747      1328.314         3.434
+Std dev (MW)                1301.135      1297.186         3.950
+Shifted energy (MWh)      -             -               2534.902  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     13001.459         4.425
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.950         0.504
+Ramp p95 (MW/h)             1155.986      1153.622         2.364
+Ramp max (MW/h)             1759.370      1755.675         3.695
+Evening 3h ramp (MW)        1331.747      1328.303         3.445
+Std dev (MW)                1301.135      1297.186         3.950
+Shifted energy (MWh)      -             -               2535.045  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.634         7.250
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.551         0.902
+Ramp p95 (MW/h)             1155.986      1153.574         2.412
+Ramp max (MW/h)             1759.370      1756.539         2.831
+Evening 3h ramp (MW)        1331.747      1332.861        -1.113
+Std dev (MW)                1301.135      1297.490         3.645
+Shifted energy (MWh)      -             -               2224.863  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.659         7.224
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.566         0.887
+Ramp p95 (MW/h)             1155.986      1153.589         2.397
+Ramp max (MW/h)             1759.370      1756.539         2.831
+Evening 3h ramp (MW)        1331.747      1332.850        -1.102
+Std dev (MW)                1301.135      1297.503         3.633
+Shifted energy (MWh)      -             -               2223.784  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.647         7.237
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.558         0.895
+Ramp p95 (MW/h)             1155.986      1153.582         2.404
+Ramp max (MW/h)             1759.370      1756.539         2.831
+Evening 3h ramp (MW)        1331.747      1332.855        -1.108
+Std dev (MW)                1301.135      1297.496         3.639
+Shifted energy (MWh)      -             -               2224.324  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.978         6.906
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.234         1.219
+Ramp p95 (MW/h)             1155.986      1153.585         2.401
+Ramp max (MW/h)             1759.370      1755.589         3.781
+Evening 3h ramp (MW)        1331.747      1323.958         7.789
+Std dev (MW)                1301.135      1296.812         4.324
+Shifted energy (MWh)      -             -               2647.083  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.999         6.884
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.235         1.218
+Ramp p95 (MW/h)             1155.986      1153.585         2.401
+Ramp max (MW/h)             1759.370      1755.589         3.781
+Evening 3h ramp (MW)        1331.747      1323.938         7.810
+Std dev (MW)                1301.135      1296.811         4.324
+Shifted energy (MWh)      -             -               2647.754  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.989         6.895
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.235         1.219
+Ramp p95 (MW/h)             1155.986      1153.585         2.401
+Ramp max (MW/h)             1759.370      1755.589         3.781
+Evening 3h ramp (MW)        1331.747      1323.948         7.799
+Std dev (MW)                1301.135      1296.812         4.324
+Shifted energy (MWh)      -             -               2647.418  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.630         7.253
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.220         1.233
+Ramp p95 (MW/h)             1155.986      1153.371         2.615
+Ramp max (MW/h)             1759.370      1756.360         3.010
+Evening 3h ramp (MW)        1331.747      1323.624         8.124
+Std dev (MW)                1301.135      1296.439         4.696
+Shifted energy (MWh)      -             -               2815.128  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.658         7.226
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.219         1.234
+Ramp p95 (MW/h)             1155.986      1153.356         2.630
+Ramp max (MW/h)             1759.370      1756.360         3.010
+Evening 3h ramp (MW)        1331.747      1323.680         8.068
+Std dev (MW)                1301.135      1296.439         4.697
+Shifted energy (MWh)      -             -               2812.853  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.644         7.240
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.220         1.234
+Ramp p95 (MW/h)             1155.986      1153.363         2.623
+Ramp max (MW/h)             1759.370      1756.360         3.010
+Evening 3h ramp (MW)        1331.747      1323.652         8.096
+Std dev (MW)                1301.135      1296.439         4.696
+Shifted energy (MWh)      -             -               2813.991  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.349         7.535
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.106         1.348
+Ramp p95 (MW/h)             1155.986      1155.040         0.946
+Ramp max (MW/h)             1759.370      1756.072         3.298
+Evening 3h ramp (MW)        1331.747      1333.264        -1.517
+Std dev (MW)                1301.135      1297.607         3.528
+Shifted energy (MWh)      -             -               2019.951  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.349         7.535
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.103         1.350
+Ramp p95 (MW/h)             1155.986      1155.016         0.970
+Ramp max (MW/h)             1759.370      1756.051         3.319
+Evening 3h ramp (MW)        1331.747      1333.264        -1.517
+Std dev (MW)                1301.135      1297.607         3.529
+Shifted energy (MWh)      -             -               2020.070  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     12998.349         7.535
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.104         1.349
+Ramp p95 (MW/h)             1155.986      1155.028         0.958
+Ramp max (MW/h)             1759.370      1756.062         3.309
+Evening 3h ramp (MW)        1331.747      1333.264        -1.517
+Std dev (MW)                1301.135      1297.607         3.528
+Shifted energy (MWh)      -             -               2020.011  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     13001.608         4.275
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.634         0.819
+Ramp p95 (MW/h)             1155.986      1153.927         2.059
+Ramp max (MW/h)             1759.370      1756.587         2.783
+Evening 3h ramp (MW)        1331.747      1328.141         3.606
+Std dev (MW)                1301.135      1296.737         4.399
+Shifted energy (MWh)      -             -               2606.482  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     13001.640         4.244
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.630         0.823
+Ramp p95 (MW/h)             1155.986      1153.926         2.060
+Ramp max (MW/h)             1759.370      1756.550         2.820
+Evening 3h ramp (MW)        1331.747      1328.166         3.581
+Std dev (MW)                1301.135      1296.735         4.400
+Shifted energy (MWh)      -             -               2604.035  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2024-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  13005.884     13001.624         4.260
+Load factor                    0.716         0.717         0.000
+Top-N peak avg (MW)        11197.453     11196.632         0.821
+Ramp p95 (MW/h)             1155.986      1153.927         2.059
+Ramp max (MW/h)             1759.370      1756.569         2.802
+Evening 3h ramp (MW)        1331.747      1328.154         3.594
+Std dev (MW)                1301.135      1296.736         4.400
+Shifted energy (MWh)      -             -               2605.259  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2024-07/firstweek_2024-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.png
+
+########## NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs ALL (2040-07) ##########
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p1_solar_soak_evening_v2g_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p1_solar_soak_evening_v2g_controlled_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19464.252      -309.145
+Load factor                    0.698         0.687        -0.011
+Top-N peak avg (MW)        16824.483     17038.827      -214.344
+Ramp p95 (MW/h)             1688.541      1630.976        57.566
+Ramp max (MW/h)             2341.664      2255.034        86.631
+Evening 3h ramp (MW)        1337.868       506.475       831.393
+Std dev (MW)                2106.750      2089.961        16.789
+Shifted energy (MWh)      -             -             147946.839  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p1_solar_soak_evening_v2g_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p2_peak_clipping_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p2_peak_clipping_controlled_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     18910.896       244.211
+Load factor                    0.698         0.707         0.009
+Top-N peak avg (MW)        16824.483     16555.167       269.316
+Ramp p95 (MW/h)             1688.541      1649.011        39.531
+Ramp max (MW/h)             2341.664      2276.448        65.217
+Evening 3h ramp (MW)        1337.868      1567.072      -229.203
+Std dev (MW)                2106.750      1902.543       204.207
+Shifted energy (MWh)      -             -             165500.937  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p2_peak_clipping_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19464.252      -309.145
+Load factor                    0.698         0.687        -0.011
+Top-N peak avg (MW)        16824.483     17038.827      -214.344
+Ramp p95 (MW/h)             1688.541      1644.385        44.156
+Ramp max (MW/h)             2341.664      2255.034        86.631
+Evening 3h ramp (MW)        1337.868      1567.072      -229.203
+Std dev (MW)                2106.750      2107.342        -0.593
+Shifted energy (MWh)      -             -             142692.075  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p4_workplace_day_evening_discharge_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p4_workplace_day_evening_discharge_controlled_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19393.995      -238.888
+Load factor                    0.698         0.690        -0.009
+Top-N peak avg (MW)        16824.483     16973.986      -149.503
+Ramp p95 (MW/h)             1688.541      1692.760        -4.218
+Ramp max (MW/h)             2341.664      2263.702        77.962
+Evening 3h ramp (MW)        1337.868       506.475       831.393
+Std dev (MW)                2106.750      2115.634        -8.884
+Shifted energy (MWh)      -             -             147827.292  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p4_workplace_day_evening_discharge_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p5_night_valley_morning_discharge_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p5_night_valley_morning_discharge_controlled_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     18834.313       320.794
+Load factor                    0.698         0.710         0.012
+Top-N peak avg (MW)        16824.483     16516.537       307.946
+Ramp p95 (MW/h)             1688.541      1518.198       170.344
+Ramp max (MW/h)             2341.664      2129.686       211.978
+Evening 3h ramp (MW)        1337.868      1567.072      -229.203
+Std dev (MW)                2106.750      1792.327       314.423
+Shifted energy (MWh)      -             -             188094.634  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p5_night_valley_morning_discharge_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p6_near_optimal_flattening_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p6_near_optimal_flattening_controlled_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19255.817      -100.710
+Load factor                    0.698         0.695        -0.004
+Top-N peak avg (MW)        16824.483     16911.744       -87.261
+Ramp p95 (MW/h)             1688.541      1697.954        -9.412
+Ramp max (MW/h)             2341.664      2665.263      -323.599
+Evening 3h ramp (MW)        1337.868       506.475       831.393
+Std dev (MW)                2106.750      2086.903        19.847
+Shifted energy (MWh)      -             -             147950.786  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p6_near_optimal_flattening_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19038.775       116.332
+Load factor                    0.698         0.703         0.004
+Top-N peak avg (MW)        16824.483     16451.407       373.076
+Ramp p95 (MW/h)             1688.541      1516.866       171.675
+Ramp max (MW/h)             2341.664      2094.558       247.106
+Evening 3h ramp (MW)        1337.868      1479.857      -141.989
+Std dev (MW)                2106.750      1840.669       266.080
+Shifted energy (MWh)      -             -             131622.072  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19034.963       120.144
+Load factor                    0.698         0.703         0.004
+Top-N peak avg (MW)        16824.483     16448.581       375.902
+Ramp p95 (MW/h)             1688.541      1516.971       171.570
+Ramp max (MW/h)             2341.664      2094.558       247.106
+Evening 3h ramp (MW)        1337.868      1482.343      -144.475
+Std dev (MW)                2106.750      1839.928       266.822
+Shifted energy (MWh)      -             -             131690.166  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19036.869       118.238
+Load factor                    0.698         0.703         0.004
+Top-N peak avg (MW)        16824.483     16449.994       374.489
+Ramp p95 (MW/h)             1688.541      1516.919       171.623
+Ramp max (MW/h)             2341.664      2094.558       247.106
+Evening 3h ramp (MW)        1337.868      1481.100      -143.232
+Std dev (MW)                2106.750      1840.299       266.451
+Shifted energy (MWh)      -             -             131656.119  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19116.942        38.165
+Load factor                    0.698         0.700         0.001
+Top-N peak avg (MW)        16824.483     16239.852       584.631
+Ramp p95 (MW/h)             1688.541      1530.297       158.245
+Ramp max (MW/h)             2341.664      2163.621       178.043
+Evening 3h ramp (MW)        1337.868      1895.171      -557.303
+Std dev (MW)                2106.750      1811.394       295.356
+Shifted energy (MWh)      -             -             135839.454  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19116.942        38.165
+Load factor                    0.698         0.700         0.001
+Top-N peak avg (MW)        16824.483     16239.975       584.508
+Ramp p95 (MW/h)             1688.541      1530.297       158.245
+Ramp max (MW/h)             2341.664      2163.621       178.043
+Evening 3h ramp (MW)        1337.868      1895.592      -557.724
+Std dev (MW)                2106.750      1812.092       294.657
+Shifted energy (MWh)      -             -             135747.664  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19116.942        38.165
+Load factor                    0.698         0.700         0.001
+Top-N peak avg (MW)        16824.483     16239.913       584.570
+Ramp p95 (MW/h)             1688.541      1530.297       158.245
+Ramp max (MW/h)             2341.664      2163.621       178.043
+Evening 3h ramp (MW)        1337.868      1895.381      -557.513
+Std dev (MW)                2106.750      1811.743       295.007
+Shifted energy (MWh)      -             -             135793.559  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19052.432       102.675
+Load factor                    0.698         0.702         0.004
+Top-N peak avg (MW)        16824.483     16276.000       548.483
+Ramp p95 (MW/h)             1688.541      1493.832       194.710
+Ramp max (MW/h)             2341.664      2087.649       254.015
+Evening 3h ramp (MW)        1337.868      1107.475       230.393
+Std dev (MW)                2106.750      1783.641       323.109
+Shifted energy (MWh)      -             -             137023.131  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19049.126       105.981
+Load factor                    0.698         0.702         0.004
+Top-N peak avg (MW)        16824.483     16274.076       550.407
+Ramp p95 (MW/h)             1688.541      1493.832       194.710
+Ramp max (MW/h)             2341.664      2087.649       254.015
+Evening 3h ramp (MW)        1337.868      1105.800       232.068
+Std dev (MW)                2106.750      1783.096       323.654
+Shifted energy (MWh)      -             -             137076.011  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19050.779       104.328
+Load factor                    0.698         0.702         0.004
+Top-N peak avg (MW)        16824.483     16275.038       549.445
+Ramp p95 (MW/h)             1688.541      1493.832       194.710
+Ramp max (MW/h)             2341.664      2087.649       254.015
+Evening 3h ramp (MW)        1337.868      1106.638       231.230
+Std dev (MW)                2106.750      1783.368       323.381
+Shifted energy (MWh)      -             -             137049.571  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19025.351       129.756
+Load factor                    0.698         0.703         0.005
+Top-N peak avg (MW)        16824.483     16442.892       381.591
+Ramp p95 (MW/h)             1688.541      1523.663       164.878
+Ramp max (MW/h)             2341.664      2149.336       192.329
+Evening 3h ramp (MW)        1337.868      1080.423       257.445
+Std dev (MW)                2106.750      1795.020       311.730
+Shifted energy (MWh)      -             -             150021.031  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19022.412       132.695
+Load factor                    0.698         0.703         0.005
+Top-N peak avg (MW)        16824.483     16440.455       384.028
+Ramp p95 (MW/h)             1688.541      1522.932       165.609
+Ramp max (MW/h)             2341.664      2149.336       192.329
+Evening 3h ramp (MW)        1337.868      1085.023       252.846
+Std dev (MW)                2106.750      1794.312       312.438
+Shifted energy (MWh)      -             -             149852.399  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     19023.882       131.226
+Load factor                    0.698         0.703         0.005
+Top-N peak avg (MW)        16824.483     16441.673       382.810
+Ramp p95 (MW/h)             1688.541      1523.489       165.053
+Ramp max (MW/h)             2341.664      2149.336       192.329
+Evening 3h ramp (MW)        1337.868      1082.723       255.145
+Std dev (MW)                2106.750      1794.666       312.084
+Shifted energy (MWh)      -             -             149936.715  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     18987.570       167.537
+Load factor                    0.698         0.705         0.006
+Top-N peak avg (MW)        16824.483     16161.301       663.182
+Ramp p95 (MW/h)             1688.541      1513.227       175.315
+Ramp max (MW/h)             2341.664      2126.184       215.481
+Evening 3h ramp (MW)        1337.868      1934.521      -596.653
+Std dev (MW)                2106.750      1801.585       305.165
+Shifted energy (MWh)      -             -             135560.682  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     18987.570       167.537
+Load factor                    0.698         0.705         0.006
+Top-N peak avg (MW)        16824.483     16161.243       663.240
+Ramp p95 (MW/h)             1688.541      1512.591       175.950
+Ramp max (MW/h)             2341.664      2124.555       217.109
+Evening 3h ramp (MW)        1337.868      1934.521      -596.653
+Std dev (MW)                2106.750      1801.504       305.246
+Shifted energy (MWh)      -             -             135575.275  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     18987.570       167.537
+Load factor                    0.698         0.705         0.006
+Top-N peak avg (MW)        16824.483     16161.272       663.211
+Ramp p95 (MW/h)             1688.541      1512.909       175.633
+Ramp max (MW/h)             2341.664      2125.370       216.295
+Evening 3h ramp (MW)        1337.868      1934.521      -596.653
+Std dev (MW)                2106.750      1801.545       305.205
+Shifted energy (MWh)      -             -             135567.979  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     18960.572       194.536
+Load factor                    0.698         0.706         0.007
+Top-N peak avg (MW)        16824.483     16427.346       397.137
+Ramp p95 (MW/h)             1688.541      1546.087       142.455
+Ramp max (MW/h)             2341.664      2167.391       174.273
+Evening 3h ramp (MW)        1337.868      1465.151      -127.283
+Std dev (MW)                2106.750      1810.197       296.553
+Shifted energy (MWh)      -             -             135819.333  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     18957.175       197.932
+Load factor                    0.698         0.706         0.007
+Top-N peak avg (MW)        16824.483     16424.576       399.907
+Ramp p95 (MW/h)             1688.541      1545.477       143.064
+Ramp max (MW/h)             2341.664      2164.517       177.148
+Evening 3h ramp (MW)        1337.868      1467.987      -130.119
+Std dev (MW)                2106.750      1809.359       297.391
+Shifted energy (MWh)      -             -             135725.870  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2040-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  19155.107     18958.874       196.234
+Load factor                    0.698         0.706         0.007
+Top-N peak avg (MW)        16824.483     16425.961       398.522
+Ramp p95 (MW/h)             1688.541      1546.017       142.525
+Ramp max (MW/h)             2341.664      2165.954       175.711
+Evening 3h ramp (MW)        1337.868      1466.569      -128.701
+Std dev (MW)                2106.750      1809.777       296.972
+Shifted energy (MWh)      -             -             135772.601  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2040-07/firstweek_2040-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.png
+
+########## NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs ALL (2050-07) ##########
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p1_solar_soak_evening_v2g_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p1_solar_soak_evening_v2g_controlled_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24593.433      -570.961
+Load factor                    0.643         0.628        -0.015
+Top-N peak avg (MW)        22031.132     22541.669      -510.536
+Ramp p95 (MW/h)             2719.325      2918.915      -199.589
+Ramp max (MW/h)             3406.267      3874.484      -468.217
+Evening 3h ramp (MW)        1028.751      1093.655       -64.904
+Std dev (MW)                3372.592      3574.042      -201.450
+Shifted energy (MWh)      -             -             186601.910  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p1_solar_soak_evening_v2g_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p2_peak_clipping_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p2_peak_clipping_controlled_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     23918.266       104.206
+Load factor                    0.643         0.646         0.003
+Top-N peak avg (MW)        22031.132     21940.151        90.982
+Ramp p95 (MW/h)             2719.325      2795.579       -76.254
+Ramp max (MW/h)             3406.267      3924.948      -518.681
+Evening 3h ramp (MW)        1028.751      1545.856      -517.105
+Std dev (MW)                3372.592      3295.934        76.657
+Shifted energy (MWh)      -             -             182651.906  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p2_peak_clipping_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24593.433      -570.961
+Load factor                    0.643         0.628        -0.015
+Top-N peak avg (MW)        22031.132     22541.669      -510.536
+Ramp p95 (MW/h)             2719.325      3041.033      -321.707
+Ramp max (MW/h)             3406.267      4084.333      -678.067
+Evening 3h ramp (MW)        1028.751      1385.128      -356.377
+Std dev (MW)                3372.592      3578.003      -205.411
+Shifted energy (MWh)      -             -             182345.590  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p4_workplace_day_evening_discharge_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p4_workplace_day_evening_discharge_controlled_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24507.710      -485.238
+Load factor                    0.643         0.630        -0.013
+Top-N peak avg (MW)        22031.132     22450.456      -419.324
+Ramp p95 (MW/h)             2719.325      2873.631      -154.306
+Ramp max (MW/h)             3406.267      3622.246      -215.979
+Evening 3h ramp (MW)        1028.751       734.775       293.977
+Std dev (MW)                3372.592      3575.319      -202.727
+Shifted energy (MWh)      -             -             185292.374  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p4_workplace_day_evening_discharge_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p5_night_valley_morning_discharge_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p5_night_valley_morning_discharge_controlled_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     23975.950        46.522
+Load factor                    0.643         0.644         0.001
+Top-N peak avg (MW)        22031.132     21892.510       138.622
+Ramp p95 (MW/h)             2719.325      2739.258       -19.933
+Ramp max (MW/h)             3406.267      3712.374      -306.108
+Evening 3h ramp (MW)        1028.751      1385.128      -356.377
+Std dev (MW)                3372.592      3185.524       187.068
+Shifted energy (MWh)      -             -             204190.083  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p5_night_valley_morning_discharge_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_2p6_near_optimal_flattening_controlled_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_2p6_near_optimal_flattening_controlled_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24339.798      -317.326
+Load factor                    0.643         0.634        -0.008
+Top-N peak avg (MW)        22031.132     22368.982      -337.850
+Ramp p95 (MW/h)             2719.325      2788.347       -69.022
+Ramp max (MW/h)             3406.267      3481.321       -75.054
+Evening 3h ramp (MW)        1028.751      1093.655       -64.904
+Std dev (MW)                3372.592      3535.058      -162.466
+Shifted energy (MWh)      -             -             186601.910  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_2p6_near_optimal_flattening_controlled_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24074.880       -52.408
+Load factor                    0.643         0.642        -0.001
+Top-N peak avg (MW)        22031.132     21709.805       321.327
+Ramp p95 (MW/h)             2719.325      2615.106       104.220
+Ramp max (MW/h)             3406.267      3369.153        37.113
+Evening 3h ramp (MW)        1028.751      1233.863      -205.111
+Std dev (MW)                3372.592      3147.412       225.180
+Shifted energy (MWh)      -             -             144740.448  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24069.937       -47.465
+Load factor                    0.643         0.642        -0.001
+Top-N peak avg (MW)        22031.132     21706.144       324.988
+Ramp p95 (MW/h)             2719.325      2615.234       104.092
+Ramp max (MW/h)             3406.267      3369.302        36.964
+Evening 3h ramp (MW)        1028.751      1236.166      -207.415
+Std dev (MW)                3372.592      3145.945       226.647
+Shifted energy (MWh)      -             -             144542.364  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24072.409       -49.937
+Load factor                    0.643         0.642        -0.001
+Top-N peak avg (MW)        22031.132     21707.975       323.157
+Ramp p95 (MW/h)             2719.325      2615.170       104.156
+Ramp max (MW/h)             3406.267      3369.228        37.039
+Evening 3h ramp (MW)        1028.751      1235.014      -206.263
+Std dev (MW)                3372.592      3146.678       225.913
+Shifted energy (MWh)      -             -             144638.535  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24169.669      -147.197
+Load factor                    0.643         0.639        -0.004
+Top-N peak avg (MW)        22031.132     21457.140       573.992
+Ramp p95 (MW/h)             2719.325      2560.357       158.969
+Ramp max (MW/h)             3406.267      3351.971        54.295
+Evening 3h ramp (MW)        1028.751      1742.297      -713.546
+Std dev (MW)                3372.592      3073.871       298.720
+Shifted energy (MWh)      -             -             146740.107  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24169.669      -147.197
+Load factor                    0.643         0.639        -0.004
+Top-N peak avg (MW)        22031.132     21457.140       573.992
+Ramp p95 (MW/h)             2719.325      2560.357       158.969
+Ramp max (MW/h)             3406.267      3351.971        54.295
+Evening 3h ramp (MW)        1028.751      1741.232      -712.481
+Std dev (MW)                3372.592      3074.269       298.322
+Shifted energy (MWh)      -             -             146448.022  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24169.669      -147.197
+Load factor                    0.643         0.639        -0.004
+Top-N peak avg (MW)        22031.132     21457.140       573.992
+Ramp p95 (MW/h)             2719.325      2560.357       158.969
+Ramp max (MW/h)             3406.267      3351.971        54.295
+Evening 3h ramp (MW)        1028.751      1741.765      -713.013
+Std dev (MW)                3372.592      3074.070       298.522
+Shifted energy (MWh)      -             -             146594.065  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24091.466       -68.995
+Load factor                    0.643         0.641        -0.002
+Top-N peak avg (MW)        22031.132     21493.336       537.796
+Ramp p95 (MW/h)             2719.325      2490.712       228.613
+Ramp max (MW/h)             3406.267      3192.888       213.378
+Evening 3h ramp (MW)        1028.751       914.055       114.696
+Std dev (MW)                3372.592      3077.115       295.477
+Shifted energy (MWh)      -             -             153168.712  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24087.178       -64.707
+Load factor                    0.643         0.641        -0.002
+Top-N peak avg (MW)        22031.132     21490.730       540.402
+Ramp p95 (MW/h)             2719.325      2488.780       230.546
+Ramp max (MW/h)             3406.267      3188.869       217.398
+Evening 3h ramp (MW)        1028.751       912.104       116.648
+Std dev (MW)                3372.592      3076.050       296.541
+Shifted energy (MWh)      -             -             152957.590  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24089.322       -66.851
+Load factor                    0.643         0.641        -0.002
+Top-N peak avg (MW)        22031.132     21492.033       539.099
+Ramp p95 (MW/h)             2719.325      2489.377       229.948
+Ramp max (MW/h)             3406.267      3190.879       215.388
+Evening 3h ramp (MW)        1028.751       913.079       115.672
+Std dev (MW)                3372.592      3076.583       296.009
+Shifted energy (MWh)      -             -             153063.151  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24070.564       -48.092
+Load factor                    0.643         0.642        -0.001
+Top-N peak avg (MW)        22031.132     21680.381       350.751
+Ramp p95 (MW/h)             2719.325      2608.370       110.955
+Ramp max (MW/h)             3406.267      3361.886        44.381
+Evening 3h ramp (MW)        1028.751       792.290       236.461
+Std dev (MW)                3372.592      3110.949       261.643
+Shifted energy (MWh)      -             -             166717.583  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24066.700       -44.229
+Load factor                    0.643         0.642        -0.001
+Top-N peak avg (MW)        22031.132     21677.453       353.680
+Ramp p95 (MW/h)             2719.325      2608.509       110.816
+Ramp max (MW/h)             3406.267      3362.004        44.262
+Evening 3h ramp (MW)        1028.751       789.718       239.033
+Std dev (MW)                3372.592      3109.648       262.944
+Shifted energy (MWh)      -             -             166359.075  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24068.632       -46.160
+Load factor                    0.643         0.642        -0.001
+Top-N peak avg (MW)        22031.132     21678.917       352.215
+Ramp p95 (MW/h)             2719.325      2608.440       110.886
+Ramp max (MW/h)             3406.267      3361.945        44.321
+Evening 3h ramp (MW)        1028.751       791.004       237.747
+Std dev (MW)                3372.592      3110.298       262.294
+Shifted energy (MWh)      -             -             166538.329  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24011.818        10.654
+Load factor                    0.643         0.643         0.000
+Top-N peak avg (MW)        22031.132     21363.804       667.329
+Ramp p95 (MW/h)             2719.325      2500.885       218.440
+Ramp max (MW/h)             3406.267      3282.983       123.284
+Evening 3h ramp (MW)        1028.751      1787.152      -758.400
+Std dev (MW)                3372.592      3035.343       337.249
+Shifted energy (MWh)      -             -             145063.403  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24011.818        10.654
+Load factor                    0.643         0.643         0.000
+Top-N peak avg (MW)        22031.132     21363.804       667.329
+Ramp p95 (MW/h)             2719.325      2500.885       218.440
+Ramp max (MW/h)             3406.267      3284.581       121.686
+Evening 3h ramp (MW)        1028.751      1787.152      -758.400
+Std dev (MW)                3372.592      3035.259       337.333
+Shifted energy (MWh)      -             -             145092.655  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24011.818        10.654
+Load factor                    0.643         0.643         0.000
+Top-N peak avg (MW)        22031.132     21363.804       667.329
+Ramp p95 (MW/h)             2719.325      2500.885       218.440
+Ramp max (MW/h)             3406.267      3283.782       122.485
+Evening 3h ramp (MW)        1028.751      1787.152      -758.400
+Std dev (MW)                3372.592      3035.301       337.291
+Shifted energy (MWh)      -             -             145078.029  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24035.560       -13.089
+Load factor                    0.643         0.643        -0.000
+Top-N peak avg (MW)        22031.132     21697.052       334.080
+Ramp p95 (MW/h)             2719.325      2614.354       104.972
+Ramp max (MW/h)             3406.267      3372.665        33.601
+Evening 3h ramp (MW)        1028.751      1216.125      -187.374
+Std dev (MW)                3372.592      3126.239       246.353
+Shifted energy (MWh)      -             -             143113.836  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24030.967        -8.496
+Load factor                    0.643         0.643        -0.000
+Top-N peak avg (MW)        22031.132     21693.708       337.424
+Ramp p95 (MW/h)             2719.325      2614.160       105.166
+Ramp max (MW/h)             3406.267      3372.806        33.460
+Evening 3h ramp (MW)        1028.751      1218.752      -190.001
+Std dev (MW)                3372.592      3124.724       247.868
+Shifted energy (MWh)      -             -             142739.310  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.png
+
+=== NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv vs NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.csv ===
+================================================================================
+Summary: NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv (Baseline) vs NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.csv (Reshaped)  [2050-07]
+--------------------------------------------------------------------------------
+Metric                    Baseline      Reshaped      Delta       
+--------------------------------------------------------------------------------
+Peak (MW)                  24022.472     24033.264       -10.792
+Load factor                    0.643         0.643        -0.000
+Top-N peak avg (MW)        22031.132     21695.380       335.752
+Ramp p95 (MW/h)             2719.325      2614.257       105.069
+Ramp max (MW/h)             3406.267      3372.736        33.531
+Evening 3h ramp (MW)        1028.751      1217.439      -188.687
+Std dev (MW)                3372.592      3125.481       247.111
+Shifted energy (MWh)      -             -             142926.573  
+--------------------------------------------------------------------------------
+Saved first-week PNG: premast_out_2050-07/firstweek_2050-07_h160-327_NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.png
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024a</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% premast_batch_simple.m
+% Minimal pre-MAST batch:
+% - Baseline vs every "*_demand_MW_final.csv" in the same state
+% - Runs July of 2024, 2040, 2050
+% - Prints a compact metrics table to console
+% - Saves ONE PNG per (scenario, year): first-week demand comparison only
+% - Ignores header rows automatically
+
+%% === USER INPUTS ===
+baselineCsv = 'NSW_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv';
+
+yearsToRun   = [2024 2040 2050];
+monthToRun   = 7;        % July
+dtH          = 1;        % hours
+topN         = 100;      % for "top-N peak avg"
+evStart      = 16;       % evening ramp window start hour (0..23)
+evHrs        = 3;        % evening ramp window length (hours)
+weekStartIdx = 160;      % first-week plot start index within filtered month (1-based)
+
+%% === Find scenario files (same state as baseline) ===
+tokens = regexp(baselineCsv, '^([A-Z]{2,3})_', 'tokens', 'once');
+assert(~isempty(tokens), 'Could not infer state prefix from baseline filename.');
+statePrefix = tokens{1}; % e.g., 'NSW'
+
+allFiles = dir(sprintf('%s_*_demand_MW_final.csv', statePrefix));
+allFiles = allFiles(~strcmpi({allFiles.name}, baselineCsv)); % exclude baseline itself
+
+fprintf('Found %d scenario files for state %s.\n', numel(allFiles), statePrefix);
+
+%% === Outer loop over years ===
+for targetYear = yearsToRun
+    targetMonth = monthToRun;
+    outDir = sprintf('premast_out_%04d-%02d', targetYear, targetMonth);
+    if ~exist(outDir, 'dir'), mkdir(outDir); end
+
+    fprintf('\n########## %s vs ALL (%04d-%02d) ##########\n', baselineCsv, targetYear, targetMonth);
+
+    % Load baseline (once per year for speed)
+    B = safeReadMatrix(baselineCsv);
+    assert(size(B,2) >= 27, 'Baseline CSV must have at least 27 columns (Y,M,D + 24 hours).');
+    B = B(:,1:27);
+    [b_time_full, b_val_full] = wideToLongMatrix(B);
+    bm = year(b_time_full)==targetYear & month(b_time_full)==targetMonth;
+    b_time_full = b_time_full(bm);
+    b_val_full  = b_val_full(bm);
+
+    for k = 1:numel(allFiles)
+        reshapedCsv = allFiles(k).name;
+        fprintf('\n=== %s vs %s ===\n', baselineCsv, reshapedCsv);
+
+        % Load scenario
+        R = safeReadMatrix(reshapedCsv);
+        assert(size(R,2) >= 27, 'Reshaped CSV must have at least 27 columns (Y,M,D + 24 hours).');
+        R = R(:,1:27);
+
+        % Wide -> long
+        [r_time_full, r_val_full] = wideToLongMatrix(R);
+        rm = year(r_time_full)==targetYear & month(r_time_full)==targetMonth;
+        r_time_full = r_time_full(rm);
+        r_val_full  = r_val_full(rm);
+
+        % Align times for the month
+        [timeCommon, ia, ib] = intersect(b_time_full, r_time_full);
+        if isempty(timeCommon)
+            warning('No overlapping timestamps in %04d-%02d for %s. Skipping.', targetYear, targetMonth, reshapedCsv);
+            continue
+        end
+        Db = b_val_full(ia);   % baseline
+        Dr = r_val_full(ib);   % reshaped
+
+        % REPLACE_WITH_DASH_DASH- Metrics REPLACE_WITH_DASH_DASH-
+        Mb = traceMetrics(timeCommon, Db, dtH, topN, evStart, evHrs);
+        Mr = traceMetrics(timeCommon, Dr, dtH, topN, evStart, evHrs);
+
+        D = struct();
+        D.peak_reduction_MW          = Mb.peak_MW - Mr.peak_MW;
+        D.load_factor_improvement    = Mr.load_factor - Mb.load_factor;
+        D.shifted_energy_MWh         = 0.5 * sum(abs(Dr - Db), 'omitnan') * dtH; % L1/2 shift proxy
+        D.ramp_p95_reduction_MWph    = Mb.ramp_p95_MWph - Mr.ramp_p95_MWph;
+        D.ramp_max_reduction_MWph    = Mb.ramp_max_MWph - Mr.ramp_max_MWph;
+        D.evening_3h_ramp_reduction  = Mb.evening_3h_ramp_MW - Mr.evening_3h_ramp_MW;
+        D.topN_peak_avg_reduction_MW = Mb.topN_peak_avg_MW - Mr.topN_peak_avg_MW;
+        D.stddev_reduction_MW        = Mb.stddev_MW - Mr.stddev_MW;
+
+        % REPLACE_WITH_DASH_DASH- Console summary table REPLACE_WITH_DASH_DASH-
+        printHeader(sprintf('Summary: %s (Baseline) vs %s (Reshaped)  [%04d-%02d]', ...
+            baselineCsv, reshapedCsv, targetYear, targetMonth));
+        printRow('Peak (MW)',            Mb.peak_MW,          Mr.peak_MW,          D.peak_reduction_MW);
+        printRow('Load factor',          Mb.load_factor,      Mr.load_factor,      D.load_factor_improvement);
+        printRow('Top-N peak avg (MW)',  Mb.topN_peak_avg_MW, Mr.topN_peak_avg_MW, D.topN_peak_avg_reduction_MW);
+        printRow('Ramp p95 (MW/h)',      Mb.ramp_p95_MWph,    Mr.ramp_p95_MWph,    D.ramp_p95_reduction_MWph);
+        printRow('Ramp max (MW/h)',      Mb.ramp_max_MWph,    Mr.ramp_max_MWph,    D.ramp_max_reduction_MWph);
+        printRow('Evening 3h ramp (MW)', Mb.evening_3h_ramp_MW, Mr.evening_3h_ramp_MW, D.evening_3h_ramp_reduction);
+        printRow('Std dev (MW)',         Mb.stddev_MW,        Mr.stddev_MW,        D.stddev_reduction_MW);
+        fprintf('%-24s  %-12s  %-12s  %-12s\n', 'Shifted energy (MWh)', '-', '-', sprintf('%10.3f', D.shifted_energy_MWh));
+        fprintf('%s\n', repmat('-',1,80));
+
+        % REPLACE_WITH_DASH_DASH- First-week comparison PNG only REPLACE_WITH_DASH_DASH-
+        [~, baseName] = fileparts(baselineCsv);
+        [~, reshName] = fileparts(reshapedCsv);
+        safeBase = regexprep(baseName, '[^\w\-]', '_');
+        safeResh = regexprep(reshName, '[^\w\-]', '_');
+
+        weekLen  = 168;
+        startIdx = max(1, floor(weekStartIdx));
+        endIdx   = min(startIdx + weekLen - 1, numel(timeCommon));
+
+        if startIdx <= numel(timeCommon)
+            tW  = timeCommon(startIdx:endIdx);
+            DbW = Db(startIdx:endIdx);
+            DrW = Dr(startIdx:endIdx);
+
+            figWeek = figure('Color','w','Position',[100 100 1100 600],'Visible','off');
+            tiledlayout(2,1,'TileSpacing','compact','Padding','compact');
+
+            nexttile; plot(tW, DbW, 'LineWidth',1.6); grid on;
+            ylabel('Demand (MW)');
+            title(sprintf('Baseline (%s) — First week (h %d to %d)', baseName, startIdx, endIdx), 'Interpreter','none');
+
+            nexttile; plot(tW, DrW, 'LineWidth',1.6); grid on;
+            ylabel('Demand (MW)'); xlabel(sprintf('Time (filtered %04d-%02d only)', targetYear, targetMonth));
+            title(sprintf('Reshaped (%s) — First week (h %d to %d)', reshName, startIdx, endIdx), 'Interpreter','none');
+
+            drawnow; pause(0.05);
+
+            outPng = fullfile(outDir, sprintf('firstweek_%04d-%02d_h%03d-%03d_%s_vs_%s.png', ...
+                             targetYear, targetMonth, startIdx, endIdx, safeBase, safeResh));
+            robustExport(figWeek, outPng, 'Resolution', 200);
+            if isvalid(figWeek), close(figWeek); end
+            fprintf('Saved first-week PNG: %s\n', outPng);
+        else
+            warning('First-week plot skipped for %s: startIdx=%d exceeds available hours (%d).', ...
+                    reshapedCsv, startIdx, numel(timeCommon));
+        end
+    end
+end
+
+%% ===== helper functions =====
+function M = safeReadMatrix(pathStr)
+% Robust numeric load that discards header automatically. Falls back to detectImportOptions if needed.
+    try
+        M = readmatrix(pathStr);             % usually skips the text header row and returns numeric data
+        if isempty(M) || size(M,2) < 4
+            error('readmatrix returned empty or too few columns');
+        end
+    catch
+        % Fallback: detect options, force one header line to be skipped
+        opts = detectImportOptions(pathStr, 'NumHeaderLines', 1, 'Delimiter', ',');
+        T = readtable(pathStr, opts);
+        M = table2array(T);
+    end
+end
+
+function [t, v] = wideToLongMatrix(M)
+% M columns: [Year, Month, Day, h1 ... h24]
+    y = M(:,1); m = M(:,2); d = M(:,3);
+    H = M(:,4:27);                % hours 1..24 in columns
+    n = size(M,1);
+
+    % Vectorised reshape to long
+    v = reshape(H.', [], 1);      % 24*n x 1
+    hr = repmat((0:23).', n, 1);  % 24*n x 1 hours
+    t  = datetime(repelem(y,24), repelem(m,24), repelem(d,24), hr, 0, 0);
+end
+
+function M = traceMetrics(t, D, dtH, topN, evStart, evHrs)
+    D = double(D(:));
+    keep = ~isnan(D); D = D(keep); t = t(keep);
+    r = [NaN; diff(D)];          % MW/h given hourly cadence
+    absr = abs(r); absr = absr(~isnan(absr));
+    M = struct();
+    M.mean_MW       = mean(D, 'omitnan');
+    M.peak_MW       = max(D, [], 'omitnan');
+    M.load_factor   = M.mean_MW / M.peak_MW;
+    M.ramp_p95_MWph = prctile(absr, 95);
+    M.ramp_max_MWph = max(absr, [], 'omitnan');
+    M.stddev_MW     = std(D, 'omitnan');
+    % Evening 3h ramp: max(D(t+evHrs)-D(t)) where a full window fits
+    if numel(D) > evHrs
+        ahead = [D((1+evHrs):end); nan(evHrs,1)];
+        ok = hour(t) >= evStart & hour(t) <= (23 - (evHrs - 1));
+        delta = ahead - D;
+        delta(~ok) = NaN;
+        M.evening_3h_ramp_MW = max(delta, [], 'omitnan');
+    else
+        M.evening_3h_ramp_MW = NaN;
+    end
+    N = min(topN, numel(D));
+    if N > 0
+        M.topN_peak_avg_MW = mean(maxk(D, N), 'omitnan');
+    else
+        M.topN_peak_avg_MW = NaN;
+    end
+end
+
+function printHeader(titleStr)
+    fprintf('%s\n', repmat('=',1,80));
+    fprintf('%s\n', titleStr);
+    fprintf('%s\n', repmat('-',1,80));
+    fprintf('%-24s  %-12s  %-12s  %-12s\n', 'Metric', 'Baseline', 'Reshaped', 'Delta');
+    fprintf('%s\n', repmat('-',1,80));
+end
+
+function printRow(lbl, b, r, d)
+    fprintf('%-24s  %10.3f    %10.3f    %10.3f\n', lbl, b, r, d);
+end
+
+function robustExport(fig, outPath, varargin)
+% Safe export that avoids "invalid/deleted object" / AWT race issues.
+    if isempty(fig) || ~ishandle(fig) || ~isvalid(fig)
+        warning('robustExport: invalid figure for %s (skipping).', outPath);
+        return
+    end
+    try
+        drawnow; pause(0.05);
+        exportgraphics(fig, outPath, varargin{:});
+    catch ME
+        warning('exportgraphics failed for %s (%s). Falling back to print.', outPath, ME.message);
+        try
+            set(fig,'Renderer','painters');
+            print(fig, outPath, '-dpng','-r200');
+        catch ME2
+            warning('Fallback print failed for %s: %s', outPath, ME2.message);
+        end
+    end
+end
+
+##### SOURCE END #####
+-->
+</body>
+</html>

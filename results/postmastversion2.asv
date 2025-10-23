@@ -1,0 +1,10 @@
+%==== User options (edit these) ====
+modelXlsxName = '2024_newest_Noscaled_2p5.xlsx';   % <- name only
+modelXlsx     = fullfile(fileparts(pwd), 'models2', modelXlsxName);
+sheetGen      = 'Generator data';
+sheetStor     = 'Utility Storage Data';
+
+fileA       = 'solution_1.csv';      % baseline (A)
+fileB       = 'solution_6.csv';      % comparison (B)
+
+

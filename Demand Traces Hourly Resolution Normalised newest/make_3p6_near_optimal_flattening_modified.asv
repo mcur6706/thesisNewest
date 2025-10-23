@@ -1,0 +1,323 @@
+function make_3p6_near_optimal_flattening_modified()
+clc;
+
+% ---------- user knobs ----------
+avail_list    = [75 100];
+feather_hours = 0;                 % 0 = off; 1..2 to gently smooth spikes
+years_to_plot = [2024 2040 2050];
+target_month  = 7;                 % July
+dtH           = 1;                 % hours
+
+root = pwd;
+
+% find state folders
+stateDirs = dir(fullfile(root, '*_RefYear_2023_STEP_CHANGE_POE10_EV_normalised_partial_v2g'));
+if isempty(stateDirs)
+    error('No state folders matching "*_EV_normalised_partial_v2g" under %s', root);
+end
+
+for s = 1:numel(stateDirs)
+    statePath = fullfile(stateDirs(s).folder, stateDirs(s).name);
+    stName    = extractBefore(stateDirs(s).name, '_RefYear_2023');
+    if isempty(stName)
+        warning('Could not parse state name from "%s". Skipping.', stateDirs(s).name);
+        continue;
+    end
+
+    scenPath = fullfile(statePath, '3p6_near_optimal_flattening');
+    if ~isfolder(scenPath)
+        warning('Missing "%s" for state %s. Skipping.', '3p6_near_optimal_flattening', stName);
+        continue;
+    end
+
+    % ------------------- INPUT PATHS -------------------
+    allEV_csv    = fullfile(statePath, sprintf('%s_RefYear_2023_STEP_CHANGE_POE10_allEV.csv', stName));
+    mobFull_csv  = fullfile(scenPath,  sprintf('%s_RefYear_2023_STEP_CHANGE_POE10_EV_normalised_3p6_near_optimal_flattening_mobility_full.csv', stName));
+    base_csv     = find_withoutEV_baseline(statePath, stName, root);  % may be empty
+
+    if ~exist(allEV_csv,'file')
+        warning('Missing allEV: %s (needed). Skipping %s.', allEV_csv, stName);
+        continue;
+    end
+    if ~exist(mobFull_csv,'file')
+        warning('Missing mobility_full: %s (needed). Skipping %s.', mobFull_csv, stName);
+        continue;
+    end
+
+    % ------------------- CLEAN AS REQUESTED -------------------
+    % allEV & withoutEV: delete second row only
+    clean_drop_second_row(allEV_csv);
+    if ~isempty(base_csv)
+        clean_drop_second_row(base_csv);
+    end
+
+    % mobility_full & Vflex: replace header row to "Year,Month,1..24" (or "...Day,1..24" if 27 cols)
+    force_standard_header(mobFull_csv);
+
+    % ------------------- READ "AS-IS" (NO INNER JOIN) -------------------
+    [dtU,  EVu]   = read_calendar_csv_flexible(allEV_csv);    % allEV
+    [dtMob,EVmob] = read_calendar_csv_flexible(mobFull_csv);  % mobility
+
+    % baseline (optional)
+    haveBaseline = ~isempty(base_csv);
+    if haveBaseline
+        [dtB, Base_woEV] = read_calendar_csv_flexible(base_csv);
+    else
+        Base_woEV = [];
+    end
+
+    % --- hard-check alignment of timelines
+    if ~isequal(dtU, dtMob)
+        error('[%s] Timestamps mismatch between allEV and mobility_full after cleaning.', stName);
+    end
+    if haveBaseline && ~isequal(dtU, dtB)
+        error('[%s] Timestamps mismatch between allEV and withoutEV after cleaning.', stName);
+    end
+
+    % --- process each availability ---
+    for a = avail_list
+        vflex_csv = fullfile(scenPath, sprintf('%s_RefYear_2023_STEP_CHANGE_POE10_EV_normalised_3p6_near_optimal_flattening_Vflex_scaled_%d.csv', stName, a));
+        if ~exist(vflex_csv,'file')
+            warning('Missing Vflex_scaled_%d for %s: %s. Skipping.', a, stName, vflex_csv);
+            continue;
+        end
+
+        % Replace header for Vflex file (as requested)
+        force_standard_header(vflex_csv);
+
+        [dtF, EVflex] = read_calendar_csv_flexible(vflex_csv);
+
+        % check alignment with allEV timeline
+        if ~isequal(dtU, dtF)
+            error('[%s avail=%d] Timestamps mismatch between allEV and Vflex after cleaning.', stName, a);
+        end
+
+        % ---- per-year energy alignment: sum(alpha*mob + flex) == sum(allEV) ----
+        dtAll = dtU;
+        U     = EVu;
+        M     = EVmob;
+        F     = EVflex;
+
+        EVnet = zeros(size(M));
+        yvec  = year(dtAll);
+        Uy    = unique(yvec).';
+        for Y = Uy
+            idxY = (yvec == Y);
+            sum_u    = sum(U(idxY))*dtH;
+            sum_flex = sum(F(idxY))*dtH;
+            sum_mob  = sum(M(idxY))*dtH;
+            alpha    = 1.0;
+            if abs(sum_mob) >= 1e-9
+                alpha = (sum_u - sum_flex) / sum_mob;
+            end
+            EVnet(idxY) = alpha*M(idxY) + F(idxY);
+        end
+
+        % ---- optional feathering, with exact yearly re-normalisation ----
+        if feather_hours > 0
+            k  = feather_hours;
+            sm = movmean(EVnet, [k k], 'Endpoints','shrink');
+            for Y = Uy
+                idxY = (yvec == Y);
+                eOld = sum(EVnet(idxY))*dtH;
+                eNew = sum(sm(idxY))*dtH;
+                if abs(eNew) > 1e-9
+                    sm(idxY) = sm(idxY) * (eOld/eNew);
+                end
+            end
+            EVnet = sm;
+        end
+
+        % ---- compose final demand & save in scenario folder ----
+        out_csv = fullfile(scenPath, sprintf('%s_3p6_near_optimal_flattening_controlled_demand_MW_final_%d_modified.csv', stName, a));
+        if haveBaseline
+            write_calendar_csv_clean(out_csv, dtAll, Base_woEV + EVnet);
+        else
+            write_calendar_csv_clean(out_csv, dtAll, EVnet);  % EV net only
+        end
+        fprintf('[OK] %s → %s\n', stName, out_csv);
+
+        % ---- plots: July first week (uncontrolled EV vs composite EV) ----
+        make_firstweek_subplot(dtAll, U, EVnet, years_to_plot, target_month, ...
+            sprintf('%s | 3p6 near-opt | avail=%d', stName, a), scenPath);
+    end
+end
+end
+
+% ===================== CLEANERS & IO =====================
+
+function clean_drop_second_row(pathCSV)
+% Delete the SECOND row (junk) and rewrite file.
+T = readtable(pathCSV, 'VariableNamingRule','preserve');
+if height(T) >= 2
+    T(2,:) = [];
+end
+writetable(T, pathCSV);
+end
+
+function force_standard_header(pathCSV)
+% Replace the header row to match data width:
+%  - if width == 26 -> "Year,Month,1..24"
+%  - if width >= 27 -> "Year,Month,Day,1..24"
+% Does NOT change data rows.
+T = readtable(pathCSV, 'VariableNamingRule','preserve');
+W = width(T);
+if W < 26
+    error('File %s has fewer than 26 columns; expected Year,Month,(Day,),1..24.', pathCSV);
+end
+if W == 26
+    hdr = [{'Year','Month'}, arrayfun(@num2str, 1:24, 'uni', 0)];
+    T.Properties.VariableNames = hdr;
+else
+    % keep only first 27 columns if extra cruft is present
+    if W > 27
+        T = T(:,1:27);
+    end
+    hdr = [{'Year','Month','Day'}, arrayfun(@num2str, 1:24, 'uni', 0)];
+    T.Properties.VariableNames = hdr;
+end
+writetable(T, pathCSV);
+end
+
+function [dtAll, yMW] = read_calendar_csv_flexible(pathCSV)
+% Reads a file with header:
+%   Year,Month,1..24  OR  Year,Month,Day,1..24
+% Builds a datetime timeline; if Day missing, synthesizes it within each (Y,M).
+T = readtable(pathCSV, 'VariableNamingRule','preserve');
+names = string(T.Properties.VariableNames);
+
+% locate Y/M/D
+yIdx = find(strcmpi(names,'Year') ,1); if isempty(yIdx), yIdx = 1; end
+mIdx = find(strcmpi(names,'Month'),1); if isempty(mIdx), mIdx = 2; end
+dIdx = find(strcmpi(names,'Day')  ,1); % may be empty
+
+% hour columns (numeric names)
+isHour = false(size(names));
+for i = 1:numel(names)
+    isHour(i) = ~isempty(regexp(names(i), '^\d+$', 'once'));
+end
+hourCols = find(isHour);
+if isempty(hourCols), hourCols = 4:numel(names); end
+% sort hours by numeric value
+hnums = arrayfun(@(ix) str2double(names(ix)), hourCols);
+[~,ord] = sort(hnums); hourCols = hourCols(ord);
+
+% pull Y/M/(D?)
+Y = T{:, yIdx}; M = T{:, mIdx};
+if ~isnumeric(Y), Y = str2double(string(Y)); end
+if ~isnumeric(M), M = str2double(string(M)); end
+
+if ~isempty(dIdx)
+    D = T{:, dIdx};
+    if ~isnumeric(D), D = str2double(string(D)); end
+else
+    % synthesize Day index per (Y,M)
+    groups = findgroups(Y, M);
+    D = zeros(height(T),1);
+    ug = unique(groups).';
+    for g = ug
+        idx = (groups==g);
+        D(idx) = (1:sum(idx)).';
+    end
+end
+
+% pull hourly block
+block = T{:, hourCols};
+if ~isnumeric(block), block = str2double(string(block)); end
+
+% drop junk rows if any fields failed to parse
+junk = isnan(Y) | isnan(M) | isnan(D);
+if any(junk)
+    Y(junk) = []; M(junk) = []; D(junk) = [];
+    block(junk,:) = [];
+end
+
+% datetime matrix (days x H)
+H = size(block,2);
+days = datetime(Y, M, D);
+daysMat = repmat(days, 1, H);
+hrOff   = repmat(hours(0:H-1), numel(days), 1);
+tmat    = daysMat + hrOff;
+
+% stack
+dtAll = reshape(tmat.', [], 1);
+yMW   = reshape(block.', [], 1);
+end
+
+function write_calendar_csv_clean(pathCSV, dtAll, yMW)
+% Writes Year,Month,Day,1..24 with clean header & safe hour mapping
+daysAll = dateshift(dtAll, 'start', 'day');
+[uniqDays, ~, gi] = unique(daysAll);
+
+H = 24; M = numel(uniqDays);
+mat = NaN(M, H);
+
+for k = 1:M
+    idx = (gi == k);
+    t   = dtAll(idx);
+    y   = yMW(idx);
+
+    % sort and map hours
+    [t, ord] = sort(t); y = y(ord);
+    hh = hour(t); hh = round(hh);
+    valid = (hh >= 0) & (hh <= 23);
+    hh = hh(valid); y = y(valid);
+    [~, firstPos] = unique(hh, 'first');
+    hh = hh(firstPos); y = y(firstPos);
+
+    cols = hh + 1;            % 0..23 -> 1..24
+    mat(k, cols) = y;
+end
+
+hdr = [{'Year','Month','Day'}, arrayfun(@num2str, 1:24, 'uni', 0)];
+out = array2table(mat, 'VariableNames', hdr(4:end));
+out = addvars(out, year(uniqDays), month(uniqDays), day(uniqDays), 'Before',1, ...
+              'NewVariableNames', {'Year','Month','Day'});
+
+writetable(out, pathCSV);
+end
+
+function p = find_withoutEV_baseline(statePath, stName, root)
+% search in state folder first, then main folder
+cands = [
+    string(fullfile(statePath, sprintf('%s_RefYear_2023_STEP_CHANGE_POE10_withoutEV.csv', stName)))
+    string(fullfile(statePath, sprintf('%s_RefYear_2023_STEP_CHANGE_POE10_OPSO_MODELLING_PVLITE.csv', stName)))
+    string(fullfile(root,     sprintf('%s_RefYear_2023_STEP_CHANGE_POE10_withoutEV.csv', stName)))
+];
+p = '';
+for i=1:numel(cands)
+    if exist(cands(i), 'file')
+        p = cands(i);
+        fprintf('[info] withoutEV: %s\n', p);
+        return;
+    end
+end
+end
+
+function make_firstweek_subplot(dtAll, EVu, EVnet, years_to_plot, monthNum, titleStub, outDir)
+% Plots July first 168 hours for requested years (if available)
+for y = years_to_plot
+    idx = (year(dtAll)==y & month(dtAll)==monthNum);
+    if ~any(idx)
+        fprintf('[plot] %s — no July %d data after cleaning; skipping.\n', titleStub, y);
+        continue;
+    end
+    t = dtAll(idx); u = EVu(idx); x = EVnet(idx);
+    N = min(168, numel(t));
+
+    f = figure('Color','w','Position',[80 80 1100 700]);
+    tiledlayout(f, 2,1,'TileSpacing','compact','Padding','compact');
+
+    nexttile; plot(t(1:N), u(1:N), 'LineWidth',1.2); grid on;
+    ylabel('MW'); title(sprintf('Uncontrolled EV — first %d hours (%d-%02d)', N, y, monthNum));
+
+    nexttile; plot(t(1:N), x(1:N), 'LineWidth',1.2); grid on;
+    ylabel('MW'); xlabel('Time');
+    title(sprintf('Composite EV (mob+flex) — first %d hours (%d-%02d)', N, y, monthNum));
+
+    sgtitle(sprintf('%s', titleStub));
+    png = fullfile(outDir, sprintf('%s_firstweek_%d%02d.png', regexprep(titleStub,'\s+','_'), y, monthNum));
+    try, exportgraphics(f, png, 'Resolution',150); catch, saveas(f, png); end
+    close(f);
+end
+end

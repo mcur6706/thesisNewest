@@ -1,0 +1,229 @@
+function reshape_ev_profiles(inputFile, outputDir, scenarioNames)
+%RESHAPE_EV_PROFILES  Build coordinated EV charging traces from a baseline week.
+%   reshape_ev_profiles(INPUTFILE, OUTPUTDIR, SCENARIONAMES) reads the
+%   normalised EV charging traces contained in INPUTFILE.  The input file is
+%   expected to contain the columns Year, Month, Day followed by 24 hourly
+%   values (1..24) representing the normalised charging profile.  The file
+%   contains a 7-day baseline profile in its first week and the remaining
+%   rows are scalar multiples of that week.
+%
+%   The function reshapes the first week according to a set of coordination
+%   heuristics that emulate different VPP control objectives (evening bump,
+%   solar soak, peak clipping, etc.).  For every scenario, the reshaped week
+%   is scaled using the same daily scalar factors as the original data to
+%   produce a full-length trace and then written to OUTPUTDIR as a CSV file.
+%
+%   SCENARIONAMES is an optional cell array of scenario identifiers.  When it
+%   is omitted or empty, all built-in scenarios are generated.  See the helper
+%   function LOCAL_SCENARIO_DEFINITIONS at the bottom of this file for the
+%   available identifiers and the hour bands (in local time) that receive the
+%   highest/lowest power after reshaping.
+%
+%   Example
+%       reshape_ev_profiles('ev_traces.csv', 'output');
+%
+%   See also writetable, readtable
+
+% Copyright (c) 2024.
+
+arguments
+    inputFile (1, :) char
+    outputDir (1, :) char
+    scenarioNames = []
+end
+
+if ~isfile(inputFile)
+    error('reshape_ev_profiles:FileNotFound', ...
+        'Input file "%s" does not exist.', inputFile);
+end
+
+if ~exist(outputDir, 'dir')
+    mkdir(outputDir);
+end
+
+data = readtable(inputFile);
+
+if width(data) < 27
+    error('reshape_ev_profiles:UnexpectedFormat', ...
+        'Input file must contain Year/Month/Day columns followed by 24 hourly values.');
+end
+
+timeCols = data(:, 1:3);
+hourColNames = data.Properties.VariableNames(4:end);
+values = data{:, 4:end};
+
+if size(values, 2) ~= 24
+    error('reshape_ev_profiles:UnexpectedFormat', ...
+        'Detected %d hourly columns; expected 24.', size(values, 2));
+end
+
+numDays = size(values, 1);
+if numDays < 7
+    error('reshape_ev_profiles:InsufficientData', ...
+        'At least 7 days of data (one week) are required.');
+end
+
+baseWeek = values(1:7, :);
+scenarioDefs = local_scenario_definitions();
+
+if isempty(scenarioNames)
+    scenarioNames = fieldnames(scenarioDefs);
+elseif ischar(scenarioNames) || isstring(scenarioNames)
+    scenarioNames = cellstr(scenarioNames);
+else
+    scenarioNames = cellstr(scenarioNames(:));
+end
+
+for s = 1:numel(scenarioNames)
+    scenarioId = scenarioNames{s};
+    if ~isfield(scenarioDefs, scenarioId)
+        error('reshape_ev_profiles:UnknownScenario', ...
+            'Unknown scenario "%s". See local_scenario_definitions for valid options.', scenarioId);
+    end
+
+    rule = scenarioDefs.(scenarioId);
+    templateWeek = zeros(size(baseWeek));
+    for dayIdx = 1:7
+        templateWeek(dayIdx, :) = apply_day_rule(baseWeek(dayIdx, :), rule);
+    end
+
+    scenarioValues = zeros(size(values));
+    for day = 1:numDays
+        templateIdx = mod(day - 1, 7) + 1;
+        baseDay = baseWeek(templateIdx, :);
+        dayValues = values(day, :);
+        scale = compute_daily_scale(dayValues, baseDay);
+        scenarioValues(day, :) = templateWeek(templateIdx, :) * scale;
+    end
+
+    outTable = [timeCols, array2table(scenarioValues, 'VariableNames', hourColNames)];
+    outFile = fullfile(outputDir, scenarioId + "_ev_profile.csv");
+    writetable(outTable, outFile);
+
+    fprintf('Scenario "%s" written to %s\n', scenarioId, outFile);
+end
+
+end
+
+function reshapedDay = apply_day_rule(dayValues, rule)
+%APPLY_DAY_RULE Reassign hourly values based on high/low hour bands.
+
+numHours = numel(dayValues);
+hourIdx = 1:numHours;
+
+if isfield(rule, 'charge_hours')
+    chargeHours = unique(rule.charge_hours);
+else
+    chargeHours = [];
+end
+
+if isfield(rule, 'discharge_hours')
+    dischargeHours = setdiff(unique(rule.discharge_hours), chargeHours, 'stable');
+else
+    dischargeHours = [];
+end
+
+otherHours = setdiff(hourIdx, union(chargeHours, dischargeHours), 'stable');
+
+[~, ascOrder] = sort(dayValues, 'ascend');
+[~, descOrder] = sort(dayValues, 'descend');
+
+assigned = false(size(dayValues));
+reshapedDay = zeros(size(dayValues));
+
+% Assign the lowest values to discharge hours (V2G discharge windows).
+for k = 1:numel(dischargeHours)
+    hour = dischargeHours(k);
+    srcIdx = ascOrder(find(~assigned(ascOrder), 1, 'first'));
+    reshapedDay(hour) = dayValues(srcIdx);
+    assigned(srcIdx) = true;
+end
+
+% Assign the highest remaining values to charge hours.
+for k = 1:numel(chargeHours)
+    hour = chargeHours(k);
+    srcIdx = descOrder(find(~assigned(descOrder), 1, 'first'));
+    reshapedDay(hour) = dayValues(srcIdx);
+    assigned(srcIdx) = true;
+end
+
+% Fill the remaining hours in chronological order using the unused values.
+remainingSrc = hourIdx(~assigned);
+remainingValues = dayValues(remainingSrc);
+for k = 1:numel(otherHours)
+    hour = otherHours(k);
+    reshapedDay(hour) = remainingValues(k);
+end
+
+end
+
+function scale = compute_daily_scale(actualDay, baseDay)
+%COMPUTE_DAILY_SCALE  Recover the scalar used to expand the baseline day.
+
+baseEnergy = sum(baseDay);
+if abs(baseEnergy) < 1e-12
+    if all(abs(actualDay) < 1e-12)
+        scale = 0;
+    else
+        scale = 1; % default fallback if base is zero but actual is not
+    end
+else
+    scale = sum(actualDay) / baseEnergy;
+end
+
+end
+
+function defs = local_scenario_definitions()
+%LOCAL_SCENARIO_DEFINITIONS  Built-in VPP coordination heuristics.
+
+defs = struct();
+
+defs.after_work_evening_bump = struct( ...
+    'description', 'Classic evening bump; prioritise 17:00-23:00 charging with light morning discharge.', ...
+    'charge_hours', 17:23, ...
+    'discharge_hours', 6:8 ...
+    );
+
+defs.solar_soak_evening_v2g = struct( ...
+    'description', 'Midday charging from rooftop solar with evening V2G discharge.', ...
+    'charge_hours', 10:16, ...
+    'discharge_hours', 18:22 ...
+    );
+
+defs.night_valley_morning_support = struct( ...
+    'description', 'Valley filling overnight (00:00-06:00) plus morning shoulder support.', ...
+    'charge_hours', [1:6 7:9], ...
+    'discharge_hours', 17:20 ...
+    );
+
+defs.workplace_daytime = struct( ...
+    'description', 'Daytime workplace charging (09:00-17:00) with evening discharge window.', ...
+    'charge_hours', 9:17, ...
+    'discharge_hours', 18:21 ...
+    );
+
+defs.peak_clipping = struct( ...
+    'description', 'DR-style peak clipping with targeted 17:00-20:00 discharge and nightly recharge.', ...
+    'charge_hours', 1:4, ...
+    'discharge_hours', 17:20 ...
+    );
+
+defs.two_hump_commuter = struct( ...
+    'description', 'AM/PM commuter peaks (06:00-09:00, 16:00-20:00) with light midday discharge.', ...
+    'charge_hours', [6:9 16:20], ...
+    'discharge_hours', 11:14 ...
+    );
+
+defs.pv_firming_ramp = struct( ...
+    'description', 'PV firming with 10:00-16:00 charging and ramp support 16:00-20:00 discharge.', ...
+    'charge_hours', 10:16, ...
+    'discharge_hours', 16:20 ...
+    );
+
+defs.near_optimal_flattening = struct( ...
+    'description', 'Near-optimal daily flattening: broad 08:00-16:00 charging, 18:00-22:00 discharge.', ...
+    'charge_hours', 8:16, ...
+    'discharge_hours', 18:22 ...
+    );
+
+end

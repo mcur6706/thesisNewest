@@ -1,0 +1,1028 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>postmast</title>
+<meta name="generator" content="MATLAB 24.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2025-10-20">
+<meta name="DC.source" content="postmast.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">batch_postmast_compare.m</a>
+</li>
+<li>
+<a href="#2">---------- User options ----------</a>
+</li>
+<li>
+<a href="#3">---------- Load baseline once ----------</a>
+</li>
+<li>
+<a href="#4">---------- Storage for combined results ----------</a>
+</li>
+<li>
+<a href="#5">---------- Loop over targets ----------</a>
+</li>
+<li>
+<a href="#6">---------- Combined summary ----------</a>
+</li>
+<li>
+<a href="#7">===================== helpers =====================</a>
+</li>
+</ul>
+</div>
+<h2 id="1">batch_postmast_compare.m</h2>
+<p>Baseline A = solution_1.csv Compare A vs solution_x.csv for x = 2:19 Skip first 24h, analyze overlap: idx = 25 : min(height(A),height(B)) Prints per-pair tables + one combined summary. Saves a plot per pair if desired.</p>
+<pre class="codeinput">clc; clear; close <span class="string">all</span>;
+</pre>
+<h2 id="2">---------- User options ----------</h2>
+<pre class="codeinput">baselineFile = <span class="string">'solution_1.csv'</span>;
+compareRange = 2:19;     <span class="comment">% solution_2..solution_19</span>
+EveningStart = 16;       <span class="comment">% 4 pm</span>
+EveningHours = 4;        <span class="comment">% -&gt; 8 pm</span>
+SavePlot     = true;
+
+<span class="keyword">if</span> ~exist(baselineFile,<span class="string">'file'</span>)
+    error(<span class="string">'Missing baseline file: %s'</span>, baselineFile);
+<span class="keyword">end</span>
+</pre>
+<h2 id="3">---------- Load baseline once ----------</h2>
+<pre class="codeinput">TA = readtable(baselineFile);
+Afull = extractSeries(TA);
+nA    = height(TA);
+</pre>
+<h2 id="4">---------- Storage for combined results ----------</h2>
+<pre class="codeinput">allRows = {};  <span class="comment">% accumulate rows for combined table</span>
+</pre>
+<h2 id="5">---------- Loop over targets ----------</h2>
+<pre class="codeinput">
+<span class="keyword">for</span> x = compareRange
+    targetFile = sprintf(<span class="string">'solution_%d.csv'</span>, x);
+    <span class="keyword">if</span> ~exist(targetFile,<span class="string">'file'</span>)
+        fprintf(<span class="string">'Skipping: %s (not found)\n'</span>, targetFile);
+        <span class="keyword">continue</span>;
+    <span class="keyword">end</span>
+
+    TB = readtable(targetFile);
+    Bfull = extractSeries(TB);
+
+    nB = height(TB);
+    nMin = min(nA, nB);
+    <span class="keyword">if</span> nMin &lt; 25
+        fprintf(<span class="string">'Skipping: %s (overlap beyond 24h too small: A=%d, B=%d)\n'</span>, targetFile, nA, nB);
+        <span class="keyword">continue</span>;
+    <span class="keyword">end</span>
+
+    <span class="comment">% Overlap slice after skipping first day</span>
+    idx = (25:nMin)';
+    A = subsetSeries(Afull, idx);
+    B = subsetSeries(Bfull, idx);
+
+    <span class="comment">% Compute metrics</span>
+    MA = compute_metrics(A, EveningStart, EveningHours);
+    MB = compute_metrics(B, EveningStart, EveningHours);
+
+    <span class="comment">% ----- Per-pair table -----</span>
+    fprintf(<span class="string">'\n=== %s (A=solution_1) vs (B=%s) | hours %d..%d ===\n'</span>, <span class="keyword">...</span>
+        baselineFile, targetFile, idx(1), idx(end));
+    rows = {
+     <span class="string">'Peak net load (MW)'</span>,             MA.peak_net_load,             MB.peak_net_load,             MA.peak_net_load - MB.peak_net_load,  <span class="string">'&darr; better'</span>;
+     <span class="string">'Min net load (MW)'</span>,              MA.min_net_load,              MB.min_net_load,              MB.min_net_load - MA.min_net_load,    <span class="string">'context'</span>;
+     <span class="string">'Max 1h ramp up (MW/h)'</span>,          MA.max_ramp_up_1h,            MB.max_ramp_up_1h,            MA.max_ramp_up_1h - MB.max_ramp_up_1h,<span class="string">'&darr; better'</span>;
+     <span class="string">'Max 1h ramp down (MW/h)'</span>,        MA.max_ramp_dn_1h,            MB.max_ramp_dn_1h,            MA.max_ramp_dn_1h - MB.max_ramp_dn_1h,<span class="string">'&darr; better'</span>;
+     <span class="string">'Max 3h ramp up (MW/3h)'</span>,         MA.max_ramp_up_3h,            MB.max_ramp_up_3h,            MA.max_ramp_up_3h - MB.max_ramp_up_3h,<span class="string">'&darr; better'</span>;
+     <span class="string">'Max 3h ramp down (MW/3h)'</span>,       MA.max_ramp_dn_3h,            MB.max_ramp_dn_3h,            MA.max_ramp_dn_3h - MB.max_ramp_dn_3h,<span class="string">'&darr; better'</span>;
+     <span class="string">'Evening ramp (MW)'</span>,              MA.evening_ramp,              MB.evening_ramp,              MA.evening_ramp - MB.evening_ramp,    <span class="string">'&darr; better'</span>;
+     <span class="string">'Net-load 95-5 spread (MW)'</span>,      MA.net_spread_95_5,           MB.net_spread_95_5,           MA.net_spread_95_5 - MB.net_spread_95_5,<span class="string">'&darr; better'</span>;
+     <span class="string">'VRE curtailment (MWh)'</span>,          MA.curtail_MWh,               MB.curtail_MWh,               MA.curtail_MWh - MB.curtail_MWh,      <span class="string">'&darr; better'</span>;
+     <span class="string">'Curtailment (% of VRE avail)'</span>,   MA.curtail_pct,               MB.curtail_pct,               MA.curtail_pct - MB.curtail_pct,      <span class="string">'&darr; better'</span>;
+     <span class="string">'Unserved energy (MWh)'</span>,          MA.uee_MWh,                   MB.uee_MWh,                   MA.uee_MWh - MB.uee_MWh,              <span class="string">'&darr; better'</span>;
+     <span class="string">'UEE hours (#)'</span>,                  MA.uee_hours,                 MB.uee_hours,                 MA.uee_hours - MB.uee_hours,          <span class="string">'&darr; better'</span>;
+    };
+    deltaTable = cell2table(rows, <span class="string">'VariableNames'</span>, <span class="keyword">...</span>
+        {<span class="string">'Metric'</span>,<span class="string">'A'</span>,<span class="string">'B'</span>,<span class="string">'A_minus_B'</span>,<span class="string">'GoodDirection'</span>});
+    disp(deltaTable);
+
+    <span class="comment">% ----- Combined summary row -----</span>
+    allRows(end+1, :) = { <span class="keyword">...</span>
+        targetFile, idx(1), idx(end), <span class="keyword">...</span>
+        MA.peak_net_load, MB.peak_net_load, MA.peak_net_load - MB.peak_net_load, <span class="keyword">...</span>
+        MA.max_ramp_up_1h, MB.max_ramp_up_1h, MA.max_ramp_up_1h - MB.max_ramp_up_1h, <span class="keyword">...</span>
+        MA.net_spread_95_5, MB.net_spread_95_5, MA.net_spread_95_5 - MB.net_spread_95_5, <span class="keyword">...</span>
+        MA.evening_ramp, MB.evening_ramp, MA.evening_ramp - MB.evening_ramp, <span class="keyword">...</span>
+        MA.curtail_MWh, MB.curtail_MWh, MA.curtail_MWh - MB.curtail_MWh, <span class="keyword">...</span>
+        MA.curtail_pct, MB.curtail_pct, MA.curtail_pct - MB.curtail_pct, <span class="keyword">...</span>
+        MA.uee_MWh, MB.uee_MWh, MA.uee_MWh - MB.uee_MWh, <span class="keyword">...</span>
+        MA.uee_hours, MB.uee_hours, MA.uee_hours - MB.uee_hours };
+
+    <span class="comment">% ----- Plot per pair -----</span>
+    <span class="keyword">if</span> SavePlot
+        f = figure(<span class="string">'Color'</span>,<span class="string">'w'</span>,<span class="string">'Position'</span>,[100 100 1200 500]);
+        t = idx;
+        subplot(1,2,1);
+        plot(t, A.net_load, <span class="string">'LineWidth'</span>,1.1); hold <span class="string">on</span>;
+        plot(t, B.net_load, <span class="string">'LineWidth'</span>,1.1);
+        xlabel(<span class="string">'Hour index'</span>); ylabel(<span class="string">'MW'</span>); title(<span class="string">'Net load (proxy = non-VRE dispatch)'</span>);
+        legend(<span class="string">'A: solution_1'</span>,[<span class="string">'B: '</span> targetFile], <span class="string">'Location'</span>,<span class="string">'best'</span>);
+
+        subplot(1,2,2);
+        plot(t(2:end), diff(A.net_load), <span class="string">'LineWidth'</span>,1.1); hold <span class="string">on</span>;
+        plot(t(2:end), diff(B.net_load), <span class="string">'LineWidth'</span>,1.1);
+        xlabel(<span class="string">'Hour index'</span>); ylabel(<span class="string">'MW/h'</span>); title(<span class="string">'1-hour net-load ramp'</span>);
+        legend(<span class="string">'A: solution_1'</span>,[<span class="string">'B: '</span> targetFile], <span class="string">'Location'</span>,<span class="string">'best'</span>);
+
+        out = sprintf(<span class="string">'postmast_compare_solution_1_vs_%s_overlap_h%dto%d.png'</span>, <span class="keyword">...</span>
+                      erase(targetFile,<span class="string">'.csv'</span>), idx(1), idx(end));
+        exportgraphics(f, out, <span class="string">'Resolution'</span>,150);
+        fprintf(<span class="string">'Saved plot: %s\n'</span>, out);
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre>
+<img vspace="5" hspace="5" src="postmast_01.png" alt=""> <img vspace="5" hspace="5" src="postmast_02.png" alt=""> <img vspace="5" hspace="5" src="postmast_03.png" alt=""> <img vspace="5" hspace="5" src="postmast_04.png" alt=""> <img vspace="5" hspace="5" src="postmast_05.png" alt=""> <img vspace="5" hspace="5" src="postmast_06.png" alt=""> <img vspace="5" hspace="5" src="postmast_07.png" alt=""> <img vspace="5" hspace="5" src="postmast_08.png" alt=""> <img vspace="5" hspace="5" src="postmast_09.png" alt=""> <img vspace="5" hspace="5" src="postmast_10.png" alt=""> <img vspace="5" hspace="5" src="postmast_11.png" alt=""> <img vspace="5" hspace="5" src="postmast_12.png" alt=""> <img vspace="5" hspace="5" src="postmast_13.png" alt=""> <img vspace="5" hspace="5" src="postmast_14.png" alt=""> <img vspace="5" hspace="5" src="postmast_15.png" alt=""> <img vspace="5" hspace="5" src="postmast_16.png" alt=""> <img vspace="5" hspace="5" src="postmast_17.png" alt=""> <img vspace="5" hspace="5" src="postmast_18.png" alt=""> <h2 id="6">---------- Combined summary ----------</h2>
+<pre class="codeinput">
+<span class="keyword">if</span> ~isempty(allRows)
+    Combined = cell2table(allRows, <span class="string">'VariableNames'</span>, {
+        <span class="string">'TargetFile'</span>,<span class="string">'HourStart'</span>,<span class="string">'HourEnd'</span>, <span class="keyword">...</span>
+        <span class="string">'Peak_A'</span>,<span class="string">'Peak_B'</span>,<span class="string">'Delta_Peak_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'Max1hUp_A'</span>,<span class="string">'Max1hUp_B'</span>,<span class="string">'Delta_Max1hUp_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'Spread95_5_A'</span>,<span class="string">'Spread95_5_B'</span>,<span class="string">'Delta_Spread_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'EveningRamp_A'</span>,<span class="string">'EveningRamp_B'</span>,<span class="string">'Delta_EveningRamp_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'CurtailMWh_A'</span>,<span class="string">'CurtailMWh_B'</span>,<span class="string">'Delta_CurtailMWh_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'CurtailPct_A'</span>,<span class="string">'CurtailPct_B'</span>,<span class="string">'Delta_CurtailPct_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'UEEMWh_A'</span>,<span class="string">'UEEMWh_B'</span>,<span class="string">'Delta_UEEMWh_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'UEEHours_A'</span>,<span class="string">'UEEHours_B'</span>,<span class="string">'Delta_UEEHours_AminusB'</span> <span class="keyword">...</span>
+    });
+
+    <span class="comment">% Sort by peak reduction (largest positive A-B first)</span>
+    Combined = sortrows(Combined, <span class="string">'Delta_Peak_AminusB'</span>, <span class="string">'descend'</span>);
+
+    fprintf(<span class="string">'\n================== Combined Summary (A = solution_1) ==================\n'</span>);
+    disp(Combined);
+
+    <span class="comment">% Optional: write to CSV</span>
+    <span class="comment">% writetable(Combined, 'postmast_combined_summary_vs_solution_1.csv');</span>
+<span class="keyword">else</span>
+    fprintf(<span class="string">'\nNo comparisons completed.\n'</span>);
+<span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">
+================== Combined Summary (A = solution_1) ==================
+        TargetFile         HourStart    HourEnd    Peak_A    Peak_B    Delta_Peak_AminusB    Max1hUp_A    Max1hUp_B    Delta_Max1hUp_AminusB    Spread95_5_A    Spread95_5_B    Delta_Spread_AminusB    EveningRamp_A    EveningRamp_B    Delta_EveningRamp_AminusB    CurtailMWh_A    CurtailMWh_B    Delta_CurtailMWh_AminusB    CurtailPct_A    CurtailPct_B    Delta_CurtailPct_AminusB    UEEMWh_A    UEEMWh_B    Delta_UEEMWh_AminusB    UEEHours_A    UEEHours_B    Delta_UEEHours_AminusB
+    ___________________    _________    _______    ______    ______    __________________    _________    _________    _____________________    ____________    ____________    ____________________    _____________    _____________    _________________________    ____________    ____________    ________________________    ____________    ____________    ________________________    ________    ________    ____________________    __________    __________    ______________________
+
+    {'solution_10.csv'}       25          168      22275     13108             9167.3         3027.9       1866.6              1161.3              8664.6            2686              5978.7               2701            2665.5                   35.45                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_7.csv' }       25          168      22275     21998             277.52         3027.9       3341.4             -313.46              8664.6          8029.1               635.5               2701            2109.1                  591.85                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_2.csv' }       25          168      22275     21998             277.52         3027.9         2861              166.94              8664.6          7753.3              911.31               2701            2109.1                  591.85                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_5.csv' }       25          168      22275     21998             277.52         3027.9       2970.5              57.455              8664.6          8067.3              597.27               2701            1903.2                  797.79                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_3.csv' }       25          168      22275     22025             249.85         3027.9       2947.7              80.215              8664.6          7755.4              909.25               2701            2751.5                 -50.503                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_4.csv' }       25          168      22275     22025             249.85         3027.9       2856.6              171.38              8664.6          7765.2              899.44               2701            2950.5                 -249.51                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_6.csv' }       25          168      22275     22025             249.85         3027.9       2852.1              175.85              8664.6          7422.8              1241.9               2701            2950.5                 -249.51                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_17.csv'}       25          168      22275     22268             7.4281         3027.9       2827.5              200.49              8664.6          8120.4              544.23               2701            3038.9                 -337.95                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_16.csv'}       25          168      22275     22268             7.4281         3027.9       2827.8              200.11              8664.6          8120.3              544.35               2701            3038.2                 -337.26                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_18.csv'}       25          168      22275     22275         9.4587e-11         3027.9       2864.7               163.2              8664.6          7693.3              971.34               2701            2841.4                 -140.42                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_14.csv'}       25          168      22275     22275          7.276e-11         3027.9       2845.5              182.44              8664.6          7530.8              1133.8               2701            2469.3                  231.61                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_15.csv'}       25          168      22275     22275         6.5484e-11         3027.9       2845.5              182.44              8664.6          7532.2              1132.5               2701              2472                  228.97                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_13.csv'}       25          168      22275     22275         1.4552e-11         3027.9         2830               197.9              8664.6          7663.1              1001.5               2701            2501.9                  199.03                  0           1.819e-12             -1.819e-12                0           2.9664e-16           -2.9664e-16              0           0                 0                  0             0                   0           
+    {'solution_8.csv' }       25          168      22275     22275          3.638e-12         3027.9       2833.4              194.56              8664.6          7713.3              951.34               2701            2847.8                 -146.81                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_9.csv' }       25          168      22275     22275                  0         3027.9       2833.4              194.56              8664.6          7714.5              950.13               2701            2849.1                 -148.11                  0                   0                      0                0                    0                     0              0           0                 0                  0             0                   0           
+    {'solution_11.csv'}       25          168      22275     22275                  0         3027.9       2862.3              165.61              8664.6          7958.8              705.84               2701            3048.2                 -347.29                  0           1.819e-12             -1.819e-12                0           2.9664e-16           -2.9664e-16              0           0                 0                  0             0                   0           
+    {'solution_19.csv'}       25          168      22275     22275                  0         3027.9       2863.7              164.22              8664.6          7694.6              969.99               2701            2842.8                 -141.86                  0           1.819e-12             -1.819e-12                0           2.9664e-16           -2.9664e-16              0           0                 0                  0             0                   0           
+    {'solution_12.csv'}       25          168      22275     22275         -3.638e-12         3027.9         2830               197.9              8664.6          7662.1              1002.6               2701            2502.5                  198.48                  0           1.819e-12             -1.819e-12                0           2.9664e-16           -2.9664e-16              0           0                 0                  0             0                   0           
+
+</pre>
+<h2 id="7">===================== helpers =====================</h2>
+<pre class="codeinput">
+<span class="keyword">function</span> Ssub = subsetSeries(S, idx)
+Ssub = S;
+fields = fieldnames(S);
+<span class="keyword">for</span> i = 1:numel(fields)
+    v = S.(fields{i});
+    <span class="keyword">if</span> ~isempty(v) &amp;&amp; isvector(v) &amp;&amp; numel(v) &gt;= max(idx)
+        Ssub.(fields{i}) = v(idx);
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> S = extractSeries(T)
+<span class="comment">% For files with Pwr_Gen_var_*, Pwr_curtailed_*, unserved_demand_*.</span>
+names = T.Properties.VariableNames;
+isGen   = startsWith(names,<span class="string">'Pwr_Gen_var_'</span>);
+genCols = names(isGen);
+
+<span class="comment">% Tag VRE (edit/add heuristics if needed)</span>
+isVRE = false(size(genCols));
+<span class="keyword">for</span> k = 1:numel(genCols)
+    nm = genCols{k};
+    isVRE(k) = contains(nm,<span class="string">'Wind'</span>,<span class="string">'IgnoreCase'</span>,true) <span class="keyword">...</span>
+            || contains(nm,<span class="string">'Solar'</span>,<span class="string">'IgnoreCase'</span>,true) <span class="keyword">...</span>
+            || contains(nm,<span class="string">'PV'</span>,<span class="string">'IgnoreCase'</span>,true);
+<span class="keyword">end</span>
+vreCols    = genCols(isVRE);
+nonVreCols = genCols(~isVRE);
+
+S.time     = pick(T, {<span class="string">'Time'</span>,<span class="string">'time'</span>,<span class="string">'Hour'</span>,<span class="string">'t'</span>}, []);
+vreDisp    = rowSum(T, vreCols);
+nonVreGen  = rowSum(T, nonVreCols);
+curt       = rowSum(T, names(startsWith(names,<span class="string">'Pwr_curtailed_'</span>)));
+uee        = rowSum(T, names(startsWith(names,<span class="string">'unserved_demand_'</span>)));
+
+<span class="comment">% Net-load proxy = residual supplied by conventional fleet</span>
+S.net_load = nonVreGen;
+
+<span class="comment">% Curtailment % uses VRE_available = dispatched + curtailed</span>
+S.vreAv    = vreDisp + curt;
+S.curt     = curt;
+S.uee      = uee;
+
+<span class="comment">% Placeholders (not used here)</span>
+S.price    = [];
+S.charge   = [];
+S.dis      = [];
+S.load     = [];
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> x = pick(T, aliases, requiredFlag)
+x = [];
+<span class="keyword">for</span> k = 1:numel(aliases)
+    j = find(strcmpi(T.Properties.VariableNames, aliases{k}), 1, <span class="string">'first'</span>);
+    <span class="keyword">if</span> ~isempty(j), x = T{:,j}; <span class="keyword">break</span>; <span class="keyword">end</span>
+<span class="keyword">end</span>
+<span class="keyword">if</span> isempty(x) &amp;&amp; isequal(requiredFlag,<span class="string">'required'</span>)
+    error(<span class="string">'Required column missing: %s'</span>, strjoin(aliases,<span class="string">', '</span>));
+<span class="keyword">end</span>
+<span class="keyword">if</span> ~isempty(x) &amp;&amp; ~isvector(x), x = sum(x,2); <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> M = compute_metrics(S, EveningStart, EveningHours)
+N = numel(S.net_load);
+
+<span class="comment">% Ramps</span>
+d1 = diff(S.net_load);                 <span class="comment">% 1h</span>
+w3 = movsum(d1, 3-1); w3 = w3(2:end);  <span class="comment">% ~3h total change</span>
+
+<span class="comment">% Evening ramp within the slice (mod 24 on the subset)</span>
+h0 = EveningStart; H = EveningHours;
+idx = (mod((1:N)'-1,24) &gt;= h0) &amp; (mod((1:N)'-1,24) &lt; h0+H);
+evening_ramp = NaN;
+<span class="keyword">if</span> any(idx)
+    t = find(idx);
+    blocks = splitBlocks(t);
+    evRamps = zeros(numel(blocks),1);
+    <span class="keyword">for</span> b=1:numel(blocks)
+        seg = blocks{b};
+        evRamps(b) = S.net_load(seg(end)) - S.net_load(seg(1));
+    <span class="keyword">end</span>
+    evening_ramp = max(evRamps); <span class="comment">% MW</span>
+<span class="keyword">end</span>
+
+<span class="comment">% Curtail / UEE</span>
+curt_MWh = sum(zeroIfEmpty(S.curt),<span class="string">'omitnan'</span>);
+vre_MWh  = sum(zeroIfEmpty(S.vreAv),<span class="string">'omitnan'</span>);
+curt_pct = NaN;
+<span class="keyword">if</span> vre_MWh &gt; 0, curt_pct = 100 * curt_MWh / vre_MWh; <span class="keyword">end</span>
+uee_MWh   = sum(zeroIfEmpty(S.uee),<span class="string">'omitnan'</span>);
+uee_hours = sum(zeroIfEmpty(S.uee) &gt; 0,<span class="string">'omitnan'</span>);
+
+<span class="comment">% Package metrics</span>
+M = struct();
+M.peak_net_load            = max(S.net_load,[],<span class="string">'omitnan'</span>);
+M.min_net_load             = min(S.net_load,[],<span class="string">'omitnan'</span>);
+M.net_spread_95_5          = pct(S.net_load,95) - pct(S.net_load,5);
+M.max_ramp_up_1h           = max([0; d1],[],<span class="string">'omitnan'</span>);
+M.max_ramp_dn_1h           = abs(min([0; d1],[],<span class="string">'omitnan'</span>));
+M.max_ramp_up_3h           = max([0; w3],[],<span class="string">'omitnan'</span>);
+M.max_ramp_dn_3h           = abs(min([0; w3],[],<span class="string">'omitnan'</span>));
+M.evening_ramp             = evening_ramp;
+
+M.curtail_MWh              = curt_MWh;
+M.curtail_pct              = curt_pct;
+M.uee_MWh                  = uee_MWh;
+M.uee_hours                = uee_hours;
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> y = zeroIfEmpty(x)
+<span class="keyword">if</span> isempty(x), y = zeros(0,1); <span class="keyword">else</span>, y = x; <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> blocks = splitBlocks(t)
+<span class="keyword">if</span> isempty(t), blocks = {[]}; <span class="keyword">return</span>; <span class="keyword">end</span>
+d = diff(t) &gt; 1;
+edges = [0; find(d); numel(t)];
+blocks = cell(numel(edges)-1,1);
+<span class="keyword">for</span> i=1:numel(blocks)
+    blocks{i} = t(edges(i)+1 : edges(i+1));
+<span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> s = rowSum(T, cols)
+<span class="keyword">if</span> isempty(cols), s = zeros(height(T),1);
+<span class="keyword">else</span>, s = sum(T{:,cols}, 2, <span class="string">'omitnan'</span>);
+<span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> v = pct(x,p)
+x = x(:);
+<span class="keyword">try</span>, v = prctile(x, p);
+<span class="keyword">catch</span>, v = quantile(x, p/100);
+<span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">
+=== solution_1.csv (A=solution_1) vs (B=solution_2.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     21998       277.52    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664    3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9      2861       166.94    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1373.6       362.96    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5128.3       270.87    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    2655.4       467.54    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2109.1       591.85    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    7753.3       911.31    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_2_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_3.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     22025       249.85    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664    3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2947.7       80.215    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1848.8      -112.27    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5448.7      -49.548    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    3420.4      -297.44    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2751.5      -50.503    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    7755.4       909.25    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_3_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_4.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     22025       249.85    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664    3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2856.6       171.38    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1848.8      -112.27    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5122.1       277.06    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    3420.4      -297.44    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2950.5      -249.51    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    7765.2       899.44    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_4_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_5.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     21998      277.52     {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664           0     {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2970.5      57.455     {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1848.8     -112.27     {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5367.3      31.812     {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    3092.1      30.794     {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    1903.2      797.79     {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    8067.3      597.27     {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0           0     {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0           0     {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0           0     {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0           0     {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_5_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_6.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     22025       249.85    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664    3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2852.1       175.85    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1848.8      -112.27    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1      5148       251.09    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    3418.8      -295.91    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2950.5      -249.51    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    7422.8       1241.9    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_6_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_7.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     21998       277.52    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664    3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    3341.4      -313.46    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1373.6       362.96    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5700.2      -301.04    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    2655.4       467.54    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2109.1       591.85    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    8029.1        635.5    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_7_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_8.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     22275    3.638e-12    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664    3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2833.4       194.56    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1669.9       66.608    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5120.9       278.19    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    2975.9       147.02    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2847.8      -146.81    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    7713.3       951.34    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_8_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_9.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     22275            0    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664    3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2833.4       194.56    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1670.7        65.82    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5120.9       278.19    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    2976.6        146.3    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2849.1      -148.11    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    7714.5       950.13    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_9_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_10.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     13108      9167.3     {'&darr; better'} 
+    {'Min net load (MW)'           }     12664    9681.4     -2982.9     {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    1866.6      1161.3     {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1119.2       617.4     {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    2238.3      3160.8     {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    2238.3      884.61     {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2665.5       35.45     {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6      2686      5978.7     {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0           0     {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0           0     {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0           0     {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0           0     {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_10_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_11.csv) | hours 25..168 ===
+                 Metric                   A           B          A_minus_B     GoodDirection
+    ________________________________    ______    __________    ___________    _____________
+
+    {'Peak net load (MW)'          }     22275         22275              0    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664         12664      3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9        2862.3         165.61    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6        1786.4         -49.83    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1        5141.5         257.61    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9        3194.1        -71.235    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701        3048.2        -347.29    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6        7958.8         705.84    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0     1.819e-12     -1.819e-12    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0    2.9664e-16    -2.9664e-16    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0             0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0             0              0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_11_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_12.csv) | hours 25..168 ===
+                 Metric                   A           B          A_minus_B     GoodDirection
+    ________________________________    ______    __________    ___________    _____________
+
+    {'Peak net load (MW)'          }     22275         22275     -3.638e-12    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664         12664              0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9          2830          197.9    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6        1705.7         30.854    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1          5115         284.11    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9        2957.3         165.63    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701        2502.5         198.48    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6        7662.1         1002.6    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0     1.819e-12     -1.819e-12    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0    2.9664e-16    -2.9664e-16    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0             0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0             0              0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_12_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_13.csv) | hours 25..168 ===
+                 Metric                   A           B          A_minus_B     GoodDirection
+    ________________________________    ______    __________    ___________    _____________
+
+    {'Peak net load (MW)'          }     22275         22275     1.4552e-11    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664         12664              0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9          2830          197.9    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6        1704.7         31.864    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1          5115         284.11    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9        2957.3         165.63    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701        2501.9         199.03    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6        7663.1         1001.5    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0     1.819e-12     -1.819e-12    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0    2.9664e-16    -2.9664e-16    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0             0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0             0              0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_13_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_14.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     22275    7.276e-11    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12675       10.246    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2845.5       182.44    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1697.8       38.805    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5116.1       283.06    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    3053.3       69.572    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2469.3       231.61    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    7530.8       1133.8    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_14_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_15.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B     GoodDirection
+    ________________________________    ______    ______    __________    _____________
+
+    {'Peak net load (MW)'          }     22275     22275    6.5484e-11    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12675        10.246    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2845.5        182.44    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1698.7        37.902    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5116.1        283.06    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    3054.2        68.715    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701      2472        228.97    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    7532.2        1132.5    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0             0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0             0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0             0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_15_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_16.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     22268       7.4281    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664    3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2827.8       200.11    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1734.1       2.4233    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5267.3       131.85    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    3198.4      -75.478    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    3038.2      -337.26    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    8120.3       544.35    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_16_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_17.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B    GoodDirection
+    ________________________________    ______    ______    _________    _____________
+
+    {'Peak net load (MW)'          }     22275     22268       7.4281    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664    3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2827.5       200.49    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1734.1       2.4233    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5266.3       132.82    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    3198.4      -75.478    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    3038.9      -337.95    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    8120.4       544.23    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0            0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0            0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_17_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_18.csv) | hours 25..168 ===
+                 Metric                   A         B       A_minus_B     GoodDirection
+    ________________________________    ______    ______    __________    _____________
+
+    {'Peak net load (MW)'          }     22275     22275    9.4587e-11    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664     12664     3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9    2864.7         163.2    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6    1695.8         40.76    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1    5160.5        238.62    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9    3072.2         50.71    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701    2841.4       -140.42    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6    7693.3        971.34    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0         0             0    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0         0             0    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0         0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0         0             0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_18_overlap_h25to168.png
+
+=== solution_1.csv (A=solution_1) vs (B=solution_19.csv) | hours 25..168 ===
+                 Metric                   A           B          A_minus_B     GoodDirection
+    ________________________________    ______    __________    ___________    _____________
+
+    {'Peak net load (MW)'          }     22275         22275              0    {'&darr; better'} 
+    {'Min net load (MW)'           }     12664         12664      3.638e-12    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }    3027.9        2863.7         164.22    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }    1736.6        1695.8         40.744    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }    5399.1        5159.5         239.63    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }    3122.9        3072.2          50.72    {'&darr; better'} 
+    {'Evening ramp (MW)'           }      2701        2842.8        -141.86    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }    8664.6        7694.6         969.99    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }         0     1.819e-12     -1.819e-12    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}         0    2.9664e-16    -2.9664e-16    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }         0             0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }         0             0              0    {'&darr; better'} 
+
+Saved plot: postmast_compare_solution_1_vs_solution_19_overlap_h25to168.png
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024a</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% batch_postmast_compare.m
+% Baseline A = solution_1.csv
+% Compare A vs solution_x.csv for x = 2:19
+% Skip first 24h, analyze overlap: idx = 25 : min(height(A),height(B))
+% Prints per-pair tables + one combined summary. Saves a plot per pair if desired.
+
+clc; clear; close all;
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH User options REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+baselineFile = 'solution_1.csv';
+compareRange = 2:19;     % solution_2..solution_19
+EveningStart = 16;       % 4 pm
+EveningHours = 4;        % -> 8 pm
+SavePlot     = true;
+
+if ~exist(baselineFile,'file')
+    error('Missing baseline file: %s', baselineFile);
+end
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Load baseline once REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+TA = readtable(baselineFile);
+Afull = extractSeries(TA);
+nA    = height(TA);
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Storage for combined results REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+allRows = {};  % accumulate rows for combined table
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Loop over targets REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+for x = compareRange
+    targetFile = sprintf('solution_%d.csv', x);
+    if ~exist(targetFile,'file')
+        fprintf('Skipping: %s (not found)\n', targetFile);
+        continue;
+    end
+
+    TB = readtable(targetFile);
+    Bfull = extractSeries(TB);
+
+    nB = height(TB);
+    nMin = min(nA, nB);
+    if nMin < 25
+        fprintf('Skipping: %s (overlap beyond 24h too small: A=%d, B=%d)\n', targetFile, nA, nB);
+        continue;
+    end
+
+    % Overlap slice after skipping first day
+    idx = (25:nMin)';  
+    A = subsetSeries(Afull, idx);
+    B = subsetSeries(Bfull, idx);
+
+    % Compute metrics
+    MA = compute_metrics(A, EveningStart, EveningHours);
+    MB = compute_metrics(B, EveningStart, EveningHours);
+
+    % REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- Per-pair table REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+    fprintf('\n=== %s (A=solution_1) vs (B=%s) | hours %d..%d ===\n', ...
+        baselineFile, targetFile, idx(1), idx(end));
+    rows = {
+     'Peak net load (MW)',             MA.peak_net_load,             MB.peak_net_load,             MA.peak_net_load - MB.peak_net_load,  '↓ better';
+     'Min net load (MW)',              MA.min_net_load,              MB.min_net_load,              MB.min_net_load - MA.min_net_load,    'context';
+     'Max 1h ramp up (MW/h)',          MA.max_ramp_up_1h,            MB.max_ramp_up_1h,            MA.max_ramp_up_1h - MB.max_ramp_up_1h,'↓ better';
+     'Max 1h ramp down (MW/h)',        MA.max_ramp_dn_1h,            MB.max_ramp_dn_1h,            MA.max_ramp_dn_1h - MB.max_ramp_dn_1h,'↓ better';
+     'Max 3h ramp up (MW/3h)',         MA.max_ramp_up_3h,            MB.max_ramp_up_3h,            MA.max_ramp_up_3h - MB.max_ramp_up_3h,'↓ better';
+     'Max 3h ramp down (MW/3h)',       MA.max_ramp_dn_3h,            MB.max_ramp_dn_3h,            MA.max_ramp_dn_3h - MB.max_ramp_dn_3h,'↓ better';
+     'Evening ramp (MW)',              MA.evening_ramp,              MB.evening_ramp,              MA.evening_ramp - MB.evening_ramp,    '↓ better';
+     'Net-load 95-5 spread (MW)',      MA.net_spread_95_5,           MB.net_spread_95_5,           MA.net_spread_95_5 - MB.net_spread_95_5,'↓ better';
+     'VRE curtailment (MWh)',          MA.curtail_MWh,               MB.curtail_MWh,               MA.curtail_MWh - MB.curtail_MWh,      '↓ better';
+     'Curtailment (% of VRE avail)',   MA.curtail_pct,               MB.curtail_pct,               MA.curtail_pct - MB.curtail_pct,      '↓ better';
+     'Unserved energy (MWh)',          MA.uee_MWh,                   MB.uee_MWh,                   MA.uee_MWh - MB.uee_MWh,              '↓ better';
+     'UEE hours (#)',                  MA.uee_hours,                 MB.uee_hours,                 MA.uee_hours - MB.uee_hours,          '↓ better';
+    };
+    deltaTable = cell2table(rows, 'VariableNames', ...
+        {'Metric','A','B','A_minus_B','GoodDirection'});
+    disp(deltaTable);
+
+    % REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- Combined summary row REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+    allRows(end+1, :) = { ...
+        targetFile, idx(1), idx(end), ...
+        MA.peak_net_load, MB.peak_net_load, MA.peak_net_load - MB.peak_net_load, ...
+        MA.max_ramp_up_1h, MB.max_ramp_up_1h, MA.max_ramp_up_1h - MB.max_ramp_up_1h, ...
+        MA.net_spread_95_5, MB.net_spread_95_5, MA.net_spread_95_5 - MB.net_spread_95_5, ...
+        MA.evening_ramp, MB.evening_ramp, MA.evening_ramp - MB.evening_ramp, ...
+        MA.curtail_MWh, MB.curtail_MWh, MA.curtail_MWh - MB.curtail_MWh, ...
+        MA.curtail_pct, MB.curtail_pct, MA.curtail_pct - MB.curtail_pct, ...
+        MA.uee_MWh, MB.uee_MWh, MA.uee_MWh - MB.uee_MWh, ...
+        MA.uee_hours, MB.uee_hours, MA.uee_hours - MB.uee_hours };
+
+    % REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH- Plot per pair REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH-
+    if SavePlot
+        f = figure('Color','w','Position',[100 100 1200 500]);
+        t = idx;
+        subplot(1,2,1);
+        plot(t, A.net_load, 'LineWidth',1.1); hold on;
+        plot(t, B.net_load, 'LineWidth',1.1);
+        xlabel('Hour index'); ylabel('MW'); title('Net load (proxy = non-VRE dispatch)');
+        legend('A: solution_1',['B: ' targetFile], 'Location','best');
+
+        subplot(1,2,2);
+        plot(t(2:end), diff(A.net_load), 'LineWidth',1.1); hold on;
+        plot(t(2:end), diff(B.net_load), 'LineWidth',1.1);
+        xlabel('Hour index'); ylabel('MW/h'); title('1-hour net-load ramp');
+        legend('A: solution_1',['B: ' targetFile], 'Location','best');
+
+        out = sprintf('postmast_compare_solution_1_vs_%s_overlap_h%dto%d.png', ...
+                      erase(targetFile,'.csv'), idx(1), idx(end));
+        exportgraphics(f, out, 'Resolution',150);
+        fprintf('Saved plot: %s\n', out);
+    end
+end
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Combined summary REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+if ~isempty(allRows)
+    Combined = cell2table(allRows, 'VariableNames', {
+        'TargetFile','HourStart','HourEnd', ...
+        'Peak_A','Peak_B','Delta_Peak_AminusB', ...
+        'Max1hUp_A','Max1hUp_B','Delta_Max1hUp_AminusB', ...
+        'Spread95_5_A','Spread95_5_B','Delta_Spread_AminusB', ...
+        'EveningRamp_A','EveningRamp_B','Delta_EveningRamp_AminusB', ...
+        'CurtailMWh_A','CurtailMWh_B','Delta_CurtailMWh_AminusB', ...
+        'CurtailPct_A','CurtailPct_B','Delta_CurtailPct_AminusB', ...
+        'UEEMWh_A','UEEMWh_B','Delta_UEEMWh_AminusB', ...
+        'UEEHours_A','UEEHours_B','Delta_UEEHours_AminusB' ...
+    });
+
+    % Sort by peak reduction (largest positive A-B first)
+    Combined = sortrows(Combined, 'Delta_Peak_AminusB', 'descend');
+
+    fprintf('\n================== Combined Summary (A = solution_1) ==================\n');
+    disp(Combined);
+
+    % Optional: write to CSV
+    % writetable(Combined, 'postmast_combined_summary_vs_solution_1.csv');
+else
+    fprintf('\nNo comparisons completed.\n');
+end
+
+%% ===================== helpers =====================
+
+function Ssub = subsetSeries(S, idx)
+Ssub = S;
+fields = fieldnames(S);
+for i = 1:numel(fields)
+    v = S.(fields{i});
+    if ~isempty(v) && isvector(v) && numel(v) >= max(idx)
+        Ssub.(fields{i}) = v(idx);
+    end
+end
+end
+
+function S = extractSeries(T)
+% For files with Pwr_Gen_var_*, Pwr_curtailed_*, unserved_demand_*.
+names = T.Properties.VariableNames;
+isGen   = startsWith(names,'Pwr_Gen_var_');
+genCols = names(isGen);
+
+% Tag VRE (edit/add heuristics if needed)
+isVRE = false(size(genCols));
+for k = 1:numel(genCols)
+    nm = genCols{k};
+    isVRE(k) = contains(nm,'Wind','IgnoreCase',true) ...
+            || contains(nm,'Solar','IgnoreCase',true) ...
+            || contains(nm,'PV','IgnoreCase',true);
+end
+vreCols    = genCols(isVRE);
+nonVreCols = genCols(~isVRE);
+
+S.time     = pick(T, {'Time','time','Hour','t'}, []);
+vreDisp    = rowSum(T, vreCols);
+nonVreGen  = rowSum(T, nonVreCols);
+curt       = rowSum(T, names(startsWith(names,'Pwr_curtailed_')));
+uee        = rowSum(T, names(startsWith(names,'unserved_demand_')));
+
+% Net-load proxy = residual supplied by conventional fleet
+S.net_load = nonVreGen;
+
+% Curtailment % uses VRE_available = dispatched + curtailed
+S.vreAv    = vreDisp + curt;
+S.curt     = curt;
+S.uee      = uee;
+
+% Placeholders (not used here)
+S.price    = [];
+S.charge   = [];
+S.dis      = [];
+S.load     = [];
+end
+
+function x = pick(T, aliases, requiredFlag)
+x = [];
+for k = 1:numel(aliases)
+    j = find(strcmpi(T.Properties.VariableNames, aliases{k}), 1, 'first');
+    if ~isempty(j), x = T{:,j}; break; end
+end
+if isempty(x) && isequal(requiredFlag,'required')
+    error('Required column missing: %s', strjoin(aliases,', '));
+end
+if ~isempty(x) && ~isvector(x), x = sum(x,2); end
+end
+
+function M = compute_metrics(S, EveningStart, EveningHours)
+N = numel(S.net_load);
+
+% Ramps
+d1 = diff(S.net_load);                 % 1h
+w3 = movsum(d1, 3-1); w3 = w3(2:end);  % ~3h total change
+
+% Evening ramp within the slice (mod 24 on the subset)
+h0 = EveningStart; H = EveningHours;
+idx = (mod((1:N)'-1,24) >= h0) & (mod((1:N)'-1,24) < h0+H);
+evening_ramp = NaN;
+if any(idx)
+    t = find(idx);
+    blocks = splitBlocks(t);
+    evRamps = zeros(numel(blocks),1);
+    for b=1:numel(blocks)
+        seg = blocks{b};
+        evRamps(b) = S.net_load(seg(end)) - S.net_load(seg(1));
+    end
+    evening_ramp = max(evRamps); % MW
+end
+
+% Curtail / UEE
+curt_MWh = sum(zeroIfEmpty(S.curt),'omitnan');
+vre_MWh  = sum(zeroIfEmpty(S.vreAv),'omitnan');
+curt_pct = NaN; 
+if vre_MWh > 0, curt_pct = 100 * curt_MWh / vre_MWh; end
+uee_MWh   = sum(zeroIfEmpty(S.uee),'omitnan');
+uee_hours = sum(zeroIfEmpty(S.uee) > 0,'omitnan');
+
+% Package metrics
+M = struct();
+M.peak_net_load            = max(S.net_load,[],'omitnan');
+M.min_net_load             = min(S.net_load,[],'omitnan');
+M.net_spread_95_5          = pct(S.net_load,95) - pct(S.net_load,5);
+M.max_ramp_up_1h           = max([0; d1],[],'omitnan');
+M.max_ramp_dn_1h           = abs(min([0; d1],[],'omitnan'));
+M.max_ramp_up_3h           = max([0; w3],[],'omitnan');
+M.max_ramp_dn_3h           = abs(min([0; w3],[],'omitnan'));
+M.evening_ramp             = evening_ramp;
+
+M.curtail_MWh              = curt_MWh;
+M.curtail_pct              = curt_pct;
+M.uee_MWh                  = uee_MWh;
+M.uee_hours                = uee_hours;
+end
+
+function y = zeroIfEmpty(x)
+if isempty(x), y = zeros(0,1); else, y = x; end
+end
+
+function blocks = splitBlocks(t)
+if isempty(t), blocks = {[]}; return; end
+d = diff(t) > 1;
+edges = [0; find(d); numel(t)];
+blocks = cell(numel(edges)-1,1);
+for i=1:numel(blocks)
+    blocks{i} = t(edges(i)+1 : edges(i+1));
+end
+end
+
+function s = rowSum(T, cols)
+if isempty(cols), s = zeros(height(T),1);
+else, s = sum(T{:,cols}, 2, 'omitnan');
+end
+end
+
+function v = pct(x,p)
+x = x(:);
+try, v = prctile(x, p);
+catch, v = quantile(x, p/100);
+end
+end
+
+##### SOURCE END #####
+-->
+</body>
+</html>

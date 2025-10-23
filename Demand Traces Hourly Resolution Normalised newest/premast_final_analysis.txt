@@ -1,0 +1,2160 @@
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p1_solar_soak_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p1_solar_soak_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p1_solar_soak_controlled_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p1_solar_soak_controlled_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p1_solar_soak_controlled_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9706.410        17.766
+Avg daily energy (MWh)    192322.701    192656.988       334.287
+Avg daily max ramp (MW/h)     852.641       852.060        -0.581
+Avg daily p95 ramp (MW/h)     781.100       781.169         0.070
+Avg eve 3h ramp (MW)        -830.123      -834.731        -4.608
+Load factor (month)            0.695         0.695         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p1_solar_soak_controlled_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p1_solar_soak_controlled_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10994.660        19.764
+Avg daily energy (MWh)    223196.645    223646.593       449.948
+Avg daily max ramp (MW/h)    1289.377      1288.409        -0.969
+Avg daily p95 ramp (MW/h)    1192.227      1192.235         0.008
+Avg eve 3h ramp (MW)         759.845       757.800        -2.045
+Load factor (month)            0.716         0.717         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p1_solar_soak_controlled_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p1_solar_soak_controlled_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     15693.345      1857.445
+Avg daily energy (MWh)    243343.277    275072.834     31729.558
+Avg daily max ramp (MW/h)    1339.423      1421.367        81.944
+Avg daily p95 ramp (MW/h)    1244.419      1307.686        63.267
+Avg eve 3h ramp (MW)        -952.059     -1309.390      -357.331
+Load factor (month)            0.648         0.647        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p1_solar_soak_controlled_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p1_solar_soak_controlled_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     17241.601      2152.149
+Avg daily energy (MWh)    285116.192    321091.901     35975.709
+Avg daily max ramp (MW/h)    1673.537      1636.875       -36.662
+Avg daily p95 ramp (MW/h)    1493.970      1515.235        21.265
+Avg eve 3h ramp (MW)         629.894       462.384      -167.510
+Load factor (month)            0.683         0.693         0.010
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p1_solar_soak_controlled_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p1_solar_soak_controlled_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     20654.326      2286.696
+Avg daily energy (MWh)    277448.722    316335.984     38887.262
+Avg daily max ramp (MW/h)    2669.848      2665.209        -4.639
+Avg daily p95 ramp (MW/h)    2480.064      2489.455         9.391
+Avg eve 3h ramp (MW)        -962.516     -1381.579      -419.063
+Load factor (month)            0.552         0.559         0.008
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p1_solar_soak_controlled_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p1_solar_soak_controlled_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     22622.093      2640.608
+Avg daily energy (MWh)    326614.383    370644.061     44029.678
+Avg daily max ramp (MW/h)    2652.452      2676.845        24.393
+Avg daily p95 ramp (MW/h)    2437.988      2484.647        46.659
+Avg eve 3h ramp (MW)         200.730       -50.208      -250.938
+Load factor (month)            0.615         0.626         0.011
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_2p2_peak_clipping_controlled_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p2_peak_clipping_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p2_peak_clipping_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p2_peak_clipping_controlled_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p2_peak_clipping_controlled_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p2_peak_clipping_controlled_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9704.352        15.708
+Avg daily energy (MWh)    192322.701    192656.988       334.287
+Avg daily max ramp (MW/h)     852.641       854.464         1.824
+Avg daily p95 ramp (MW/h)     781.100       780.063        -1.036
+Avg eve 3h ramp (MW)        -830.123      -834.316        -4.193
+Load factor (month)            0.695         0.695         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p2_peak_clipping_controlled_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p2_peak_clipping_controlled_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10994.061        19.164
+Avg daily energy (MWh)    223196.645    223646.593       449.948
+Avg daily max ramp (MW/h)    1289.377      1292.344         2.966
+Avg daily p95 ramp (MW/h)    1192.227      1191.256        -0.971
+Avg eve 3h ramp (MW)         759.845       760.857         1.012
+Load factor (month)            0.716         0.717         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p2_peak_clipping_controlled_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p2_peak_clipping_controlled_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     15450.499      1614.599
+Avg daily energy (MWh)    243343.277    275072.834     31729.558
+Avg daily max ramp (MW/h)    1339.423      1529.979       190.556
+Avg daily p95 ramp (MW/h)    1244.419      1413.015       168.596
+Avg eve 3h ramp (MW)        -952.059     -1254.102      -302.043
+Load factor (month)            0.648         0.657         0.009
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p2_peak_clipping_controlled_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p2_peak_clipping_controlled_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     16865.271      1775.819
+Avg daily energy (MWh)    285116.192    321091.901     35975.709
+Avg daily max ramp (MW/h)    1673.537      1915.433       241.896
+Avg daily p95 ramp (MW/h)    1493.970      1672.471       178.501
+Avg eve 3h ramp (MW)         629.894       707.023        77.129
+Load factor (month)            0.683         0.709         0.026
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p2_peak_clipping_controlled_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p2_peak_clipping_controlled_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     20334.957      1967.326
+Avg daily energy (MWh)    277448.722    316335.984     38887.262
+Avg daily max ramp (MW/h)    2669.848      2895.001       225.153
+Avg daily p95 ramp (MW/h)    2480.064      2685.262       205.198
+Avg eve 3h ramp (MW)        -962.516     -1317.051      -354.535
+Load factor (month)            0.552         0.572         0.020
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p2_peak_clipping_controlled_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p2_peak_clipping_controlled_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     22141.305      2159.821
+Avg daily energy (MWh)    326614.383    370644.061     44029.678
+Avg daily max ramp (MW/h)    2652.452      2872.524       220.072
+Avg daily p95 ramp (MW/h)    2437.988      2657.043       219.055
+Avg eve 3h ramp (MW)         200.730       234.012        33.282
+Load factor (month)            0.615         0.640         0.026
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9706.410        17.766
+Avg daily energy (MWh)    192322.701    192656.988       334.287
+Avg daily max ramp (MW/h)     852.641       852.060        -0.581
+Avg daily p95 ramp (MW/h)     781.100       781.169         0.070
+Avg eve 3h ramp (MW)        -830.123      -834.731        -4.608
+Load factor (month)            0.695         0.695         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10994.660        19.764
+Avg daily energy (MWh)    223196.645    223646.593       449.948
+Avg daily max ramp (MW/h)    1289.377      1288.409        -0.969
+Avg daily p95 ramp (MW/h)    1192.227      1192.235         0.008
+Avg eve 3h ramp (MW)         759.845       757.800        -2.045
+Load factor (month)            0.716         0.717         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     15693.345      1857.445
+Avg daily energy (MWh)    243343.277    275072.834     31729.558
+Avg daily max ramp (MW/h)    1339.423      1421.367        81.944
+Avg daily p95 ramp (MW/h)    1244.419      1307.686        63.267
+Avg eve 3h ramp (MW)        -952.059     -1309.390      -357.331
+Load factor (month)            0.648         0.647        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     17241.601      2152.149
+Avg daily energy (MWh)    285116.192    321091.901     35975.709
+Avg daily max ramp (MW/h)    1673.537      1636.875       -36.662
+Avg daily p95 ramp (MW/h)    1493.970      1515.235        21.265
+Avg eve 3h ramp (MW)         629.894       462.384      -167.510
+Load factor (month)            0.683         0.693         0.010
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     20654.326      2286.696
+Avg daily energy (MWh)    277448.722    316335.984     38887.262
+Avg daily max ramp (MW/h)    2669.848      2665.209        -4.639
+Avg daily p95 ramp (MW/h)    2480.064      2489.455         9.391
+Avg eve 3h ramp (MW)        -962.516     -1381.579      -419.063
+Load factor (month)            0.552         0.559         0.008
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p3_pv_firming_ramp_controlled_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     22622.093      2640.608
+Avg daily energy (MWh)    326614.383    370644.061     44029.678
+Avg daily max ramp (MW/h)    2652.452      2676.845        24.393
+Avg daily p95 ramp (MW/h)    2437.988      2484.647        46.659
+Avg eve 3h ramp (MW)         200.730       -50.208      -250.938
+Load factor (month)            0.615         0.626         0.011
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_2p4_workplace_day_controlled_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p4_workplace_day_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p4_workplace_day_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p4_workplace_day_controlled_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p4_workplace_day_controlled_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p4_workplace_day_controlled_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9706.699        18.055
+Avg daily energy (MWh)    192322.701    192656.988       334.287
+Avg daily max ramp (MW/h)     852.641       851.833        -0.808
+Avg daily p95 ramp (MW/h)     781.100       780.971        -0.129
+Avg eve 3h ramp (MW)        -830.123      -834.649        -4.526
+Load factor (month)            0.695         0.695         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p4_workplace_day_controlled_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p4_workplace_day_controlled_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10995.316        20.420
+Avg daily energy (MWh)    223196.645    223646.593       449.948
+Avg daily max ramp (MW/h)    1289.377      1288.310        -1.067
+Avg daily p95 ramp (MW/h)    1192.227      1191.872        -0.355
+Avg eve 3h ramp (MW)         759.845       758.388        -1.457
+Load factor (month)            0.716         0.717         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p4_workplace_day_controlled_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p4_workplace_day_controlled_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     15627.641      1791.741
+Avg daily energy (MWh)    243343.277    275072.834     31729.558
+Avg daily max ramp (MW/h)    1339.423      1449.640       110.216
+Avg daily p95 ramp (MW/h)    1244.419      1346.483       102.064
+Avg eve 3h ramp (MW)        -952.059     -1304.760      -352.701
+Load factor (month)            0.648         0.650         0.002
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p4_workplace_day_controlled_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p4_workplace_day_controlled_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     17182.717      2093.264
+Avg daily energy (MWh)    285116.192    321091.901     35975.709
+Avg daily max ramp (MW/h)    1673.537      1628.972       -44.565
+Avg daily p95 ramp (MW/h)    1493.970      1512.577        18.607
+Avg eve 3h ramp (MW)         629.894       509.480      -120.414
+Load factor (month)            0.683         0.687         0.004
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p4_workplace_day_controlled_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p4_workplace_day_controlled_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     20578.808      2211.177
+Avg daily energy (MWh)    277448.722    316335.984     38887.262
+Avg daily max ramp (MW/h)    2669.848      2811.429       141.581
+Avg daily p95 ramp (MW/h)    2480.064      2614.514       134.450
+Avg eve 3h ramp (MW)        -962.516     -1376.767      -414.252
+Load factor (month)            0.552         0.561         0.009
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p4_workplace_day_controlled_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p4_workplace_day_controlled_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     22547.133      2565.649
+Avg daily energy (MWh)    326614.383    370644.061     44029.678
+Avg daily max ramp (MW/h)    2652.452      2892.546       240.094
+Avg daily p95 ramp (MW/h)    2437.988      2632.229       194.241
+Avg eve 3h ramp (MW)         200.730         3.562      -197.168
+Load factor (month)            0.615         0.627         0.012
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_2p5_night_valley_controlled_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p5_night_valley_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p5_night_valley_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p5_night_valley_controlled_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p5_night_valley_controlled_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p5_night_valley_controlled_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9702.588        13.944
+Avg daily energy (MWh)    192322.701    192656.988       334.287
+Avg daily max ramp (MW/h)     852.641       847.288        -5.353
+Avg daily p95 ramp (MW/h)     781.100       776.665        -4.435
+Avg eve 3h ramp (MW)        -830.123      -834.057        -3.934
+Load factor (month)            0.695         0.695         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p5_night_valley_controlled_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p5_night_valley_controlled_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10990.938        16.042
+Avg daily energy (MWh)    223196.645    223646.593       449.948
+Avg daily max ramp (MW/h)    1289.377      1284.139        -5.238
+Avg daily p95 ramp (MW/h)    1192.227      1186.051        -6.176
+Avg eve 3h ramp (MW)         759.845       762.060         2.215
+Load factor (month)            0.716         0.717         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p5_night_valley_controlled_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p5_night_valley_controlled_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     15339.022      1503.122
+Avg daily energy (MWh)    243343.277    275072.834     31729.558
+Avg daily max ramp (MW/h)    1339.423      1433.987        94.564
+Avg daily p95 ramp (MW/h)    1244.419      1320.479        76.060
+Avg eve 3h ramp (MW)        -952.059     -1221.473      -269.414
+Load factor (month)            0.648         0.661         0.013
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p5_night_valley_controlled_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p5_night_valley_controlled_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     16743.558      1654.106
+Avg daily energy (MWh)    285116.192    321091.901     35975.709
+Avg daily max ramp (MW/h)    1673.537      1597.079       -76.458
+Avg daily p95 ramp (MW/h)    1493.970      1452.697       -41.273
+Avg eve 3h ramp (MW)         629.894       803.400       173.506
+Load factor (month)            0.683         0.713         0.031
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p5_night_valley_controlled_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p5_night_valley_controlled_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     20198.430      1830.800
+Avg daily energy (MWh)    277448.722    316335.984     38887.262
+Avg daily max ramp (MW/h)    2669.848      2800.057       130.208
+Avg daily p95 ramp (MW/h)    2480.064      2620.542       140.478
+Avg eve 3h ramp (MW)        -962.516     -1294.624      -332.108
+Load factor (month)            0.552         0.576         0.024
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p5_night_valley_controlled_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p5_night_valley_controlled_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     21991.852      2010.367
+Avg daily energy (MWh)    326614.383    370644.061     44029.678
+Avg daily max ramp (MW/h)    2652.452      2851.321       198.869
+Avg daily p95 ramp (MW/h)    2437.988      2650.283       212.295
+Avg eve 3h ramp (MW)         200.730       348.600       147.870
+Load factor (month)            0.615         0.644         0.029
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_2p6_near_optimal_flatten_controlled_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p6_near_optimal_flatten_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p6_near_optimal_flatten_controlled_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_2p6_near_optimal_flatten_controlled_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9706.253        17.609
+Avg daily energy (MWh)    192322.701    192656.988       334.287
+Avg daily max ramp (MW/h)     852.641       852.129        -0.512
+Avg daily p95 ramp (MW/h)     781.100       781.342         0.243
+Avg eve 3h ramp (MW)        -830.123      -834.556        -4.433
+Load factor (month)            0.695         0.695         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10997.195        22.299
+Avg daily energy (MWh)    223196.645    223646.593       449.948
+Avg daily max ramp (MW/h)    1289.377      1289.752         0.375
+Avg daily p95 ramp (MW/h)    1192.227      1192.579         0.352
+Avg eve 3h ramp (MW)         759.845       759.060        -0.785
+Load factor (month)            0.716         0.717         0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     15549.651      1713.751
+Avg daily energy (MWh)    243343.277    275072.834     31729.558
+Avg daily max ramp (MW/h)    1339.423      1446.197       106.774
+Avg daily p95 ramp (MW/h)    1244.419      1346.428       102.009
+Avg eve 3h ramp (MW)        -952.059     -1296.620      -344.561
+Load factor (month)            0.648         0.654         0.006
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     17083.206      1993.753
+Avg daily energy (MWh)    285116.192    321091.901     35975.709
+Avg daily max ramp (MW/h)    1673.537      1784.158       110.621
+Avg daily p95 ramp (MW/h)    1493.970      1617.865       123.895
+Avg eve 3h ramp (MW)         629.894       563.240       -66.654
+Load factor (month)            0.683         0.688         0.006
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     20480.420      2112.790
+Avg daily energy (MWh)    277448.722    316335.984     38887.262
+Avg daily max ramp (MW/h)    2669.848      2907.068       237.219
+Avg daily p95 ramp (MW/h)    2480.064      2722.889       242.825
+Avg eve 3h ramp (MW)        -962.516     -1367.890      -405.375
+Load factor (month)            0.552         0.564         0.012
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_2p6_near_optimal_flatten_controlled_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     22422.991      2441.507
+Avg daily energy (MWh)    326614.383    370644.061     44029.678
+Avg daily max ramp (MW/h)    2652.452      2940.515       288.063
+Avg daily p95 ramp (MW/h)    2437.988      2712.926       274.938
+Avg eve 3h ramp (MW)         200.730        64.964      -135.766
+Load factor (month)            0.615         0.629         0.014
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9711.890        23.246
+Avg daily energy (MWh)    192322.701    191421.116      -901.586
+Avg daily max ramp (MW/h)     852.641       852.075        -0.565
+Avg daily p95 ramp (MW/h)     781.100       782.833         1.733
+Avg eve 3h ramp (MW)        -830.123      -828.881         1.242
+Load factor (month)            0.695         0.694        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10975.338         0.441
+Avg daily energy (MWh)    223196.645    223510.466       313.821
+Avg daily max ramp (MW/h)    1289.377      1288.704        -0.674
+Avg daily p95 ramp (MW/h)    1192.227      1191.664        -0.562
+Avg eve 3h ramp (MW)         759.845       761.166         1.320
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     17225.758      3389.858
+Avg daily energy (MWh)    243343.277    264021.299     20678.022
+Avg daily max ramp (MW/h)    1339.423      7055.113      5715.690
+Avg daily p95 ramp (MW/h)    1244.419      4078.873      2834.455
+Avg eve 3h ramp (MW)        -952.059      -798.995       153.064
+Load factor (month)            0.648         0.559        -0.089
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     19253.905      4164.452
+Avg daily energy (MWh)    285116.192    310271.993     25155.801
+Avg daily max ramp (MW/h)    1673.537      7623.632      5950.095
+Avg daily p95 ramp (MW/h)    1493.970      4652.249      3158.279
+Avg eve 3h ramp (MW)         629.894       733.714       103.819
+Load factor (month)            0.683         0.602        -0.080
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     22607.684      4240.053
+Avg daily energy (MWh)    277448.722    302996.779     25548.057
+Avg daily max ramp (MW/h)    2669.848      9178.981      6509.132
+Avg daily p95 ramp (MW/h)    2480.064      5571.284      3091.220
+Avg eve 3h ramp (MW)        -962.516      -785.653       176.863
+Load factor (month)            0.552         0.485        -0.066
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     25065.297      5083.812
+Avg daily energy (MWh)    326614.383    357455.068     30840.685
+Avg daily max ramp (MW/h)    2652.452     10342.862      7690.410
+Avg daily p95 ramp (MW/h)    2437.988      6088.771      3650.783
+Avg eve 3h ramp (MW)         200.730       337.719       136.989
+Load factor (month)            0.615         0.546        -0.069
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9711.890        23.246
+Avg daily energy (MWh)    192322.701    191421.116      -901.586
+Avg daily max ramp (MW/h)     852.641       852.075        -0.565
+Avg daily p95 ramp (MW/h)     781.100       782.833         1.733
+Avg eve 3h ramp (MW)        -830.123      -828.881         1.242
+Load factor (month)            0.695         0.694        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10975.338         0.441
+Avg daily energy (MWh)    223196.645    223510.466       313.821
+Avg daily max ramp (MW/h)    1289.377      1288.704        -0.674
+Avg daily p95 ramp (MW/h)    1192.227      1191.664        -0.562
+Avg eve 3h ramp (MW)         759.845       761.166         1.320
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     17225.758      3389.858
+Avg daily energy (MWh)    243343.277    264021.299     20678.022
+Avg daily max ramp (MW/h)    1339.423      7055.113      5715.690
+Avg daily p95 ramp (MW/h)    1244.419      4078.873      2834.455
+Avg eve 3h ramp (MW)        -952.059      -798.995       153.064
+Load factor (month)            0.648         0.559        -0.089
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     19253.905      4164.452
+Avg daily energy (MWh)    285116.192    310271.993     25155.801
+Avg daily max ramp (MW/h)    1673.537      7623.632      5950.095
+Avg daily p95 ramp (MW/h)    1493.970      4652.249      3158.279
+Avg eve 3h ramp (MW)         629.894       733.714       103.819
+Load factor (month)            0.683         0.602        -0.080
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     22607.684      4240.053
+Avg daily energy (MWh)    277448.722    302996.779     25548.057
+Avg daily max ramp (MW/h)    2669.848      9178.981      6509.132
+Avg daily p95 ramp (MW/h)    2480.064      5571.284      3091.220
+Avg eve 3h ramp (MW)        -962.516      -785.653       176.863
+Load factor (month)            0.552         0.485        -0.066
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     25065.297      5083.812
+Avg daily energy (MWh)    326614.383    357455.068     30840.685
+Avg daily max ramp (MW/h)    2652.452     10342.862      7690.410
+Avg daily p95 ramp (MW/h)    2437.988      6088.771      3650.783
+Avg eve 3h ramp (MW)         200.730       337.719       136.989
+Load factor (month)            0.615         0.546        -0.069
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9711.890        23.246
+Avg daily energy (MWh)    192322.701    191421.116      -901.586
+Avg daily max ramp (MW/h)     852.641       852.075        -0.565
+Avg daily p95 ramp (MW/h)     781.100       782.833         1.733
+Avg eve 3h ramp (MW)        -830.123      -828.881         1.242
+Load factor (month)            0.695         0.694        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10975.338         0.441
+Avg daily energy (MWh)    223196.645    223510.466       313.821
+Avg daily max ramp (MW/h)    1289.377      1288.704        -0.674
+Avg daily p95 ramp (MW/h)    1192.227      1191.664        -0.562
+Avg eve 3h ramp (MW)         759.845       761.166         1.320
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     17225.758      3389.858
+Avg daily energy (MWh)    243343.277    264021.299     20678.022
+Avg daily max ramp (MW/h)    1339.423      7055.113      5715.690
+Avg daily p95 ramp (MW/h)    1244.419      4078.873      2834.455
+Avg eve 3h ramp (MW)        -952.059      -798.995       153.064
+Load factor (month)            0.648         0.559        -0.089
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     19253.905      4164.452
+Avg daily energy (MWh)    285116.192    310271.993     25155.801
+Avg daily max ramp (MW/h)    1673.537      7623.632      5950.095
+Avg daily p95 ramp (MW/h)    1493.970      4652.249      3158.279
+Avg eve 3h ramp (MW)         629.894       733.714       103.819
+Load factor (month)            0.683         0.602        -0.080
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     22607.684      4240.053
+Avg daily energy (MWh)    277448.722    302996.779     25548.057
+Avg daily max ramp (MW/h)    2669.848      9178.981      6509.132
+Avg daily p95 ramp (MW/h)    2480.064      5571.284      3091.220
+Avg eve 3h ramp (MW)        -962.516      -785.653       176.863
+Load factor (month)            0.552         0.485        -0.066
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p1_solar_soak_evening_v2g_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     25065.297      5083.812
+Avg daily energy (MWh)    326614.383    357455.068     30840.685
+Avg daily max ramp (MW/h)    2652.452     10342.862      7690.410
+Avg daily p95 ramp (MW/h)    2437.988      6088.771      3650.783
+Avg eve 3h ramp (MW)         200.730       337.719       136.989
+Load factor (month)            0.615         0.546        -0.069
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9695.275         6.631
+Avg daily energy (MWh)    192322.701    191420.410      -902.292
+Avg daily max ramp (MW/h)     852.641       855.505         2.864
+Avg daily p95 ramp (MW/h)     781.100       795.008        13.908
+Avg eve 3h ramp (MW)        -830.123      -830.253        -0.130
+Load factor (month)            0.695         0.695        -0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10983.172         8.276
+Avg daily energy (MWh)    223196.645    223511.168       314.522
+Avg daily max ramp (MW/h)    1289.377      1291.935         2.558
+Avg daily p95 ramp (MW/h)    1192.227      1209.537        17.311
+Avg eve 3h ramp (MW)         759.845       764.329         4.484
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     14200.125       364.225
+Avg daily energy (MWh)    243343.277    263966.939     20623.662
+Avg daily max ramp (MW/h)    1339.423      4628.279      3288.855
+Avg daily p95 ramp (MW/h)    1244.419      4376.644      3132.225
+Avg eve 3h ramp (MW)        -952.059      -595.748       356.311
+Load factor (month)            0.648         0.683         0.035
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     15562.167       472.714
+Avg daily energy (MWh)    285116.192    310239.850     25123.658
+Avg daily max ramp (MW/h)    1673.537      5648.939      3975.402
+Avg daily p95 ramp (MW/h)    1493.970      5264.471      3770.501
+Avg eve 3h ramp (MW)         629.894       983.181       353.287
+Load factor (month)            0.683         0.705         0.022
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     18812.557       444.927
+Avg daily energy (MWh)    277448.722    302933.731     25485.009
+Avg daily max ramp (MW/h)    2669.848      5816.403      3146.555
+Avg daily p95 ramp (MW/h)    2480.064      5515.503      3035.439
+Avg eve 3h ramp (MW)        -962.516      -506.857       455.659
+Load factor (month)            0.552         0.584         0.033
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     20613.255       631.771
+Avg daily energy (MWh)    326614.383    357466.464     30852.081
+Avg daily max ramp (MW/h)    2652.452      7227.868      4575.416
+Avg daily p95 ramp (MW/h)    2437.988      6737.899      4299.911
+Avg eve 3h ramp (MW)         200.730       600.176       399.446
+Load factor (month)            0.615         0.641         0.026
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9695.275         6.631
+Avg daily energy (MWh)    192322.701    191420.410      -902.292
+Avg daily max ramp (MW/h)     852.641       855.505         2.864
+Avg daily p95 ramp (MW/h)     781.100       795.008        13.908
+Avg eve 3h ramp (MW)        -830.123      -830.253        -0.130
+Load factor (month)            0.695         0.695        -0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10983.172         8.276
+Avg daily energy (MWh)    223196.645    223511.168       314.522
+Avg daily max ramp (MW/h)    1289.377      1291.935         2.558
+Avg daily p95 ramp (MW/h)    1192.227      1209.537        17.311
+Avg eve 3h ramp (MW)         759.845       764.329         4.484
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     14200.125       364.225
+Avg daily energy (MWh)    243343.277    263966.939     20623.662
+Avg daily max ramp (MW/h)    1339.423      4628.279      3288.855
+Avg daily p95 ramp (MW/h)    1244.419      4376.644      3132.225
+Avg eve 3h ramp (MW)        -952.059      -595.748       356.311
+Load factor (month)            0.648         0.683         0.035
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     15562.167       472.714
+Avg daily energy (MWh)    285116.192    310239.850     25123.658
+Avg daily max ramp (MW/h)    1673.537      5648.939      3975.402
+Avg daily p95 ramp (MW/h)    1493.970      5264.471      3770.501
+Avg eve 3h ramp (MW)         629.894       983.181       353.287
+Load factor (month)            0.683         0.705         0.022
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     18812.557       444.927
+Avg daily energy (MWh)    277448.722    302933.731     25485.009
+Avg daily max ramp (MW/h)    2669.848      5816.403      3146.555
+Avg daily p95 ramp (MW/h)    2480.064      5515.503      3035.439
+Avg eve 3h ramp (MW)        -962.516      -506.857       455.659
+Load factor (month)            0.552         0.584         0.033
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     20613.255       631.771
+Avg daily energy (MWh)    326614.383    357466.464     30852.081
+Avg daily max ramp (MW/h)    2652.452      7227.868      4575.416
+Avg daily p95 ramp (MW/h)    2437.988      6737.899      4299.911
+Avg eve 3h ramp (MW)         200.730       600.176       399.446
+Load factor (month)            0.615         0.641         0.026
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9695.275         6.631
+Avg daily energy (MWh)    192322.701    191420.410      -902.292
+Avg daily max ramp (MW/h)     852.641       855.505         2.864
+Avg daily p95 ramp (MW/h)     781.100       795.008        13.908
+Avg eve 3h ramp (MW)        -830.123      -830.253        -0.130
+Load factor (month)            0.695         0.695        -0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10983.172         8.276
+Avg daily energy (MWh)    223196.645    223511.168       314.522
+Avg daily max ramp (MW/h)    1289.377      1291.935         2.558
+Avg daily p95 ramp (MW/h)    1192.227      1209.537        17.311
+Avg eve 3h ramp (MW)         759.845       764.329         4.484
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     14200.125       364.225
+Avg daily energy (MWh)    243343.277    263966.939     20623.662
+Avg daily max ramp (MW/h)    1339.423      4628.279      3288.855
+Avg daily p95 ramp (MW/h)    1244.419      4376.644      3132.225
+Avg eve 3h ramp (MW)        -952.059      -595.748       356.311
+Load factor (month)            0.648         0.683         0.035
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     15562.167       472.714
+Avg daily energy (MWh)    285116.192    310239.850     25123.658
+Avg daily max ramp (MW/h)    1673.537      5648.939      3975.402
+Avg daily p95 ramp (MW/h)    1493.970      5264.471      3770.501
+Avg eve 3h ramp (MW)         629.894       983.181       353.287
+Load factor (month)            0.683         0.705         0.022
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     18812.557       444.927
+Avg daily energy (MWh)    277448.722    302933.731     25485.009
+Avg daily max ramp (MW/h)    2669.848      5816.403      3146.555
+Avg daily p95 ramp (MW/h)    2480.064      5515.503      3035.439
+Avg eve 3h ramp (MW)        -962.516      -506.857       455.659
+Load factor (month)            0.552         0.584         0.033
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p2_peak_clipping_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     20613.255       631.771
+Avg daily energy (MWh)    326614.383    357466.464     30852.081
+Avg daily max ramp (MW/h)    2652.452      7227.868      4575.416
+Avg daily p95 ramp (MW/h)    2437.988      6737.899      4299.911
+Avg eve 3h ramp (MW)         200.730       600.176       399.446
+Load factor (month)            0.615         0.641         0.026
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9709.699        21.055
+Avg daily energy (MWh)    192322.701    191421.364      -901.338
+Avg daily max ramp (MW/h)     852.641       852.032        -0.609
+Avg daily p95 ramp (MW/h)     781.100       782.806         1.706
+Avg eve 3h ramp (MW)        -830.123      -829.016         1.107
+Load factor (month)            0.695         0.695        -0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10973.680        -1.216
+Avg daily energy (MWh)    223196.645    223510.606       313.961
+Avg daily max ramp (MW/h)    1289.377      1288.651        -0.726
+Avg daily p95 ramp (MW/h)    1192.227      1191.621        -0.605
+Avg eve 3h ramp (MW)         759.845       757.569        -2.276
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     17706.283      3870.383
+Avg daily energy (MWh)    243343.277    264042.542     20699.266
+Avg daily max ramp (MW/h)    1339.423      8758.501      7419.078
+Avg daily p95 ramp (MW/h)    1244.419      5104.721      3860.302
+Avg eve 3h ramp (MW)        -952.059      -731.971       220.088
+Load factor (month)            0.648         0.533        -0.115
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     19926.421      4836.969
+Avg daily energy (MWh)    285116.192    310272.119     25155.927
+Avg daily max ramp (MW/h)    1673.537      9574.509      7900.972
+Avg daily p95 ramp (MW/h)    1493.970      5831.793      4337.823
+Avg eve 3h ramp (MW)         629.894       445.292      -184.603
+Load factor (month)            0.683         0.575        -0.107
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     23083.326      4715.696
+Avg daily energy (MWh)    277448.722    303018.934     25570.212
+Avg daily max ramp (MW/h)    2669.848     11269.978      8600.129
+Avg daily p95 ramp (MW/h)    2480.064      6773.755      4293.691
+Avg eve 3h ramp (MW)        -962.516      -688.035       274.480
+Load factor (month)            0.552         0.464        -0.087
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     25616.014      5634.530
+Avg daily energy (MWh)    326614.383    357456.847     30842.464
+Avg daily max ramp (MW/h)    2652.452     12733.547     10081.095
+Avg daily p95 ramp (MW/h)    2437.988      7630.426      5192.438
+Avg eve 3h ramp (MW)         200.730        50.636      -150.094
+Load factor (month)            0.615         0.521        -0.094
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9709.699        21.055
+Avg daily energy (MWh)    192322.701    191421.364      -901.338
+Avg daily max ramp (MW/h)     852.641       852.032        -0.609
+Avg daily p95 ramp (MW/h)     781.100       782.806         1.706
+Avg eve 3h ramp (MW)        -830.123      -829.016         1.107
+Load factor (month)            0.695         0.695        -0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10973.680        -1.216
+Avg daily energy (MWh)    223196.645    223510.606       313.961
+Avg daily max ramp (MW/h)    1289.377      1288.651        -0.726
+Avg daily p95 ramp (MW/h)    1192.227      1191.621        -0.605
+Avg eve 3h ramp (MW)         759.845       757.569        -2.276
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     17706.283      3870.383
+Avg daily energy (MWh)    243343.277    264042.542     20699.266
+Avg daily max ramp (MW/h)    1339.423      8758.501      7419.078
+Avg daily p95 ramp (MW/h)    1244.419      5104.721      3860.302
+Avg eve 3h ramp (MW)        -952.059      -731.971       220.088
+Load factor (month)            0.648         0.533        -0.115
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     19926.421      4836.969
+Avg daily energy (MWh)    285116.192    310272.119     25155.927
+Avg daily max ramp (MW/h)    1673.537      9574.509      7900.972
+Avg daily p95 ramp (MW/h)    1493.970      5831.793      4337.823
+Avg eve 3h ramp (MW)         629.894       445.292      -184.603
+Load factor (month)            0.683         0.575        -0.107
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     23083.326      4715.696
+Avg daily energy (MWh)    277448.722    303018.934     25570.212
+Avg daily max ramp (MW/h)    2669.848     11269.978      8600.129
+Avg daily p95 ramp (MW/h)    2480.064      6773.755      4293.691
+Avg eve 3h ramp (MW)        -962.516      -688.035       274.480
+Load factor (month)            0.552         0.464        -0.087
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     25616.014      5634.530
+Avg daily energy (MWh)    326614.383    357456.847     30842.464
+Avg daily max ramp (MW/h)    2652.452     12733.547     10081.095
+Avg daily p95 ramp (MW/h)    2437.988      7630.426      5192.438
+Avg eve 3h ramp (MW)         200.730        50.636      -150.094
+Load factor (month)            0.615         0.521        -0.094
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9709.699        21.055
+Avg daily energy (MWh)    192322.701    191421.364      -901.338
+Avg daily max ramp (MW/h)     852.641       852.032        -0.609
+Avg daily p95 ramp (MW/h)     781.100       782.806         1.706
+Avg eve 3h ramp (MW)        -830.123      -829.016         1.107
+Load factor (month)            0.695         0.695        -0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10973.680        -1.216
+Avg daily energy (MWh)    223196.645    223510.606       313.961
+Avg daily max ramp (MW/h)    1289.377      1288.651        -0.726
+Avg daily p95 ramp (MW/h)    1192.227      1191.621        -0.605
+Avg eve 3h ramp (MW)         759.845       757.569        -2.276
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     17706.283      3870.383
+Avg daily energy (MWh)    243343.277    264042.542     20699.266
+Avg daily max ramp (MW/h)    1339.423      8758.501      7419.078
+Avg daily p95 ramp (MW/h)    1244.419      5104.721      3860.302
+Avg eve 3h ramp (MW)        -952.059      -731.971       220.088
+Load factor (month)            0.648         0.533        -0.115
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     19926.421      4836.969
+Avg daily energy (MWh)    285116.192    310272.119     25155.927
+Avg daily max ramp (MW/h)    1673.537      9574.509      7900.972
+Avg daily p95 ramp (MW/h)    1493.970      5831.793      4337.823
+Avg eve 3h ramp (MW)         629.894       445.292      -184.603
+Load factor (month)            0.683         0.575        -0.107
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     23083.326      4715.696
+Avg daily energy (MWh)    277448.722    303018.934     25570.212
+Avg daily max ramp (MW/h)    2669.848     11269.978      8600.129
+Avg daily p95 ramp (MW/h)    2480.064      6773.755      4293.691
+Avg eve 3h ramp (MW)        -962.516      -688.035       274.480
+Load factor (month)            0.552         0.464        -0.087
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p3_pv_firming_ramp_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     25616.014      5634.530
+Avg daily energy (MWh)    326614.383    357456.847     30842.464
+Avg daily max ramp (MW/h)    2652.452     12733.547     10081.095
+Avg daily p95 ramp (MW/h)    2437.988      7630.426      5192.438
+Avg eve 3h ramp (MW)         200.730        50.636      -150.094
+Load factor (month)            0.615         0.521        -0.094
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9710.057        21.413
+Avg daily energy (MWh)    192322.701    191421.033      -901.668
+Avg daily max ramp (MW/h)     852.641       852.369        -0.272
+Avg daily p95 ramp (MW/h)     781.100       782.340         1.240
+Avg eve 3h ramp (MW)        -830.123      -832.531        -2.408
+Load factor (month)            0.695         0.694        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10982.173         7.277
+Avg daily energy (MWh)    223196.645    223509.953       313.307
+Avg daily max ramp (MW/h)    1289.377      1282.494        -6.883
+Avg daily p95 ramp (MW/h)    1192.227      1187.927        -4.300
+Avg eve 3h ramp (MW)         759.845       728.047       -31.798
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     16460.275      2624.375
+Avg daily energy (MWh)    243343.277    264022.279     20679.002
+Avg daily max ramp (MW/h)    1339.423      5295.857      3956.434
+Avg daily p95 ramp (MW/h)    1244.419      3587.084      2342.665
+Avg eve 3h ramp (MW)        -952.059      -788.896       163.162
+Load factor (month)            0.648         0.585        -0.063
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     18392.667      3303.215
+Avg daily energy (MWh)    285116.192    310266.544     25150.352
+Avg daily max ramp (MW/h)    1673.537      5549.759      3876.222
+Avg daily p95 ramp (MW/h)    1493.970      3538.999      2045.029
+Avg eve 3h ramp (MW)         629.894      -335.169      -965.063
+Load factor (month)            0.683         0.632        -0.051
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     21680.801      3313.170
+Avg daily energy (MWh)    277448.722    303010.660     25561.938
+Avg daily max ramp (MW/h)    2669.848      7488.509      4818.661
+Avg daily p95 ramp (MW/h)    2480.064      4991.753      2511.689
+Avg eve 3h ramp (MW)        -962.516      -749.536       212.980
+Load factor (month)            0.552         0.506        -0.046
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     24041.616      4060.132
+Avg daily energy (MWh)    326614.383    357486.611     30872.228
+Avg daily max ramp (MW/h)    2652.452      8323.215      5670.763
+Avg daily p95 ramp (MW/h)    2437.988      4956.240      2518.251
+Avg eve 3h ramp (MW)         200.730      -427.896      -628.626
+Load factor (month)            0.615         0.571        -0.044
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9710.057        21.413
+Avg daily energy (MWh)    192322.701    191421.033      -901.668
+Avg daily max ramp (MW/h)     852.641       852.369        -0.272
+Avg daily p95 ramp (MW/h)     781.100       782.340         1.240
+Avg eve 3h ramp (MW)        -830.123      -832.531        -2.408
+Load factor (month)            0.695         0.694        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10982.173         7.277
+Avg daily energy (MWh)    223196.645    223509.953       313.307
+Avg daily max ramp (MW/h)    1289.377      1282.494        -6.883
+Avg daily p95 ramp (MW/h)    1192.227      1187.927        -4.300
+Avg eve 3h ramp (MW)         759.845       728.047       -31.798
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     16460.275      2624.375
+Avg daily energy (MWh)    243343.277    264022.279     20679.002
+Avg daily max ramp (MW/h)    1339.423      5295.857      3956.434
+Avg daily p95 ramp (MW/h)    1244.419      3587.084      2342.665
+Avg eve 3h ramp (MW)        -952.059      -788.896       163.162
+Load factor (month)            0.648         0.585        -0.063
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     18392.667      3303.215
+Avg daily energy (MWh)    285116.192    310266.544     25150.352
+Avg daily max ramp (MW/h)    1673.537      5549.759      3876.222
+Avg daily p95 ramp (MW/h)    1493.970      3538.999      2045.029
+Avg eve 3h ramp (MW)         629.894      -335.169      -965.063
+Load factor (month)            0.683         0.632        -0.051
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     21680.801      3313.170
+Avg daily energy (MWh)    277448.722    303010.660     25561.938
+Avg daily max ramp (MW/h)    2669.848      7488.509      4818.661
+Avg daily p95 ramp (MW/h)    2480.064      4991.753      2511.689
+Avg eve 3h ramp (MW)        -962.516      -749.536       212.980
+Load factor (month)            0.552         0.506        -0.046
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     24041.616      4060.132
+Avg daily energy (MWh)    326614.383    357486.611     30872.228
+Avg daily max ramp (MW/h)    2652.452      8323.215      5670.763
+Avg daily p95 ramp (MW/h)    2437.988      4956.240      2518.251
+Avg eve 3h ramp (MW)         200.730      -427.896      -628.626
+Load factor (month)            0.615         0.571        -0.044
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9710.057        21.413
+Avg daily energy (MWh)    192322.701    191421.033      -901.668
+Avg daily max ramp (MW/h)     852.641       852.369        -0.272
+Avg daily p95 ramp (MW/h)     781.100       782.340         1.240
+Avg eve 3h ramp (MW)        -830.123      -832.531        -2.408
+Load factor (month)            0.695         0.694        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10982.173         7.277
+Avg daily energy (MWh)    223196.645    223509.953       313.307
+Avg daily max ramp (MW/h)    1289.377      1282.494        -6.883
+Avg daily p95 ramp (MW/h)    1192.227      1187.927        -4.300
+Avg eve 3h ramp (MW)         759.845       728.047       -31.798
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     16460.275      2624.375
+Avg daily energy (MWh)    243343.277    264022.279     20679.002
+Avg daily max ramp (MW/h)    1339.423      5295.857      3956.434
+Avg daily p95 ramp (MW/h)    1244.419      3587.084      2342.665
+Avg eve 3h ramp (MW)        -952.059      -788.896       163.162
+Load factor (month)            0.648         0.585        -0.063
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     18392.667      3303.215
+Avg daily energy (MWh)    285116.192    310266.544     25150.352
+Avg daily max ramp (MW/h)    1673.537      5549.759      3876.222
+Avg daily p95 ramp (MW/h)    1493.970      3538.999      2045.029
+Avg eve 3h ramp (MW)         629.894      -335.169      -965.063
+Load factor (month)            0.683         0.632        -0.051
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     21680.801      3313.170
+Avg daily energy (MWh)    277448.722    303010.660     25561.938
+Avg daily max ramp (MW/h)    2669.848      7488.509      4818.661
+Avg daily p95 ramp (MW/h)    2480.064      4991.753      2511.689
+Avg eve 3h ramp (MW)        -962.516      -749.536       212.980
+Load factor (month)            0.552         0.506        -0.046
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p4_workplace_day_evening_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     24041.616      4060.132
+Avg daily energy (MWh)    326614.383    357486.611     30872.228
+Avg daily max ramp (MW/h)    2652.452      8323.215      5670.763
+Avg daily p95 ramp (MW/h)    2437.988      4956.240      2518.251
+Avg eve 3h ramp (MW)         200.730      -427.896      -628.626
+Load factor (month)            0.615         0.571        -0.044
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9693.730         5.086
+Avg daily energy (MWh)    192322.701    191420.183      -902.518
+Avg daily max ramp (MW/h)     852.641       852.405        -0.236
+Avg daily p95 ramp (MW/h)     781.100       781.772         0.672
+Avg eve 3h ramp (MW)        -830.123      -828.863         1.260
+Load factor (month)            0.695         0.695        -0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10971.881        -3.015
+Avg daily energy (MWh)    223196.645    223510.983       314.338
+Avg daily max ramp (MW/h)    1289.377      1280.308        -9.069
+Avg daily p95 ramp (MW/h)    1192.227      1187.151        -5.075
+Avg eve 3h ramp (MW)         759.845       764.624         4.779
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     14042.862       206.962
+Avg daily energy (MWh)    243343.277    263950.631     20607.354
+Avg daily max ramp (MW/h)    1339.423      3721.814      2382.391
+Avg daily p95 ramp (MW/h)    1244.419      2484.163      1239.744
+Avg eve 3h ramp (MW)        -952.059      -562.786       389.273
+Load factor (month)            0.648         0.691         0.043
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     15406.251       316.799
+Avg daily energy (MWh)    285116.192    310284.080     25167.888
+Avg daily max ramp (MW/h)    1673.537      4061.814      2388.277
+Avg daily p95 ramp (MW/h)    1493.970      2889.874      1395.903
+Avg eve 3h ramp (MW)         629.894      1006.527       376.632
+Load factor (month)            0.683         0.713         0.031
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     18619.821       252.190
+Avg daily energy (MWh)    277448.722    302935.023     25486.301
+Avg daily max ramp (MW/h)    2669.848      5564.473      2894.624
+Avg daily p95 ramp (MW/h)    2480.064      3497.097      1017.033
+Avg eve 3h ramp (MW)        -962.516      -466.154       496.361
+Load factor (month)            0.552         0.591         0.039
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     20345.914       364.430
+Avg daily energy (MWh)    326614.383    357446.357     30831.974
+Avg daily max ramp (MW/h)    2652.452      6519.620      3867.168
+Avg daily p95 ramp (MW/h)    2437.988      4027.417      1589.429
+Avg eve 3h ramp (MW)         200.730       630.508       429.778
+Load factor (month)            0.615         0.649         0.034
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9693.730         5.086
+Avg daily energy (MWh)    192322.701    191420.183      -902.518
+Avg daily max ramp (MW/h)     852.641       852.405        -0.236
+Avg daily p95 ramp (MW/h)     781.100       781.772         0.672
+Avg eve 3h ramp (MW)        -830.123      -828.863         1.260
+Load factor (month)            0.695         0.695        -0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10971.881        -3.015
+Avg daily energy (MWh)    223196.645    223510.983       314.338
+Avg daily max ramp (MW/h)    1289.377      1280.308        -9.069
+Avg daily p95 ramp (MW/h)    1192.227      1187.151        -5.075
+Avg eve 3h ramp (MW)         759.845       764.624         4.779
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     14042.862       206.962
+Avg daily energy (MWh)    243343.277    263950.631     20607.354
+Avg daily max ramp (MW/h)    1339.423      3721.814      2382.391
+Avg daily p95 ramp (MW/h)    1244.419      2484.163      1239.744
+Avg eve 3h ramp (MW)        -952.059      -562.786       389.273
+Load factor (month)            0.648         0.691         0.043
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     15406.251       316.799
+Avg daily energy (MWh)    285116.192    310284.080     25167.888
+Avg daily max ramp (MW/h)    1673.537      4061.814      2388.277
+Avg daily p95 ramp (MW/h)    1493.970      2889.874      1395.903
+Avg eve 3h ramp (MW)         629.894      1006.527       376.632
+Load factor (month)            0.683         0.713         0.031
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     18619.821       252.190
+Avg daily energy (MWh)    277448.722    302935.023     25486.301
+Avg daily max ramp (MW/h)    2669.848      5564.473      2894.624
+Avg daily p95 ramp (MW/h)    2480.064      3497.097      1017.033
+Avg eve 3h ramp (MW)        -962.516      -466.154       496.361
+Load factor (month)            0.552         0.591         0.039
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     20345.914       364.430
+Avg daily energy (MWh)    326614.383    357446.357     30831.974
+Avg daily max ramp (MW/h)    2652.452      6519.620      3867.168
+Avg daily p95 ramp (MW/h)    2437.988      4027.417      1589.429
+Avg eve 3h ramp (MW)         200.730       630.508       429.778
+Load factor (month)            0.615         0.649         0.034
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9693.730         5.086
+Avg daily energy (MWh)    192322.701    191420.183      -902.518
+Avg daily max ramp (MW/h)     852.641       852.405        -0.236
+Avg daily p95 ramp (MW/h)     781.100       781.772         0.672
+Avg eve 3h ramp (MW)        -830.123      -828.863         1.260
+Load factor (month)            0.695         0.695        -0.000
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10971.881        -3.015
+Avg daily energy (MWh)    223196.645    223510.983       314.338
+Avg daily max ramp (MW/h)    1289.377      1280.308        -9.069
+Avg daily p95 ramp (MW/h)    1192.227      1187.151        -5.075
+Avg eve 3h ramp (MW)         759.845       764.624         4.779
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     14042.862       206.962
+Avg daily energy (MWh)    243343.277    263950.631     20607.354
+Avg daily max ramp (MW/h)    1339.423      3721.814      2382.391
+Avg daily p95 ramp (MW/h)    1244.419      2484.163      1239.744
+Avg eve 3h ramp (MW)        -952.059      -562.786       389.273
+Load factor (month)            0.648         0.691         0.043
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     15406.251       316.799
+Avg daily energy (MWh)    285116.192    310284.080     25167.888
+Avg daily max ramp (MW/h)    1673.537      4061.814      2388.277
+Avg daily p95 ramp (MW/h)    1493.970      2889.874      1395.903
+Avg eve 3h ramp (MW)         629.894      1006.527       376.632
+Load factor (month)            0.683         0.713         0.031
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     18619.821       252.190
+Avg daily energy (MWh)    277448.722    302935.023     25486.301
+Avg daily max ramp (MW/h)    2669.848      5564.473      2894.624
+Avg daily p95 ramp (MW/h)    2480.064      3497.097      1017.033
+Avg eve 3h ramp (MW)        -962.516      -466.154       496.361
+Load factor (month)            0.552         0.591         0.039
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p5_night_valley_morning_discharge_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     20345.914       364.430
+Avg daily energy (MWh)    326614.383    357446.357     30831.974
+Avg daily max ramp (MW/h)    2652.452      6519.620      3867.168
+Avg daily p95 ramp (MW/h)    2437.988      4027.417      1589.429
+Avg eve 3h ramp (MW)         200.730       630.508       429.778
+Load factor (month)            0.615         0.649         0.034
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9639.381       -49.263
+Avg daily energy (MWh)    192322.701    190496.210     -1826.492
+Avg daily max ramp (MW/h)     852.641       847.743        -4.898
+Avg daily p95 ramp (MW/h)     781.100       774.545        -6.555
+Avg eve 3h ramp (MW)        -830.123      -810.476        19.647
+Load factor (month)            0.695         0.690        -0.005
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10991.237        16.341
+Avg daily energy (MWh)    223196.645    223280.226        83.581
+Avg daily max ramp (MW/h)    1289.377      1280.159        -9.218
+Avg daily p95 ramp (MW/h)    1192.227      1179.901       -12.326
+Avg eve 3h ramp (MW)         759.845       744.182       -15.663
+Load factor (month)            0.716         0.715        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     16005.803      2169.903
+Avg daily energy (MWh)    243343.277    266132.855     22789.579
+Avg daily max ramp (MW/h)    1339.423      2042.942       703.519
+Avg daily p95 ramp (MW/h)    1244.419      1879.666       635.247
+Avg eve 3h ramp (MW)        -952.059      -792.239       159.820
+Load factor (month)            0.648         0.592        -0.056
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     16070.870       981.418
+Avg daily energy (MWh)    285116.192    309939.119     24822.927
+Avg daily max ramp (MW/h)    1673.537      1724.747        51.210
+Avg daily p95 ramp (MW/h)    1493.970      1560.271        66.301
+Avg eve 3h ramp (MW)         629.894        56.265      -573.630
+Load factor (month)            0.683         0.710         0.027
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     20962.078      2594.448
+Avg daily energy (MWh)    277448.722    305488.508     28039.787
+Avg daily max ramp (MW/h)    2669.848      3415.463       745.614
+Avg daily p95 ramp (MW/h)    2480.064      3151.173       671.109
+Avg eve 3h ramp (MW)        -962.516      -725.458       237.058
+Load factor (month)            0.552         0.526        -0.026
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_100_TILED_LP_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     20999.964      1018.480
+Avg daily energy (MWh)    326614.383    356342.735     29728.352
+Avg daily max ramp (MW/h)    2652.452      2610.142       -42.310
+Avg daily p95 ramp (MW/h)    2437.988      2429.846        -8.142
+Avg eve 3h ramp (MW)         200.730      -207.986      -408.716
+Load factor (month)            0.615         0.642         0.028
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9639.381       -49.263
+Avg daily energy (MWh)    192322.701    190496.210     -1826.492
+Avg daily max ramp (MW/h)     852.641       847.743        -4.898
+Avg daily p95 ramp (MW/h)     781.100       774.545        -6.555
+Avg eve 3h ramp (MW)        -830.123      -810.476        19.647
+Load factor (month)            0.695         0.690        -0.005
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10991.237        16.341
+Avg daily energy (MWh)    223196.645    223280.226        83.581
+Avg daily max ramp (MW/h)    1289.377      1280.159        -9.218
+Avg daily p95 ramp (MW/h)    1192.227      1179.901       -12.326
+Avg eve 3h ramp (MW)         759.845       744.182       -15.663
+Load factor (month)            0.716         0.715        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     16005.803      2169.903
+Avg daily energy (MWh)    243343.277    266132.855     22789.579
+Avg daily max ramp (MW/h)    1339.423      2042.942       703.519
+Avg daily p95 ramp (MW/h)    1244.419      1879.666       635.247
+Avg eve 3h ramp (MW)        -952.059      -792.239       159.820
+Load factor (month)            0.648         0.592        -0.056
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     16070.870       981.418
+Avg daily energy (MWh)    285116.192    309939.119     24822.927
+Avg daily max ramp (MW/h)    1673.537      1724.747        51.210
+Avg daily p95 ramp (MW/h)    1493.970      1560.271        66.301
+Avg eve 3h ramp (MW)         629.894        56.265      -573.630
+Load factor (month)            0.683         0.710         0.027
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     20962.078      2594.448
+Avg daily energy (MWh)    277448.722    305488.508     28039.787
+Avg daily max ramp (MW/h)    2669.848      3415.463       745.614
+Avg daily p95 ramp (MW/h)    2480.064      3151.173       671.109
+Avg eve 3h ramp (MW)        -962.516      -725.458       237.058
+Load factor (month)            0.552         0.526        -0.026
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_TOTAL_demand_MW_final_75_TILED_LP_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     20999.964      1018.480
+Avg daily energy (MWh)    326614.383    356342.735     29728.352
+Avg daily max ramp (MW/h)    2652.452      2610.142       -42.310
+Avg daily p95 ramp (MW/h)    2437.988      2429.846        -8.142
+Avg eve 3h ramp (MW)         200.730      -207.986      -408.716
+Load factor (month)            0.615         0.642         0.028
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9706.389        17.745
+Avg daily energy (MWh)    192322.701    191420.745      -901.956
+Avg daily max ramp (MW/h)     852.641       835.639       -17.002
+Avg daily p95 ramp (MW/h)     781.100       780.633        -0.467
+Avg eve 3h ramp (MW)        -830.123      -829.452         0.671
+Load factor (month)            0.695         0.694        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10994.867        19.971
+Avg daily energy (MWh)    223196.645    223510.102       313.456
+Avg daily max ramp (MW/h)    1289.377      1281.985        -7.392
+Avg daily p95 ramp (MW/h)    1192.227      1187.884        -4.343
+Avg eve 3h ramp (MW)         759.845       761.064         1.219
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     16388.256      2552.356
+Avg daily energy (MWh)    243343.277    263995.093     20651.816
+Avg daily max ramp (MW/h)    1339.423      5069.606      3730.182
+Avg daily p95 ramp (MW/h)    1244.419      2974.748      1730.329
+Avg eve 3h ramp (MW)        -952.059      -879.372        72.687
+Load factor (month)            0.648         0.591        -0.058
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     18315.439      3225.986
+Avg daily energy (MWh)    285116.192    310274.134     25157.943
+Avg daily max ramp (MW/h)    1673.537      5884.705      4211.168
+Avg daily p95 ramp (MW/h)    1493.970      3549.795      2055.825
+Avg eve 3h ramp (MW)         629.894       725.746        95.851
+Load factor (month)            0.683         0.634        -0.049
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     21586.868      3219.238
+Avg daily energy (MWh)    277448.722    302974.733     25526.011
+Avg daily max ramp (MW/h)    2669.848      7206.490      4536.642
+Avg daily p95 ramp (MW/h)    2480.064      4635.230      2155.165
+Avg eve 3h ramp (MW)        -962.516      -878.415        84.101
+Load factor (month)            0.552         0.513        -0.039
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_100_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     23934.090      3952.605
+Avg daily energy (MWh)    326614.383    357474.610     30860.227
+Avg daily max ramp (MW/h)    2652.452      7663.214      5010.762
+Avg daily p95 ramp (MW/h)    2437.988      4798.156      2360.168
+Avg eve 3h ramp (MW)         200.730       313.343       112.613
+Load factor (month)            0.615         0.570        -0.045
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9706.389        17.745
+Avg daily energy (MWh)    192322.701    191420.745      -901.956
+Avg daily max ramp (MW/h)     852.641       835.639       -17.002
+Avg daily p95 ramp (MW/h)     781.100       780.633        -0.467
+Avg eve 3h ramp (MW)        -830.123      -829.452         0.671
+Load factor (month)            0.695         0.694        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10994.867        19.971
+Avg daily energy (MWh)    223196.645    223510.102       313.456
+Avg daily max ramp (MW/h)    1289.377      1281.985        -7.392
+Avg daily p95 ramp (MW/h)    1192.227      1187.884        -4.343
+Avg eve 3h ramp (MW)         759.845       761.064         1.219
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     16388.256      2552.356
+Avg daily energy (MWh)    243343.277    263995.093     20651.816
+Avg daily max ramp (MW/h)    1339.423      5069.606      3730.182
+Avg daily p95 ramp (MW/h)    1244.419      2974.748      1730.329
+Avg eve 3h ramp (MW)        -952.059      -879.372        72.687
+Load factor (month)            0.648         0.591        -0.058
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     18315.439      3225.986
+Avg daily energy (MWh)    285116.192    310274.134     25157.943
+Avg daily max ramp (MW/h)    1673.537      5884.705      4211.168
+Avg daily p95 ramp (MW/h)    1493.970      3549.795      2055.825
+Avg eve 3h ramp (MW)         629.894       725.746        95.851
+Load factor (month)            0.683         0.634        -0.049
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     21586.868      3219.238
+Avg daily energy (MWh)    277448.722    302974.733     25526.011
+Avg daily max ramp (MW/h)    2669.848      7206.490      4536.642
+Avg daily p95 ramp (MW/h)    2480.064      4635.230      2155.165
+Avg eve 3h ramp (MW)        -962.516      -878.415        84.101
+Load factor (month)            0.552         0.513        -0.039
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_50_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     23934.090      3952.605
+Avg daily energy (MWh)    326614.383    357474.610     30860.227
+Avg daily max ramp (MW/h)    2652.452      7663.214      5010.762
+Avg daily p95 ramp (MW/h)    2437.988      4798.156      2360.168
+Avg eve 3h ramp (MW)         200.730       313.343       112.613
+Load factor (month)            0.615         0.570        -0.045
+--------------------------------------------------------------------------------
+
+================ SCENARIO: NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.csv ================
+[plot] Saved: premast_out_NSW_2024-07/firstweek_NSW_2024-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2040-07/firstweek_NSW_2040-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.png
+[plot] Saved: premast_out_NSW_2050-07/firstweek_NSW_2050-07_h160-327_NSW_uncontrolled_finalDemand_MW_vs_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final.png
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv_2024_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)         9688.644      9706.389        17.745
+Avg daily energy (MWh)    192322.701    191420.745      -901.956
+Avg daily max ramp (MW/h)     852.641       835.639       -17.002
+Avg daily p95 ramp (MW/h)     781.100       780.633        -0.467
+Avg eve 3h ramp (MW)        -830.123      -829.452         0.671
+Load factor (month)            0.695         0.694        -0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv_2024_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv | NSW 2024-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        10974.896     10994.867        19.971
+Avg daily energy (MWh)    223196.645    223510.102       313.456
+Avg daily max ramp (MW/h)    1289.377      1281.985        -7.392
+Avg daily p95 ramp (MW/h)    1192.227      1187.884        -4.343
+Avg eve 3h ramp (MW)         759.845       761.064         1.219
+Load factor (month)            0.716         0.717         0.001
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv_2040_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        13835.900     16388.256      2552.356
+Avg daily energy (MWh)    243343.277    263995.093     20651.816
+Avg daily max ramp (MW/h)    1339.423      5069.606      3730.182
+Avg daily p95 ramp (MW/h)    1244.419      2974.748      1730.329
+Avg eve 3h ramp (MW)        -952.059      -879.372        72.687
+Load factor (month)            0.648         0.591        -0.058
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv_2040_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv | NSW 2040-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        15089.453     18315.439      3225.986
+Avg daily energy (MWh)    285116.192    310274.134     25157.943
+Avg daily max ramp (MW/h)    1673.537      5884.705      4211.168
+Avg daily p95 ramp (MW/h)    1493.970      3549.795      2055.825
+Avg eve 3h ramp (MW)         629.894       725.746        95.851
+Load factor (month)            0.683         0.634        -0.049
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv_2050_01_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jan
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        18367.630     21586.868      3219.238
+Avg daily energy (MWh)    277448.722    302974.733     25526.011
+Avg daily max ramp (MW/h)    2669.848      7206.490      4536.642
+Avg daily p95 ramp (MW/h)    2480.064      4635.230      2155.165
+Avg eve 3h ramp (MW)        -962.516      -878.415        84.101
+Load factor (month)            0.552         0.513        -0.039
+--------------------------------------------------------------------------------
+[monthly] Saved: premast_out_NSW_monthly/NSW_NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv_2050_07_monthly_table.csv
+================================================================================
+Monthly Daily-Average — NSW_3p6_near_optimal_flattening_Vflex_scaled_75_demand_MW_final_csv | NSW 2050-Jul
+--------------------------------------------------------------------------------
+Metric                    Baseline      Scenario      Delta       
+--------------------------------------------------------------------------------
+Avg daily peak (MW)        19981.485     23934.090      3952.605
+Avg daily energy (MWh)    326614.383    357474.610     30860.227
+Avg daily max ramp (MW/h)    2652.452      7663.214      5010.762
+Avg daily p95 ramp (MW/h)    2437.988      4798.156      2360.168
+Avg eve 3h ramp (MW)         200.730       313.343       112.613
+Load factor (month)            0.615         0.570        -0.045
+--------------------------------------------------------------------------------
+
+[master] Saved combined monthly summary: premast_out_NSW_monthly/NSW_monthly_summary_20251023_101051.csv
+
+>> 

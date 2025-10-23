@@ -1,0 +1,1543 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>postmast</title>
+<meta name="generator" content="MATLAB 24.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2025-10-22">
+<meta name="DC.source" content="postmast.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">batch_postmast_compare.m</a>
+</li>
+<li>
+<a href="#2">---------- User options ----------</a>
+</li>
+<li>
+<a href="#3">---------- Load baseline once ----------</a>
+</li>
+<li>
+<a href="#4">---------- Storage for combined results ----------</a>
+</li>
+<li>
+<a href="#5">---------- Loop over targets ----------</a>
+</li>
+<li>
+<a href="#6">---------- Combined summary (system-level only) ----------</a>
+</li>
+<li>
+<a href="#7">===================== helpers =====================</a>
+</li>
+<li>
+<a href="#8">---------- Safe figure exporter ----------</a>
+</li>
+</ul>
+</div>
+<h2 id="1">batch_postmast_compare.m</h2>
+<p>Baseline A = solution_1.csv (hard-coded) Compare A vs solution_x.csv for x = 2:19 Skip first 24h; analyze overlap idx = 25 : min(height(A),height(B)) Prints system metrics + per-battery usage tables, and saves plot/CSV.</p>
+<pre class="codeinput">clc; clear; close <span class="string">all</span>;
+</pre>
+<h2 id="2">---------- User options ----------</h2>
+<pre class="codeinput">baselineFile = <span class="string">'solution_21.csv'</span>;
+compareRange = 22:39;     <span class="comment">% solution_2..solution_19</span>
+EveningStart = 16;       <span class="comment">% 4 pm</span>
+EveningHours = 4;        <span class="comment">% -&gt; 8 pm</span>
+SavePlot     = true;
+dtH          = 1;        <span class="comment">% hours per row</span>
+
+<span class="keyword">if</span> ~exist(baselineFile,<span class="string">'file'</span>)
+    error(<span class="string">'Missing baseline file: %s'</span>, baselineFile);
+<span class="keyword">end</span>
+</pre>
+<h2 id="3">---------- Load baseline once ----------</h2>
+<pre class="codeinput">TA    = readtable(baselineFile);
+Afull = extractSeries(TA);
+nA    = height(TA);
+</pre>
+<h2 id="4">---------- Storage for combined results ----------</h2>
+<pre class="codeinput">allRows = {};  <span class="comment">% accumulate rows for combined summary</span>
+</pre>
+<h2 id="5">---------- Loop over targets ----------</h2>
+<pre class="codeinput">
+<span class="keyword">for</span> x = compareRange
+    targetFile = sprintf(<span class="string">'solution_%d.csv'</span>, x);
+    <span class="keyword">if</span> ~exist(targetFile,<span class="string">'file'</span>)
+        fprintf(<span class="string">'Skipping: %s (not found)\n'</span>, targetFile);
+        <span class="keyword">continue</span>;
+    <span class="keyword">end</span>
+
+    TB    = readtable(targetFile);
+    Bfull = extractSeries(TB);
+
+    nB   = height(TB);
+    nMin = min(nA, nB);
+    <span class="keyword">if</span> nMin &lt; 25
+        fprintf(<span class="string">'Skipping: %s (overlap beyond 24h too small: A=%d, B=%d)\n'</span>, targetFile, nA, nB);
+        <span class="keyword">continue</span>;
+    <span class="keyword">end</span>
+
+    <span class="comment">% Overlap slice after skipping first day</span>
+    idx = (25:nMin)';
+    A = subsetSeries(Afull, idx);
+    B = subsetSeries(Bfull, idx);
+
+    <span class="comment">% ---------- System metrics ----------</span>
+    MA = compute_metrics(A, EveningStart, EveningHours);
+    MB = compute_metrics(B, EveningStart, EveningHours);
+
+    fprintf(<span class="string">'\n=== %s (A=solution_1) vs (B=%s) | hours %d..%d ===\n'</span>, <span class="keyword">...</span>
+        baselineFile, targetFile, idx(1), idx(end));
+
+    rows = {
+     <span class="string">'Residual peak (MW)'</span>,                 MA.residual_peak_MW,          MB.residual_peak_MW,          MA.residual_peak_MW - MB.residual_peak_MW,  <span class="string">'&darr; better'</span>;
+     <span class="string">'Firming @ peak (MW)'</span>,                MA.firming_at_peak_MW,        MB.firming_at_peak_MW,        MA.firming_at_peak_MW - MB.firming_at_peak_MW, <span class="string">'context'</span>;
+     <span class="string">'Firming GAP @ peak (MW)'</span>,            MA.firming_gap_at_peak_MW,    MB.firming_gap_at_peak_MW,    MA.firming_gap_at_peak_MW - MB.firming_gap_at_peak_MW, <span class="string">'&darr; better'</span>;
+     <span class="string">'Min net load (MW)'</span>,                  MA.min_net_load,              MB.min_net_load,              MB.min_net_load - MA.min_net_load,    <span class="string">'context'</span>;
+     <span class="string">'Max 1h ramp up (MW/h)'</span>,              MA.max_ramp_up_1h,            MB.max_ramp_up_1h,            MA.max_ramp_up_1h - MB.max_ramp_up_1h,<span class="string">'&darr; better'</span>;
+     <span class="string">'Max 1h ramp down (MW/h)'</span>,            MA.max_ramp_dn_1h,            MB.max_ramp_dn_1h,            MA.max_ramp_dn_1h - MB.max_ramp_dn_1h,<span class="string">'&darr; better'</span>;
+     <span class="string">'Max 3h ramp up (MW/3h)'</span>,             MA.max_ramp_up_3h,            MB.max_ramp_up_3h,            MA.max_ramp_up_3h - MB.max_ramp_up_3h,<span class="string">'&darr; better'</span>;
+     <span class="string">'Max 3h ramp down (MW/3h)'</span>,           MA.max_ramp_dn_3h,            MB.max_ramp_dn_3h,            MA.max_ramp_dn_3h - MB.max_ramp_dn_3h,<span class="string">'&darr; better'</span>;
+     <span class="string">'Evening ramp (MW)'</span>,                  MA.evening_ramp,              MB.evening_ramp,              MA.evening_ramp - MB.evening_ramp,    <span class="string">'&darr; better'</span>;
+     <span class="string">'Net-load 95-5 spread (MW)'</span>,          MA.net_spread_95_5,           MB.net_spread_95_5,           MA.net_spread_95_5 - MB.net_spread_95_5,<span class="string">'&darr; better'</span>;
+     <span class="string">'VRE curtailment (MWh)'</span>,              MA.curtail_MWh,               MB.curtail_MWh,               MA.curtail_MWh - MB.curtail_MWh,      <span class="string">'&darr; better'</span>;
+     <span class="string">'Curtailment (% of VRE avail)'</span>,       MA.curtail_pct,               MB.curtail_pct,               MA.curtail_pct - MB.curtail_pct,      <span class="string">'&darr; better'</span>;
+     <span class="string">'Unserved energy (MWh)'</span>,              MA.uee_MWh,                   MB.uee_MWh,                   MA.uee_MWh - MB.uee_MWh,              <span class="string">'&darr; better'</span>;
+     <span class="string">'UEE hours (#)'</span>,                      MA.uee_hours,                 MB.uee_hours,                 MA.uee_hours - MB.uee_hours,          <span class="string">'&darr; better'</span>;
+    };
+    deltaTable = cell2table(rows, <span class="string">'VariableNames'</span>, <span class="keyword">...</span>
+        {<span class="string">'Metric'</span>,<span class="string">'A'</span>,<span class="string">'B'</span>,<span class="string">'A_minus_B'</span>,<span class="string">'GoodDirection'</span>});
+    disp(deltaTable);
+
+    <span class="comment">% ---------- Per-battery usage (A vs B), with NET = sum(P_chrg - P_dischrg) ----------</span>
+    BA = perBatteryUsage_userNet(A, dtH);   <span class="comment">% table: Battery, NetUsed_MWh, Chg_MWh, Dis_MWh, PeakChg_MW, PeakDis_MW</span>
+    BB = perBatteryUsage_userNet(B, dtH);
+
+    <span class="comment">% union of battery names so missing = 0 and aligned</span>
+    allBatt = unique([BA.Battery; BB.Battery], <span class="string">'stable'</span>);
+    BA = outerJoinFill(BA, allBatt);
+    BB = outerJoinFill(BB, allBatt);
+
+    BattCompare = table( <span class="keyword">...</span>
+        allBatt, <span class="keyword">...</span>
+        BA.NetUsed_MWh, BB.NetUsed_MWh, BA.NetUsed_MWh - BB.NetUsed_MWh, <span class="keyword">...</span>
+        BA.Chg_MWh,     BB.Chg_MWh,     BA.Chg_MWh     - BB.Chg_MWh, <span class="keyword">...</span>
+        BA.Dis_MWh,     BB.Dis_MWh,     BA.Dis_MWh     - BB.Dis_MWh, <span class="keyword">...</span>
+        BA.PeakChg_MW,  BB.PeakChg_MW,  BA.PeakChg_MW  - BB.PeakChg_MW, <span class="keyword">...</span>
+        BA.PeakDis_MW,  BB.PeakDis_MW,  BA.PeakDis_MW  - BB.PeakDis_MW, <span class="keyword">...</span>
+        <span class="string">'VariableNames'</span>, {<span class="string">'Battery'</span>, <span class="keyword">...</span>
+          <span class="string">'A_NetUsed_MWh'</span>,<span class="string">'B_NetUsed_MWh'</span>,<span class="string">'Delta_NetUsed_AminusB'</span>, <span class="keyword">...</span>
+          <span class="string">'A_Chg_MWh'</span>,<span class="string">'B_Chg_MWh'</span>,<span class="string">'Delta_Chg_AminusB'</span>, <span class="keyword">...</span>
+          <span class="string">'A_Dis_MWh'</span>,<span class="string">'B_Dis_MWh'</span>,<span class="string">'Delta_Dis_AminusB'</span>, <span class="keyword">...</span>
+          <span class="string">'A_PeakChg_MW'</span>,<span class="string">'B_PeakChg_MW'</span>,<span class="string">'Delta_PeakChg_AminusB'</span>, <span class="keyword">...</span>
+          <span class="string">'A_PeakDis_MW'</span>,<span class="string">'B_PeakDis_MW'</span>,<span class="string">'Delta_PeakDis_AminusB'</span>});
+    disp(<span class="string">'--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---'</span>);
+    disp(BattCompare);
+
+    outBattCsv = sprintf(<span class="string">'postmast_battery_usage_solution_1_vs_%s.csv'</span>, erase(targetFile,<span class="string">'.csv'</span>));
+    writetable(BattCompare, outBattCsv);
+    fprintf(<span class="string">'Saved per-battery usage CSV: %s\n'</span>, outBattCsv);
+
+    <span class="comment">% ---------- Combined summary row (system-level) ----------</span>
+    allRows(end+1, :) = { <span class="keyword">...</span>
+        targetFile, idx(1), idx(end), <span class="keyword">...</span>
+        MA.residual_peak_MW, MB.residual_peak_MW, MA.residual_peak_MW - MB.residual_peak_MW, <span class="keyword">...</span>
+        MA.firming_gap_at_peak_MW, MB.firming_gap_at_peak_MW, MA.firming_gap_at_peak_MW - MB.firming_gap_at_peak_MW, <span class="keyword">...</span>
+        MA.max_ramp_up_1h, MB.max_ramp_up_1h, MA.max_ramp_up_1h - MB.max_ramp_up_1h, <span class="keyword">...</span>
+        MA.net_spread_95_5, MB.net_spread_95_5, MA.net_spread_95_5 - MB.net_spread_95_5, <span class="keyword">...</span>
+        MA.evening_ramp, MB.evening_ramp, MA.evening_ramp - MB.evening_ramp, <span class="keyword">...</span>
+        MA.curtail_MWh, MB.curtail_MWh, MA.curtail_MWh - MB.curtail_MWh, <span class="keyword">...</span>
+        MA.curtail_pct, MB.curtail_pct, MA.curtail_pct - MB.curtail_pct, <span class="keyword">...</span>
+        MA.uee_MWh, MB.uee_MWh, MA.uee_MWh - MB.uee_MWh <span class="keyword">...</span>
+        };
+
+    <span class="comment">% ---------- Plots ----------</span>
+    <span class="keyword">if</span> SavePlot
+        <span class="comment">% Hardened plotting to avoid export errors</span>
+        f = figure(<span class="string">'Color'</span>,<span class="string">'w'</span>,<span class="string">'Position'</span>,[100 100 1200 520], <span class="string">'Visible'</span>,<span class="string">'on'</span>);
+        <span class="keyword">try</span>
+            opengl <span class="string">software</span>;    <span class="comment">% avoid GPU/driver quirks</span>
+        <span class="keyword">catch</span>
+        <span class="keyword">end</span>
+        set(f,<span class="string">'Renderer'</span>,<span class="string">'opengl'</span>);
+
+        t = idx;
+
+        subplot(1,2,1);
+        plot(t, A.net_load, <span class="string">'LineWidth'</span>,1.1); hold <span class="string">on</span>;
+        plot(t, B.net_load, <span class="string">'LineWidth'</span>,1.1);
+        xlabel(<span class="string">'Hour index'</span>); ylabel(<span class="string">'MW'</span>);
+        title(<span class="string">'Net load (Demand - VRE)'</span>);
+        legend(<span class="string">'A: solution_1'</span>,[<span class="string">'B: '</span> erase(targetFile,<span class="string">'.csv'</span>)], <span class="string">'Location'</span>,<span class="string">'best'</span>);
+
+        subplot(1,2,2);
+        plot(t(2:end), diff(A.net_load), <span class="string">'LineWidth'</span>,1.1); hold <span class="string">on</span>;
+        plot(t(2:end), diff(B.net_load), <span class="string">'LineWidth'</span>,1.1);
+        xlabel(<span class="string">'Hour index'</span>); ylabel(<span class="string">'MW/h'</span>); title(<span class="string">'1-hour net-load ramp'</span>);
+        legend(<span class="string">'A: solution_1'</span>,[<span class="string">'B: '</span> erase(targetFile,<span class="string">'.csv'</span>)], <span class="string">'Location'</span>,<span class="string">'best'</span>);
+
+        out = sprintf(<span class="string">'postmast_compare_solution_1_vs_%s_overlap_h%dto%d.png'</span>, <span class="keyword">...</span>
+                      erase(targetFile,<span class="string">'.csv'</span>), idx(1), idx(end));
+        saveFigureSafe(f, out, 150);
+        <span class="comment">% close(f); % optionally close after saving</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre>
+<img vspace="5" hspace="5" src="postmast_19.png" alt=""> <h2 id="6">---------- Combined summary (system-level only) ----------</h2>
+<pre class="codeinput">
+<span class="keyword">if</span> ~isempty(allRows)
+    Combined = cell2table(allRows, <span class="string">'VariableNames'</span>, {
+        <span class="string">'TargetFile'</span>,<span class="string">'HourStart'</span>,<span class="string">'HourEnd'</span>, <span class="keyword">...</span>
+        <span class="string">'ResidualPeak_A'</span>,<span class="string">'ResidualPeak_B'</span>,<span class="string">'Delta_ResidualPeak_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'FirmGapPeak_A'</span>,<span class="string">'FirmGapPeak_B'</span>,<span class="string">'Delta_FirmGapPeak_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'Max1hUp_A'</span>,<span class="string">'Max1hUp_B'</span>,<span class="string">'Delta_Max1hUp_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'Spread95_5_A'</span>,<span class="string">'Spread95_5_B'</span>,<span class="string">'Delta_Spread_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'EveningRamp_A'</span>,<span class="string">'EveningRamp_B'</span>,<span class="string">'Delta_EveningRamp_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'CurtailMWh_A'</span>,<span class="string">'CurtailMWh_B'</span>,<span class="string">'Delta_CurtailMWh_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'CurtailPct_A'</span>,<span class="string">'CurtailPct_B'</span>,<span class="string">'Delta_CurtailPct_AminusB'</span>, <span class="keyword">...</span>
+        <span class="string">'UEEMWh_A'</span>,<span class="string">'UEEMWh_B'</span>,<span class="string">'Delta_UEEMWh_AminusB'</span> <span class="keyword">...</span>
+    });
+    Combined = sortrows(Combined, <span class="string">'Delta_ResidualPeak_AminusB'</span>,<span class="string">'descend'</span>);
+    fprintf(<span class="string">'\n================== Combined Summary (A = solution_1) ==================\n'</span>);
+    disp(Combined);
+<span class="keyword">else</span>
+    fprintf(<span class="string">'\nNo comparisons completed.\n'</span>);
+<span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">
+================== Combined Summary (A = solution_1) ==================
+        TargetFile         HourStart    HourEnd    ResidualPeak_A    ResidualPeak_B    Delta_ResidualPeak_AminusB    FirmGapPeak_A    FirmGapPeak_B    Delta_FirmGapPeak_AminusB    Max1hUp_A    Max1hUp_B    Delta_Max1hUp_AminusB    Spread95_5_A    Spread95_5_B    Delta_Spread_AminusB    EveningRamp_A    EveningRamp_B    Delta_EveningRamp_AminusB    CurtailMWh_A    CurtailMWh_B    Delta_CurtailMWh_AminusB    CurtailPct_A    CurtailPct_B    Delta_CurtailPct_AminusB    UEEMWh_A    UEEMWh_B    Delta_UEEMWh_AminusB
+    ___________________    _________    _______    ______________    ______________    __________________________    _____________    _____________    _________________________    _________    _________    _____________________    ____________    ____________    ____________________    _____________    _____________    _________________________    ____________    ____________    ________________________    ____________    ____________    ________________________    ________    ________    ____________________
+
+    {'solution_38.csv'}       25          240          8254.7            8309.9                 -55.152                   NaN              NaN                    NaN                6910.2       2865.8              4044.4              2865.8          3125.7              -259.9              2865.8          1.819e-12                2865.8              2.1604e+06      1.3314e+06            8.2901e+05              32.845           19.42                13.425                0           0                 0          
+    {'solution_37.csv'}       25          240          8254.7            8309.9                 -55.152                   NaN              NaN                    NaN                6910.2       2854.5              4055.7              2865.8          3125.7              -259.9              2865.8          1.819e-12                2865.8              2.1604e+06      1.3434e+06            8.1696e+05              32.845          19.596                13.249                0           0                 0          
+    {'solution_39.csv'}       25          240          8254.7            8309.9                 -55.152                   NaN              NaN                    NaN                6910.2       6171.6              738.56              2865.8          3125.7              -259.9              2865.8          1.819e-12                2865.8              2.1604e+06      1.3271e+06            8.3328e+05              32.845          19.358                13.487                0           0                 0          
+    {'solution_28.csv'}       25          240          8254.7             10742                 -2486.9                   NaN              NaN                    NaN                6910.2       8373.6             -1463.4              2865.8          8336.4             -5470.5              2865.8               8050               -5184.2              2.1604e+06       1.333e+06            8.2739e+05              32.845          20.266                12.579                0           0                 0          
+    {'solution_31.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8           10594               -7728              2865.8               8050               -5184.2              2.1604e+06      1.3445e+06             8.159e+05              32.845          20.441                12.404                0           0                 0          
+    {'solution_32.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8            8050             -5184.2              2865.8               8050               -5184.2              2.1604e+06      1.3437e+06            8.1667e+05              32.845          20.429                12.416                0           0                 0          
+    {'solution_33.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2       6967.6              -57.47              2865.8            8050             -5184.2              2865.8             5260.4               -2394.6              2.1604e+06      1.3447e+06            8.1572e+05              32.845          20.444                12.402                0           0                 0          
+    {'solution_34.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8            8050             -5184.2              2865.8               8050               -5184.2              2.1604e+06       1.331e+06            8.2938e+05              32.845          20.236                12.609                0           0                 0          
+    {'solution_35.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8            8050             -5184.2              2865.8               8050               -5184.2              2.1604e+06      1.3359e+06            8.2447e+05              32.845          20.311                12.535                0           0                 0          
+    {'solution_36.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8          8629.3             -5763.5              2865.8               8050               -5184.2              2.1604e+06      1.3548e+06             8.056e+05              32.845          20.597                12.248                0           0                 0          
+    {'solution_22.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8           10916               -8050              2865.8               8050               -5184.2              2.1604e+06      1.2377e+06             9.227e+05              32.845          18.817                14.028                0           0                 0          
+    {'solution_23.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8           10916               -8050              2865.8               8050               -5184.2              2.1604e+06      1.2465e+06            9.1393e+05              32.845           18.95                13.895                0           0                 0          
+    {'solution_24.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8           10916               -8050              2865.8               8050               -5184.2              2.1604e+06      1.2377e+06             9.227e+05              32.845          18.817                14.028                0           0                 0          
+    {'solution_25.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8           10916               -8050              2865.8               8050               -5184.2              2.1604e+06        1.24e+06            9.2037e+05              32.845          18.852                13.993                0           0                 0          
+    {'solution_26.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2       6567.4              342.74              2865.8           10916               -8050              2865.8               8050               -5184.2              2.1604e+06      1.2528e+06            9.0758e+05              32.845          19.047                13.798                0           0                 0          
+    {'solution_27.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8           10916               -8050              2865.8               8050               -5184.2              2.1604e+06      1.2446e+06            9.1575e+05              32.845          18.923                13.922                0           0                 0          
+    {'solution_29.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8            8050             -5184.2              2865.8               8050               -5184.2              2.1604e+06      1.3369e+06            8.2344e+05              32.845          20.326                12.519                0           0                 0          
+    {'solution_30.csv'}       25          240          8254.7             10916                 -2661.1                   NaN              NaN                    NaN                6910.2         8050             -1139.8              2865.8           10455             -7589.2              2865.8               8050               -5184.2              2.1604e+06       1.344e+06            8.1637e+05              32.845          20.434                12.412                0           0                 0          
+
+</pre>
+<h2 id="7">===================== helpers =====================</h2>
+<pre class="codeinput">
+<span class="keyword">function</span> Ssub = subsetSeries(S, idx)
+Ssub = S;
+fields = fieldnames(S);
+<span class="keyword">for</span> i = 1:numel(fields)
+    v = S.(fields{i});
+    <span class="keyword">if</span> ~isempty(v) &amp;&amp; isvector(v) &amp;&amp; numel(v) &gt;= max(idx)
+        Ssub.(fields{i}) = v(idx);
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> S = extractSeries(T)
+<span class="comment">% Builds:</span>
+<span class="comment">%   S.net_load, S.vreAv, S.curt, S.uee</span>
+<span class="comment">%   S.batt.names, S.batt.P_dis (MW), S.batt.P_chg (MW) from P_dischrg_*, P_chrg_*</span>
+names = T.Properties.VariableNames;
+
+<span class="comment">% Dispatched generation columns to identify VRE for net-load calc</span>
+isGen   = startsWith(names,<span class="string">'Pwr_Gen_var_'</span>);
+genCols = names(isGen);
+
+<span class="comment">% VRE vs non-VRE for net-load (Demand - VRE)</span>
+isVRE = false(size(genCols));
+<span class="keyword">for</span> k = 1:numel(genCols)
+    nm = genCols{k};
+    isVRE(k) = contains(nm,<span class="string">'Wind'</span>,<span class="string">'IgnoreCase'</span>,true) <span class="keyword">...</span>
+            || contains(nm,<span class="string">'Solar'</span>,<span class="string">'IgnoreCase'</span>,true) <span class="keyword">...</span>
+            || contains(nm,<span class="string">'PV'</span>,<span class="string">'IgnoreCase'</span>,true) <span class="keyword">...</span>
+            || contains(nm,<span class="string">'Rooftop'</span>,<span class="string">'IgnoreCase'</span>,true);
+<span class="keyword">end</span>
+vreCols    = genCols(isVRE);
+nonVreCols = genCols(~isVRE);
+
+vreDisp    = rowSum(T, vreCols);
+nonVreGen  = rowSum(T, nonVreCols);
+curt       = rowSum(T, names(startsWith(names,<span class="string">'Pwr_curtailed_'</span>)));
+uee        = rowSum(T, names(startsWith(names,<span class="string">'unserved_demand_'</span>)));
+
+<span class="comment">% Demand if present</span>
+demand = pick(T, {<span class="string">'Demand'</span>,<span class="string">'OperationalDemand'</span>,<span class="string">'OpDemand'</span>,<span class="string">'TotalLoad'</span>,<span class="string">'Load'</span>}, []);
+<span class="keyword">if</span> isempty(demand), demand = vreDisp + nonVreGen; <span class="keyword">end</span>
+net_load = demand - vreDisp;
+<span class="keyword">if</span> all(net_load==0 | isnan(net_load)), net_load = nonVreGen; <span class="keyword">end</span>
+
+<span class="comment">% Battery columns: P_dischrg_{name}, P_chrg_{name}</span>
+disMask = startsWith(names, <span class="string">'P_dischrg_'</span>);
+chgMask = startsWith(names, <span class="string">'P_chrg_'</span>);
+disCols = names(disMask);
+chgCols = names(chgMask);
+
+battNamesDis = erase(disCols, <span class="string">'P_dischrg_'</span>);
+battNamesChg = erase(chgCols, <span class="string">'P_chrg_'</span>);
+allBattNames = unique([battNamesDis(:); battNamesChg(:)], <span class="string">'stable'</span>);
+
+<span class="comment">% Build aligned matrices (missing -&gt; zeros)</span>
+H = height(T);
+Pdis = zeros(H, numel(allBattNames));
+Pchg = zeros(H, numel(allBattNames));
+<span class="keyword">for</span> i = 1:numel(allBattNames)
+    nm = allBattNames{i};
+    jD = find(strcmp(disCols, [<span class="string">'P_dischrg_'</span> nm]), 1);
+    jC = find(strcmp(chgCols, [<span class="string">'P_chrg_'</span> nm]), 1);
+    <span class="keyword">if</span> ~isempty(jD), Pdis(:,i) = T{:, disCols{jD}}; <span class="keyword">end</span>
+    <span class="keyword">if</span> ~isempty(jC), Pchg(:,i) = T{:, chgCols{jC}}; <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="comment">% Package</span>
+S.time        = pick(T, {<span class="string">'Time'</span>,<span class="string">'time'</span>,<span class="string">'Hour'</span>,<span class="string">'t'</span>}, []);
+S.net_load    = net_load;
+S.vreAv       = vreDisp + curt;
+S.curt        = curt;
+S.uee         = uee;
+
+S.batt.names  = allBattNames;
+S.batt.P_dis  = Pdis;   <span class="comment">% MW</span>
+S.batt.P_chg  = Pchg;   <span class="comment">% MW</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> x = pick(T, aliases, requiredFlag)
+x = [];
+<span class="keyword">for</span> k = 1:numel(aliases)
+    j = find(strcmpi(T.Properties.VariableNames, aliases{k}), 1, <span class="string">'first'</span>);
+    <span class="keyword">if</span> ~isempty(j), x = T{:,j}; <span class="keyword">break</span>; <span class="keyword">end</span>
+<span class="keyword">end</span>
+<span class="keyword">if</span> isempty(x) &amp;&amp; isequal(requiredFlag,<span class="string">'required'</span>)
+    error(<span class="string">'Required column missing: %s'</span>, strjoin(aliases,<span class="string">', '</span>));
+<span class="keyword">end</span>
+<span class="keyword">if</span> ~isempty(x) &amp;&amp; ~isvector(x), x = sum(x,2); <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> M = compute_metrics(S, EveningStart, EveningHours)
+N = numel(S.net_load);
+
+<span class="comment">% Ramps</span>
+d1 = diff(S.net_load);
+w3 = movsum(d1, 3-1); w3 = w3(2:end);
+
+<span class="comment">% Evening ramp window</span>
+h0 = EveningStart; H = EveningHours;
+idx = (mod((1:N)'-1,24) &gt;= h0) &amp; (mod((1:N)'-1,24) &lt; h0+H);
+evening_ramp = NaN;
+<span class="keyword">if</span> any(idx)
+    t = find(idx);
+    blocks = splitBlocks(t);
+    evRamps = zeros(numel(blocks),1);
+    <span class="keyword">for</span> b=1:numel(blocks)
+        seg = blocks{b};
+        evRamps(b) = S.net_load(seg(end)) - S.net_load(seg(1));
+    <span class="keyword">end</span>
+    evening_ramp = max(evRamps);
+<span class="keyword">end</span>
+
+<span class="comment">% Curtail / UEE</span>
+curt_MWh = sum(zeroIfEmpty(S.curt),<span class="string">'omitnan'</span>);
+vre_MWh  = sum(zeroIfEmpty(S.vreAv),<span class="string">'omitnan'</span>);
+curt_pct = NaN;
+<span class="keyword">if</span> vre_MWh &gt; 0, curt_pct = 100 * curt_MWh / vre_MWh; <span class="keyword">end</span>
+uee_MWh   = sum(zeroIfEmpty(S.uee),<span class="string">'omitnan'</span>);
+uee_hours = sum(zeroIfEmpty(S.uee) &gt; 0,<span class="string">'omitnan'</span>);
+
+<span class="comment">% Residual peak and firming gap (firming availability not wired here)</span>
+[residual_peak_MW, ~] = max(S.net_load,[],<span class="string">'omitnan'</span>);
+firming_at_peak_MW     = NaN;
+firming_gap_at_peak_MW = NaN;
+
+<span class="comment">% Package</span>
+M = struct();
+M.residual_peak_MW         = residual_peak_MW;
+M.firming_at_peak_MW       = firming_at_peak_MW;
+M.firming_gap_at_peak_MW   = firming_gap_at_peak_MW;
+M.min_net_load             = min(S.net_load,[],<span class="string">'omitnan'</span>);
+M.net_spread_95_5          = pct(S.net_load,95) - pct(S.net_load,5);
+M.max_ramp_up_1h           = max([0; d1],[],<span class="string">'omitnan'</span>);
+M.max_ramp_dn_1h           = abs(min([0; d1],[],<span class="string">'omitnan'</span>));
+M.max_ramp_up_3h           = max([0; w3],[],<span class="string">'omitnan'</span>);
+M.max_ramp_dn_3h           = abs(min([0; w3],[],<span class="string">'omitnan'</span>));
+M.evening_ramp             = evening_ramp;
+M.curtail_MWh              = curt_MWh;
+M.curtail_pct              = curt_pct;
+M.uee_MWh                  = uee_MWh;
+M.uee_hours                = uee_hours;
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> Tuse = perBatteryUsage_userNet(S, dtH)
+<span class="comment">% Per-battery usage with user definition:</span>
+<span class="comment">% NetUsed_MWh = sum_t (P_chrg - P_dischrg) * dtH</span>
+names = S.batt.names;
+Pdis  = S.batt.P_dis;   <span class="comment">% MW</span>
+Pchg  = S.batt.P_chg;   <span class="comment">% MW</span>
+
+<span class="keyword">if</span> isempty(names)
+    Tuse = table(string.empty, [], [], [], [], [], <span class="keyword">...</span>
+        <span class="string">'VariableNames'</span>, {<span class="string">'Battery'</span>,<span class="string">'NetUsed_MWh'</span>,<span class="string">'Chg_MWh'</span>,<span class="string">'Dis_MWh'</span>,<span class="string">'PeakChg_MW'</span>,<span class="string">'PeakDis_MW'</span>});
+    <span class="keyword">return</span>;
+<span class="keyword">end</span>
+
+Chg_MWh      = sum(Pchg, 1, <span class="string">'omitnan'</span>)' * dtH;   <span class="comment">% Σ P_chrg</span>
+Dis_MWh      = sum(Pdis, 1, <span class="string">'omitnan'</span>)' * dtH;   <span class="comment">% Σ P_dischrg</span>
+NetUsed_MWh  = Chg_MWh - Dis_MWh;                <span class="comment">% your definition</span>
+PeakChg_MW   = max(Pchg, [], 1, <span class="string">'omitnan'</span>)';
+PeakDis_MW   = max(Pdis, [], 1, <span class="string">'omitnan'</span>)';
+
+Tuse = table(string(names(:)), NetUsed_MWh, Chg_MWh, Dis_MWh, PeakChg_MW, PeakDis_MW, <span class="keyword">...</span>
+    <span class="string">'VariableNames'</span>, {<span class="string">'Battery'</span>,<span class="string">'NetUsed_MWh'</span>,<span class="string">'Chg_MWh'</span>,<span class="string">'Dis_MWh'</span>,<span class="string">'PeakChg_MW'</span>,<span class="string">'PeakDis_MW'</span>});
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> Tfill = outerJoinFill(Tin, allNames)
+<span class="comment">% Ensure all batteries exist; fill missing with zeros and align order.</span>
+allNames = string(allNames(:));
+<span class="keyword">if</span> isempty(Tin)
+    z = zeros(numel(allNames), 5);
+    Tfill = table(allNames, z(:,1), z(:,2), z(:,3), z(:,4), z(:,5), <span class="keyword">...</span>
+        <span class="string">'VariableNames'</span>, {<span class="string">'Battery'</span>,<span class="string">'NetUsed_MWh'</span>,<span class="string">'Chg_MWh'</span>,<span class="string">'Dis_MWh'</span>,<span class="string">'PeakChg_MW'</span>,<span class="string">'PeakDis_MW'</span>});
+    <span class="keyword">return</span>;
+<span class="keyword">end</span>
+Tin.Battery = string(Tin.Battery);
+missing = setdiff(allNames, Tin.Battery, <span class="string">'stable'</span>);
+<span class="keyword">if</span> ~isempty(missing)
+    z = zeros(numel(missing), width(Tin)-1);
+    Tin = [Tin; table(missing, z(:,1), z(:,2), z(:,3), z(:,4), z(:,5), <span class="keyword">...</span>
+        <span class="string">'VariableNames'</span>, Tin.Properties.VariableNames)];
+    Tin.Battery = string(Tin.Battery);
+<span class="keyword">end</span>
+[~, order] = ismember(allNames, Tin.Battery);
+Tfill = Tin(order, :);
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> s = rowSum(T, cols)
+<span class="keyword">if</span> isempty(cols), s = zeros(height(T),1);
+<span class="keyword">else</span>, s = sum(T{:,cols}, 2, <span class="string">'omitnan'</span>);
+<span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> y = zeroIfEmpty(x)
+<span class="keyword">if</span> isempty(x), y = zeros(0,1); <span class="keyword">else</span>, y = x; <span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> blocks = splitBlocks(t)
+<span class="keyword">if</span> isempty(t), blocks = {[]}; <span class="keyword">return</span>; <span class="keyword">end</span>
+d = diff(t) &gt; 1;
+edges = [0; find(d); numel(t)];
+blocks = cell(numel(edges)-1,1);
+<span class="keyword">for</span> i=1:numel(blocks)
+    blocks{i} = t(edges(i)+1 : edges(i+1));
+<span class="keyword">end</span>
+<span class="keyword">end</span>
+
+<span class="keyword">function</span> v = pct(x,p)
+x = x(:);
+<span class="keyword">try</span>, v = prctile(x, p);
+<span class="keyword">catch</span>, v = quantile(x, p/100);
+<span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre>
+<pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_22.csv) | hours 25..240 ===
+                 Metric                     A             B         A_minus_B     GoodDirection
+    ________________________________    __________    __________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916       -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2          8050       -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050          8050    9.0949e-13    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050        8685.7       -635.71    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050       -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8         10916         -8050    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.2377e+06     9.227e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        18.817        14.028    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          80476             1.4606e+05          7.4094e+05    6.4888e+05          92059          5.1441e+05    5.6841e+05         -53998              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          38719                  52522          5.5918e+05    4.6817e+05          91016          4.6794e+05    4.2945e+05          38494              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          16879                -3759.6          1.4594e+05    1.3439e+05          11549          1.3282e+05    1.1752e+05          15309              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          21559                -555.73          1.8822e+05    1.6791e+05          20314          1.6722e+05    1.4635e+05          20870              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_22.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_01.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_23.csv) | hours 25..240 ===
+                 Metric                     A             B         A_minus_B     GoodDirection
+    ________________________________    __________    __________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916       -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2          8050       -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050        8480.9       -430.94    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050        8519.4       -469.39    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050       -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8         10916         -8050    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.2465e+06    9.1393e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845         18.95        13.895    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          80810             1.4572e+05          7.4094e+05    6.7463e+05          66308          5.1441e+05    5.9382e+05         -79414              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          35745                  55496          5.5918e+05    4.7591e+05          83271          4.6794e+05    4.4017e+05          27775              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          16714                -3594.3          1.4594e+05    1.3665e+05         9297.7          1.3282e+05    1.1993e+05          12892              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          23447                -2443.2          1.8822e+05    1.5863e+05          29593          1.6722e+05    1.3518e+05          32037              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_23.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_02.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_24.csv) | hours 25..240 ===
+                 Metric                     A             B         A_minus_B     GoodDirection
+    ________________________________    __________    __________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916       -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2          8050       -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050          8050    9.0949e-13    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050        8685.7       -635.71    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050       -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8         10916         -8050    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.2377e+06     9.227e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        18.817        14.028    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          80476             1.4606e+05          7.4094e+05    6.4888e+05          92059          5.1441e+05    5.6841e+05         -53998              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          38719                  52522          5.5918e+05    4.6817e+05          91016          4.6794e+05    4.2945e+05          38494              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          16879                -3759.6          1.4594e+05    1.3439e+05          11549          1.3282e+05    1.1752e+05          15309              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          21559                -555.73          1.8822e+05    1.6791e+05          20314          1.6722e+05    1.4635e+05          20870              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_24.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_03.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_25.csv) | hours 25..240 ===
+                 Metric                     A            B         A_minus_B     GoodDirection
+    ________________________________    __________    ________    ___________    _____________
+
+    {'Residual peak (MW)'          }        8254.7       10916        -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN         NaN            NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN         NaN            NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0           0              0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2        8050        -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050        8050    -9.0949e-13    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5        8050        -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050      8094.4         -44.38    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8        8050        -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8       10916          -8050    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.24e+06     9.2037e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845      18.852         13.993    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0           0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0           0              0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          85750             1.4078e+05          7.4094e+05    6.5904e+05            81897        5.1441e+05    5.7329e+05         -58885              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          31248                  59993          5.5918e+05    4.5286e+05       1.0633e+05        4.6794e+05    4.2161e+05          46334              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          16953                -3833.4          1.4594e+05    1.3708e+05           8861.4        1.3282e+05    1.2013e+05          12695              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          25767                -4763.1          1.8822e+05    1.6816e+05            20057        1.6722e+05     1.424e+05          24820              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_25.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_04.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_26.csv) | hours 25..240 ===
+                 Metric                     A             B         A_minus_B     GoodDirection
+    ________________________________    __________    __________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916       -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2        6567.4        342.74    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050          8050    -1.819e-12    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050        9372.5       -1322.5    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050       -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8         10916         -8050    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.2528e+06    9.0758e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        19.047        13.798    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          90463             1.3607e+05          7.4094e+05     6.592e+05            81739        5.1441e+05    5.6874e+05         -54331              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          12497                  78744          5.5918e+05    4.2636e+05       1.3282e+05        4.6794e+05    4.1386e+05          54079              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          20543                -7424.1          1.4594e+05    1.3776e+05             8179        1.3282e+05    1.1722e+05          15603              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          25028                -4024.7          1.8822e+05    1.6265e+05            25572        1.6722e+05    1.3762e+05          29596              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_26.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_05.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_27.csv) | hours 25..240 ===
+                 Metric                     A             B          A_minus_B     GoodDirection
+    ________________________________    __________    __________    ___________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916        -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN            NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN            NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0              0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2          8050        -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050          8050     9.0949e-13    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050        -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050          8050    -9.0949e-13    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050        -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8         10916          -8050    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.2446e+06     9.1575e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        18.923         13.922    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0              0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          76698             1.4983e+05          7.4094e+05    6.4526e+05            95684        5.1441e+05    5.6856e+05         -54150              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          29801                  61440          5.5918e+05    4.5128e+05       1.0791e+05        4.6794e+05    4.2148e+05          46466              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          19898                -6778.7          1.4594e+05    1.3484e+05            11099        1.3282e+05    1.1495e+05          17878              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          28663                -7659.2          1.8822e+05    1.7365e+05            14570        1.6722e+05    1.4499e+05          22229              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_27.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_06.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_28.csv) | hours 25..240 ===
+                 Metric                     A             B        A_minus_B     GoodDirection
+    ________________________________    __________    _________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7        10742       -2486.9    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN          NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN          NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0            0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2       8373.6       -1463.4    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050       8903.3       -853.31    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5         8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050        10455       -2405.1    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8         8050       -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8       8336.4       -5470.5    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.333e+06    8.2739e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845       20.266        12.579    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0            0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0            0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          83867             1.4267e+05          7.4094e+05    7.0141e+05          39531          5.1441e+05    6.1754e+05       -1.0313e+05           7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          27162                  64079          5.5918e+05    4.7485e+05          84337          4.6794e+05    4.4768e+05             20258           5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          17001                -3881.6          1.4594e+05    1.3801e+05         7937.2          1.3282e+05    1.2101e+05             11819           2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          22903                -1899.9          1.8822e+05    1.6896e+05          19258          1.6722e+05    1.4606e+05             21158           2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_28.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_07.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_29.csv) | hours 25..240 ===
+                 Metric                     A             B         A_minus_B     GoodDirection
+    ________________________________    __________    __________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916       -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2          8050       -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050          8050    9.0949e-13    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050          8050    9.0949e-13    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050       -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8          8050       -5184.2    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.3369e+06    8.2344e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        20.326        12.519    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          63659             1.6287e+05          7.4094e+05    6.9716e+05          43785          5.1441e+05     6.335e+05       -1.1909e+05           7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          34779                  56462          5.5918e+05    4.6527e+05          93910          4.6794e+05    4.3049e+05             37449           5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          20563                -7444.1          1.4594e+05     1.386e+05         7339.7          1.3282e+05    1.1804e+05             14784           2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          28539                -7535.5          1.8822e+05    1.7156e+05          16663          1.6722e+05    1.4302e+05             24199           2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_29.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_08.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_30.csv) | hours 25..240 ===
+                 Metric                     A             B        A_minus_B     GoodDirection
+    ________________________________    __________    _________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7        10916       -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN          NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN          NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0            0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2         8050       -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050         6451          1599    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5         8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050       7806.6         243.4    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8         8050       -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8        10455       -7589.2    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.344e+06    8.1637e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845       20.434        12.412    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0            0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0            0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          75638             1.5089e+05          7.4094e+05      6.69e+05          71943          5.1441e+05    5.9336e+05         -78952              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          26919                  64322          5.5918e+05    4.6725e+05          91934          4.6794e+05    4.4033e+05          27612              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          18420                -5300.5          1.4594e+05    1.4401e+05         1937.8          1.3282e+05    1.2559e+05         7238.2              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          22606                -1602.7          1.8822e+05    1.7093e+05          17292          1.6722e+05    1.4832e+05          18895              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_30.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_09.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_31.csv) | hours 25..240 ===
+                 Metric                     A             B         A_minus_B    GoodDirection
+    ________________________________    __________    __________    _________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916      -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN          NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN          NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0            0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2          8050      -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050        6637.3       1412.7    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050      -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050        8290.5      -240.48    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050      -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8         10594        -7728    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.3445e+06    8.159e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        20.441       12.404    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0            0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0            0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          74423             1.5211e+05          7.4094e+05    6.6162e+05          79319          5.1441e+05     5.872e+05         -72791              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          30405                  60836          5.5918e+05    4.8631e+05          72868          4.6794e+05    4.5591e+05          12032              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          17046                -3926.8          1.4594e+05    1.4373e+05         2216.3          1.3282e+05    1.2668e+05         6143.1              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          25023                -4019.5          1.8822e+05    1.7431e+05          13914          1.6722e+05    1.4928e+05          17934              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_31.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_10.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_32.csv) | hours 25..240 ===
+                 Metric                     A             B         A_minus_B     GoodDirection
+    ________________________________    __________    __________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916       -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2          8050       -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050          8050    -1.819e-12    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050        8691.7       -641.73    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050       -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8          8050       -5184.2    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.3437e+06    8.1667e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        20.429        12.416    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          79927             1.4661e+05          7.4094e+05    6.9035e+05            50589        5.1441e+05    6.1043e+05          -96017             7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          21077                  70164          5.5918e+05    4.5181e+05       1.0737e+05        4.6794e+05    4.3073e+05           37207             5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          11694                 1425.4          1.4594e+05    1.4603e+05          -81.523        1.3282e+05    1.3433e+05         -1506.9             2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          27374                -6370.8          1.8822e+05    1.7539e+05            12836        1.6722e+05    1.4801e+05           19207             2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_32.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_11.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_33.csv) | hours 25..240 ===
+                 Metric                     A             B          A_minus_B     GoodDirection
+    ________________________________    __________    __________    ___________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916        -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN            NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN            NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0              0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2        6967.6         -57.47    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050          8050      1.819e-12    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050        -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050          8050    -9.0949e-13    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8        5260.4        -2394.6    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8          8050        -5184.2    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.3447e+06     8.1572e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        20.444         12.402    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0              0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          84009             1.4252e+05          7.4094e+05    6.6559e+05           75352         5.1441e+05    5.8158e+05         -67172              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          14603                  76638          5.5918e+05    4.6027e+05           98916         4.6794e+05    4.4566e+05          22279              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          17021                -3901.5          1.4594e+05    1.4837e+05         -2423.8         1.3282e+05    1.3135e+05         1477.8              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          23586                -2582.9          1.8822e+05    1.7381e+05           14408         1.6722e+05    1.5023e+05          16990              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_33.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_12.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_34.csv) | hours 25..240 ===
+                 Metric                     A             B        A_minus_B     GoodDirection
+    ________________________________    __________    _________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7        10916       -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN          NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN          NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0            0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2         8050       -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050         8050    9.0949e-13    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5         8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050         8050    9.0949e-13    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8         8050       -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8         8050       -5184.2    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.331e+06    8.2938e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845       20.236        12.609    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0            0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0            0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          90780             1.3575e+05          7.4094e+05    6.7359e+05          67348          5.1441e+05    5.8281e+05         -68405              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          16770                  74471          5.5918e+05    4.6692e+05          92260          4.6794e+05    4.5015e+05          17789              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          20404                -7285.1          1.4594e+05    1.3741e+05         8530.2          1.3282e+05    1.1701e+05          15815              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          25302                -4298.1          1.8822e+05    1.6928e+05          18941          1.6722e+05    1.4398e+05          23239              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_34.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_13.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_35.csv) | hours 25..240 ===
+                 Metric                     A             B          A_minus_B     GoodDirection
+    ________________________________    __________    __________    ___________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916        -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN            NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN            NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0              0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2          8050        -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050          8050    -9.0949e-13    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050        -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050          8050    -9.0949e-13    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050        -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8          8050        -5184.2    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.3359e+06     8.2447e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        20.311         12.535    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0              0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          87558             1.3897e+05          7.4094e+05    6.5321e+05          87729          5.1441e+05    5.6565e+05         -51246              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          18812                  72429          5.5918e+05     4.754e+05          83779          4.6794e+05    4.5659e+05          11350              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          16292                -3172.7          1.4594e+05    1.3755e+05           8398          1.3282e+05    1.2125e+05          11571              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          25521                -4517.3          1.8822e+05    1.7388e+05          14347          1.6722e+05    1.4835e+05          18864              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_35.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_14.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_36.csv) | hours 25..240 ===
+                 Metric                     A             B          A_minus_B     GoodDirection
+    ________________________________    __________    __________    ___________    _____________
+
+    {'Residual peak (MW)'          }        8254.7         10916        -2661.1    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN            NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN            NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0              0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2          8050        -1139.8    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050          8050     9.0949e-13    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050        -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050          8050    -9.0949e-13    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8          8050        -5184.2    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8        8629.3        -5763.5    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.3548e+06      8.056e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        20.597         12.248    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0              0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05          78944             1.4759e+05          7.4094e+05    6.7243e+05          68508          5.1441e+05    5.9349e+05         -79081              7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241          20492                  70749          5.5918e+05    4.7419e+05          84994          4.6794e+05     4.537e+05          14245              5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          15243                -2123.3          1.4594e+05    1.3313e+05          12814          1.3282e+05    1.1789e+05          14937              2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          28150                -7146.3          1.8822e+05    1.6839e+05          19830          1.6722e+05    1.4024e+05          26977              2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_36.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_15.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_37.csv) | hours 25..240 ===
+                 Metric                     A             B          A_minus_B     GoodDirection
+    ________________________________    __________    __________    ___________    _____________
+
+    {'Residual peak (MW)'          }        8254.7        8309.9        -55.152    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN            NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN            NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0              0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2        2854.5         4055.7    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050        7559.8         490.24    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5        2865.8         3326.7    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050          8050    -9.0949e-13    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8     1.819e-12         2865.8    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8        3125.7         -259.9    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.3434e+06     8.1696e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        19.596         13.249    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0              0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0              0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05       1.3922e+05                87315          7.4094e+05    5.6473e+05       1.7621e+05        5.1441e+05    4.2551e+05            88894            7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241           -22070           1.1331e+05          5.5918e+05    3.2658e+05        2.326e+05        4.6794e+05    3.4865e+05       1.1929e+05            5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119           4049.3                 9070          1.4594e+05    1.1062e+05            35327        1.3282e+05    1.0657e+05            26257            2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004           4764.3                16239          1.8822e+05    1.2855e+05            59673        1.6722e+05    1.2378e+05            43434            2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_37.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_16.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_38.csv) | hours 25..240 ===
+                 Metric                     A             B         A_minus_B     GoodDirection
+    ________________________________    __________    __________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7        8309.9       -55.152    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2        2865.8        4044.4    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050        6040.8        2009.2    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5        2865.8        3326.7    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050          8050    2.7285e-12    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8     1.819e-12        2865.8    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8        3125.7        -259.9    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.3314e+06    8.2901e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845         19.42        13.425    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05       1.1751e+05           1.0902e+05          7.4094e+05    5.3752e+05       2.0342e+05        5.1441e+05    4.2001e+05            94401            7299            7299                  0                  7299            7299                  0          
+    "Uty_QLD"          91241           -29402           1.2064e+05          5.5918e+05    2.5464e+05       3.0454e+05        4.6794e+05    2.8404e+05        1.839e+05            5600            5600                  0                  5600            5600                  0          
+    "Uty_SA"           13119          -4133.2                17252          1.4594e+05    1.0311e+05            42833        1.3282e+05    1.0724e+05            25581            2000            2000                  0                  2000            2000                  0          
+    "Uty_VIC"          21004          -4837.2                25841          1.8822e+05    1.1716e+05            71066        1.6722e+05    1.2199e+05            45225            2300            2300                  0                  2300            2300                  0          
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_38.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_17.png" alt=""> <pre class="codeoutput">
+=== solution_21.csv (A=solution_1) vs (B=solution_39.csv) | hours 25..240 ===
+                 Metric                     A             B         A_minus_B     GoodDirection
+    ________________________________    __________    __________    __________    _____________
+
+    {'Residual peak (MW)'          }        8254.7        8309.9       -55.152    {'&darr; better'} 
+    {'Firming @ peak (MW)'         }           NaN           NaN           NaN    {'context' } 
+    {'Firming GAP @ peak (MW)'     }           NaN           NaN           NaN    {'&darr; better'} 
+    {'Min net load (MW)'           }             0             0             0    {'context' } 
+    {'Max 1h ramp up (MW/h)'       }        6910.2        6171.6        738.56    {'&darr; better'} 
+    {'Max 1h ramp down (MW/h)'     }          8050        7863.2        186.77    {'&darr; better'} 
+    {'Max 3h ramp up (MW/3h)'      }        6192.5          8050       -1857.5    {'&darr; better'} 
+    {'Max 3h ramp down (MW/3h)'    }          8050          8050    2.7285e-12    {'&darr; better'} 
+    {'Evening ramp (MW)'           }        2865.8     1.819e-12        2865.8    {'&darr; better'} 
+    {'Net-load 95-5 spread (MW)'   }        2865.8        3125.7        -259.9    {'&darr; better'} 
+    {'VRE curtailment (MWh)'       }    2.1604e+06    1.3271e+06    8.3328e+05    {'&darr; better'} 
+    {'Curtailment (% of VRE avail)'}        32.845        19.358        13.487    {'&darr; better'} 
+    {'Unserved energy (MWh)'       }             0             0             0    {'&darr; better'} 
+    {'UEE hours (#)'               }             0             0             0    {'&darr; better'} 
+
+--- Per-battery NET energy used (sum(P_chrg - P_dischrg)) ---
+     Battery     A_NetUsed_MWh    B_NetUsed_MWh    Delta_NetUsed_AminusB    A_Chg_MWh     B_Chg_MWh     Delta_Chg_AminusB    A_Dis_MWh     B_Dis_MWh     Delta_Dis_AminusB    A_PeakChg_MW    B_PeakChg_MW    Delta_PeakChg_AminusB    A_PeakDis_MW    B_PeakDis_MW    Delta_PeakDis_AminusB
+    _________    _____________    _____________    _____________________    __________    __________    _________________    __________    __________    _________________    ____________    ____________    _____________________    ____________    ____________    _____________________
+
+    "Uty_NSW"     2.2653e+05       1.1069e+05           1.1584e+05          7.4094e+05    5.2434e+05        2.166e+05        5.1441e+05    4.1365e+05       1.0076e+05            7299            7299                  0                  7299            7299                       0     
+    "Uty_QLD"          91241           -23775           1.1502e+05          5.5918e+05    2.4629e+05        3.129e+05        4.6794e+05    2.7006e+05       1.9788e+05            5600            5600                  0                  5600            5600                       0     
+    "Uty_SA"           13119          -409.52                13529          1.4594e+05    1.0043e+05            45509        1.3282e+05    1.0084e+05            31981            2000            2000                  0                  2000            2000                       0     
+    "Uty_VIC"          21004           -732.3                21736          1.8822e+05    1.1108e+05            77144        1.6722e+05    1.1181e+05            55408            2300            2300                  0                  2300            2300             -4.0927e-12     
+
+Saved per-battery usage CSV: postmast_battery_usage_solution_1_vs_solution_39.csv
+</pre>
+<img vspace="5" hspace="5" src="postmast_18.png" alt=""> <h2 id="8">---------- Safe figure exporter ----------</h2>
+<pre class="codeinput">
+<span class="keyword">function</span> saveFigureSafe(f, outPng, dpi)
+    <span class="keyword">if</span> nargin &lt; 3, dpi = 150; <span class="keyword">end</span>
+    <span class="keyword">if</span> ~ishghandle(f) || ~strcmp(get(f,<span class="string">'Type'</span>),<span class="string">'figure'</span>)
+        warning(<span class="string">'saveFigureSafe:InvalidFigure'</span>,<span class="string">'Figure handle invalid. Skipping save for %s'</span>, outPng);
+        <span class="keyword">return</span>;
+    <span class="keyword">end</span>
+    <span class="keyword">try</span>
+        set(f,<span class="string">'Visible'</span>,<span class="string">'on'</span>);          <span class="comment">% use 'off' if desired</span>
+        set(f,<span class="string">'Renderer'</span>,<span class="string">'opengl'</span>);
+        drawnow; drawnow <span class="string">limitrate</span>;
+        pause(0.02);
+        exportgraphics(f, outPng, <span class="string">'Resolution'</span>, dpi);
+        <span class="keyword">return</span>;
+    <span class="keyword">catch</span> ME1
+        warning(<span class="string">'exportgraphics failed: %s. Falling back to print...'</span>, ME1.message);
+        <span class="keyword">try</span>
+            print(f, outPng, <span class="string">'-dpng'</span>, sprintf(<span class="string">'-r%d'</span>, dpi));
+            <span class="keyword">return</span>;
+        <span class="keyword">catch</span> ME2
+            warning(<span class="string">'print fallback failed: %s. Falling back to getframe...'</span>, ME2.message);
+            <span class="keyword">try</span>
+                drawnow;
+                fr = getframe(f);
+                imwrite(fr.cdata, outPng);
+                <span class="keyword">return</span>;
+            <span class="keyword">catch</span> ME3
+                warning(<span class="string">'getframe fallback failed: %s. Could not save %s'</span>, ME3.message, outPng);
+            <span class="keyword">end</span>
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre>
+<p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024a</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% batch_postmast_compare.m
+% Baseline A = solution_1.csv (hard-coded)
+% Compare A vs solution_x.csv for x = 2:19
+% Skip first 24h; analyze overlap idx = 25 : min(height(A),height(B))
+% Prints system metrics + per-battery usage tables, and saves plot/CSV.
+
+clc; clear; close all;
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH User options REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+baselineFile = 'solution_21.csv';
+compareRange = 22:39;     % solution_2..solution_19
+EveningStart = 16;       % 4 pm
+EveningHours = 4;        % -> 8 pm
+SavePlot     = true;
+dtH          = 1;        % hours per row
+
+if ~exist(baselineFile,'file')
+    error('Missing baseline file: %s', baselineFile);
+end
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Load baseline once REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+TA    = readtable(baselineFile);
+Afull = extractSeries(TA);
+nA    = height(TA);
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Storage for combined results REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+allRows = {};  % accumulate rows for combined summary
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Loop over targets REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+for x = compareRange
+    targetFile = sprintf('solution_%d.csv', x);
+    if ~exist(targetFile,'file')
+        fprintf('Skipping: %s (not found)\n', targetFile);
+        continue;
+    end
+
+    TB    = readtable(targetFile);
+    Bfull = extractSeries(TB);
+
+    nB   = height(TB);
+    nMin = min(nA, nB);
+    if nMin < 25
+        fprintf('Skipping: %s (overlap beyond 24h too small: A=%d, B=%d)\n', targetFile, nA, nB);
+        continue;
+    end
+
+    % Overlap slice after skipping first day
+    idx = (25:nMin)';  
+    A = subsetSeries(Afull, idx);
+    B = subsetSeries(Bfull, idx);
+
+    % REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH System metrics REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+    MA = compute_metrics(A, EveningStart, EveningHours);
+    MB = compute_metrics(B, EveningStart, EveningHours);
+
+    fprintf('\n=== %s (A=solution_1) vs (B=%s) | hours %d..%d ===\n', ...
+        baselineFile, targetFile, idx(1), idx(end));
+
+    rows = {
+     'Residual peak (MW)',                 MA.residual_peak_MW,          MB.residual_peak_MW,          MA.residual_peak_MW - MB.residual_peak_MW,  '↓ better';
+     'Firming @ peak (MW)',                MA.firming_at_peak_MW,        MB.firming_at_peak_MW,        MA.firming_at_peak_MW - MB.firming_at_peak_MW, 'context';
+     'Firming GAP @ peak (MW)',            MA.firming_gap_at_peak_MW,    MB.firming_gap_at_peak_MW,    MA.firming_gap_at_peak_MW - MB.firming_gap_at_peak_MW, '↓ better';
+     'Min net load (MW)',                  MA.min_net_load,              MB.min_net_load,              MB.min_net_load - MA.min_net_load,    'context';
+     'Max 1h ramp up (MW/h)',              MA.max_ramp_up_1h,            MB.max_ramp_up_1h,            MA.max_ramp_up_1h - MB.max_ramp_up_1h,'↓ better';
+     'Max 1h ramp down (MW/h)',            MA.max_ramp_dn_1h,            MB.max_ramp_dn_1h,            MA.max_ramp_dn_1h - MB.max_ramp_dn_1h,'↓ better';
+     'Max 3h ramp up (MW/3h)',             MA.max_ramp_up_3h,            MB.max_ramp_up_3h,            MA.max_ramp_up_3h - MB.max_ramp_up_3h,'↓ better';
+     'Max 3h ramp down (MW/3h)',           MA.max_ramp_dn_3h,            MB.max_ramp_dn_3h,            MA.max_ramp_dn_3h - MB.max_ramp_dn_3h,'↓ better';
+     'Evening ramp (MW)',                  MA.evening_ramp,              MB.evening_ramp,              MA.evening_ramp - MB.evening_ramp,    '↓ better';
+     'Net-load 95-5 spread (MW)',          MA.net_spread_95_5,           MB.net_spread_95_5,           MA.net_spread_95_5 - MB.net_spread_95_5,'↓ better';
+     'VRE curtailment (MWh)',              MA.curtail_MWh,               MB.curtail_MWh,               MA.curtail_MWh - MB.curtail_MWh,      '↓ better';
+     'Curtailment (% of VRE avail)',       MA.curtail_pct,               MB.curtail_pct,               MA.curtail_pct - MB.curtail_pct,      '↓ better';
+     'Unserved energy (MWh)',              MA.uee_MWh,                   MB.uee_MWh,                   MA.uee_MWh - MB.uee_MWh,              '↓ better';
+     'UEE hours (#)',                      MA.uee_hours,                 MB.uee_hours,                 MA.uee_hours - MB.uee_hours,          '↓ better';
+    };
+    deltaTable = cell2table(rows, 'VariableNames', ...
+        {'Metric','A','B','A_minus_B','GoodDirection'});
+    disp(deltaTable);
+
+    % REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Per-battery usage (A vs B), with NET = sum(P_chrg - P_dischrg) REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+    BA = perBatteryUsage_userNet(A, dtH);   % table: Battery, NetUsed_MWh, Chg_MWh, Dis_MWh, PeakChg_MW, PeakDis_MW
+    BB = perBatteryUsage_userNet(B, dtH);
+
+    % union of battery names so missing = 0 and aligned
+    allBatt = unique([BA.Battery; BB.Battery], 'stable');
+    BA = outerJoinFill(BA, allBatt);
+    BB = outerJoinFill(BB, allBatt);
+
+    BattCompare = table( ...
+        allBatt, ...
+        BA.NetUsed_MWh, BB.NetUsed_MWh, BA.NetUsed_MWh - BB.NetUsed_MWh, ...
+        BA.Chg_MWh,     BB.Chg_MWh,     BA.Chg_MWh     - BB.Chg_MWh, ...
+        BA.Dis_MWh,     BB.Dis_MWh,     BA.Dis_MWh     - BB.Dis_MWh, ...
+        BA.PeakChg_MW,  BB.PeakChg_MW,  BA.PeakChg_MW  - BB.PeakChg_MW, ...
+        BA.PeakDis_MW,  BB.PeakDis_MW,  BA.PeakDis_MW  - BB.PeakDis_MW, ...
+        'VariableNames', {'Battery', ...
+          'A_NetUsed_MWh','B_NetUsed_MWh','Delta_NetUsed_AminusB', ...
+          'A_Chg_MWh','B_Chg_MWh','Delta_Chg_AminusB', ...
+          'A_Dis_MWh','B_Dis_MWh','Delta_Dis_AminusB', ...
+          'A_PeakChg_MW','B_PeakChg_MW','Delta_PeakChg_AminusB', ...
+          'A_PeakDis_MW','B_PeakDis_MW','Delta_PeakDis_AminusB'});
+    disp('REPLACE_WITH_DASH_DASH- Per-battery NET energy used (sum(P_chrg - P_dischrg)) REPLACE_WITH_DASH_DASH-');
+    disp(BattCompare);
+
+    outBattCsv = sprintf('postmast_battery_usage_solution_1_vs_%s.csv', erase(targetFile,'.csv'));
+    writetable(BattCompare, outBattCsv);
+    fprintf('Saved per-battery usage CSV: %s\n', outBattCsv);
+
+    % REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Combined summary row (system-level) REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+    allRows(end+1, :) = { ...
+        targetFile, idx(1), idx(end), ...
+        MA.residual_peak_MW, MB.residual_peak_MW, MA.residual_peak_MW - MB.residual_peak_MW, ...
+        MA.firming_gap_at_peak_MW, MB.firming_gap_at_peak_MW, MA.firming_gap_at_peak_MW - MB.firming_gap_at_peak_MW, ...
+        MA.max_ramp_up_1h, MB.max_ramp_up_1h, MA.max_ramp_up_1h - MB.max_ramp_up_1h, ...
+        MA.net_spread_95_5, MB.net_spread_95_5, MA.net_spread_95_5 - MB.net_spread_95_5, ...
+        MA.evening_ramp, MB.evening_ramp, MA.evening_ramp - MB.evening_ramp, ...
+        MA.curtail_MWh, MB.curtail_MWh, MA.curtail_MWh - MB.curtail_MWh, ...
+        MA.curtail_pct, MB.curtail_pct, MA.curtail_pct - MB.curtail_pct, ...
+        MA.uee_MWh, MB.uee_MWh, MA.uee_MWh - MB.uee_MWh ...
+        };
+
+    % REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Plots REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+    if SavePlot
+        % Hardened plotting to avoid export errors
+        f = figure('Color','w','Position',[100 100 1200 520], 'Visible','on');
+        try
+            opengl software;    % avoid GPU/driver quirks
+        catch
+        end
+        set(f,'Renderer','opengl');
+
+        t = idx;
+
+        subplot(1,2,1);
+        plot(t, A.net_load, 'LineWidth',1.1); hold on;
+        plot(t, B.net_load, 'LineWidth',1.1);
+        xlabel('Hour index'); ylabel('MW'); 
+        title('Net load (Demand - VRE)');
+        legend('A: solution_1',['B: ' erase(targetFile,'.csv')], 'Location','best');
+
+        subplot(1,2,2);
+        plot(t(2:end), diff(A.net_load), 'LineWidth',1.1); hold on;
+        plot(t(2:end), diff(B.net_load), 'LineWidth',1.1);
+        xlabel('Hour index'); ylabel('MW/h'); title('1-hour net-load ramp');
+        legend('A: solution_1',['B: ' erase(targetFile,'.csv')], 'Location','best');
+
+        out = sprintf('postmast_compare_solution_1_vs_%s_overlap_h%dto%d.png', ...
+                      erase(targetFile,'.csv'), idx(1), idx(end));
+        saveFigureSafe(f, out, 150);
+        % close(f); % optionally close after saving
+    end
+end
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Combined summary (system-level only) REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+if ~isempty(allRows)
+    Combined = cell2table(allRows, 'VariableNames', {
+        'TargetFile','HourStart','HourEnd', ...
+        'ResidualPeak_A','ResidualPeak_B','Delta_ResidualPeak_AminusB', ...
+        'FirmGapPeak_A','FirmGapPeak_B','Delta_FirmGapPeak_AminusB', ...
+        'Max1hUp_A','Max1hUp_B','Delta_Max1hUp_AminusB', ...
+        'Spread95_5_A','Spread95_5_B','Delta_Spread_AminusB', ...
+        'EveningRamp_A','EveningRamp_B','Delta_EveningRamp_AminusB', ...
+        'CurtailMWh_A','CurtailMWh_B','Delta_CurtailMWh_AminusB', ...
+        'CurtailPct_A','CurtailPct_B','Delta_CurtailPct_AminusB', ...
+        'UEEMWh_A','UEEMWh_B','Delta_UEEMWh_AminusB' ...
+    });
+    Combined = sortrows(Combined, 'Delta_ResidualPeak_AminusB','descend');
+    fprintf('\n================== Combined Summary (A = solution_1) ==================\n');
+    disp(Combined);
+else
+    fprintf('\nNo comparisons completed.\n');
+end
+
+%% ===================== helpers =====================
+
+function Ssub = subsetSeries(S, idx)
+Ssub = S;
+fields = fieldnames(S);
+for i = 1:numel(fields)
+    v = S.(fields{i});
+    if ~isempty(v) && isvector(v) && numel(v) >= max(idx)
+        Ssub.(fields{i}) = v(idx);
+    end
+end
+end
+
+function S = extractSeries(T)
+% Builds:
+%   S.net_load, S.vreAv, S.curt, S.uee
+%   S.batt.names, S.batt.P_dis (MW), S.batt.P_chg (MW) from P_dischrg_*, P_chrg_*
+names = T.Properties.VariableNames;
+
+% Dispatched generation columns to identify VRE for net-load calc
+isGen   = startsWith(names,'Pwr_Gen_var_');
+genCols = names(isGen);
+
+% VRE vs non-VRE for net-load (Demand - VRE)
+isVRE = false(size(genCols));
+for k = 1:numel(genCols)
+    nm = genCols{k};
+    isVRE(k) = contains(nm,'Wind','IgnoreCase',true) ...
+            || contains(nm,'Solar','IgnoreCase',true) ...
+            || contains(nm,'PV','IgnoreCase',true) ...
+            || contains(nm,'Rooftop','IgnoreCase',true);
+end
+vreCols    = genCols(isVRE);
+nonVreCols = genCols(~isVRE);
+
+vreDisp    = rowSum(T, vreCols);
+nonVreGen  = rowSum(T, nonVreCols);
+curt       = rowSum(T, names(startsWith(names,'Pwr_curtailed_')));
+uee        = rowSum(T, names(startsWith(names,'unserved_demand_')));
+
+% Demand if present
+demand = pick(T, {'Demand','OperationalDemand','OpDemand','TotalLoad','Load'}, []);
+if isempty(demand), demand = vreDisp + nonVreGen; end
+net_load = demand - vreDisp;
+if all(net_load==0 | isnan(net_load)), net_load = nonVreGen; end
+
+% Battery columns: P_dischrg_{name}, P_chrg_{name}
+disMask = startsWith(names, 'P_dischrg_');
+chgMask = startsWith(names, 'P_chrg_');
+disCols = names(disMask);
+chgCols = names(chgMask);
+
+battNamesDis = erase(disCols, 'P_dischrg_');
+battNamesChg = erase(chgCols, 'P_chrg_');
+allBattNames = unique([battNamesDis(:); battNamesChg(:)], 'stable');
+
+% Build aligned matrices (missing -> zeros)
+H = height(T);
+Pdis = zeros(H, numel(allBattNames));
+Pchg = zeros(H, numel(allBattNames));
+for i = 1:numel(allBattNames)
+    nm = allBattNames{i};
+    jD = find(strcmp(disCols, ['P_dischrg_' nm]), 1);
+    jC = find(strcmp(chgCols, ['P_chrg_' nm]), 1);
+    if ~isempty(jD), Pdis(:,i) = T{:, disCols{jD}}; end
+    if ~isempty(jC), Pchg(:,i) = T{:, chgCols{jC}}; end
+end
+
+% Package
+S.time        = pick(T, {'Time','time','Hour','t'}, []);
+S.net_load    = net_load;
+S.vreAv       = vreDisp + curt;
+S.curt        = curt;
+S.uee         = uee;
+
+S.batt.names  = allBattNames;
+S.batt.P_dis  = Pdis;   % MW
+S.batt.P_chg  = Pchg;   % MW
+end
+
+function x = pick(T, aliases, requiredFlag)
+x = [];
+for k = 1:numel(aliases)
+    j = find(strcmpi(T.Properties.VariableNames, aliases{k}), 1, 'first');
+    if ~isempty(j), x = T{:,j}; break; end
+end
+if isempty(x) && isequal(requiredFlag,'required')
+    error('Required column missing: %s', strjoin(aliases,', '));
+end
+if ~isempty(x) && ~isvector(x), x = sum(x,2); end
+end
+
+function M = compute_metrics(S, EveningStart, EveningHours)
+N = numel(S.net_load);
+
+% Ramps
+d1 = diff(S.net_load);                 
+w3 = movsum(d1, 3-1); w3 = w3(2:end);  
+
+% Evening ramp window
+h0 = EveningStart; H = EveningHours;
+idx = (mod((1:N)'-1,24) >= h0) & (mod((1:N)'-1,24) < h0+H);
+evening_ramp = NaN;
+if any(idx)
+    t = find(idx);
+    blocks = splitBlocks(t);
+    evRamps = zeros(numel(blocks),1);
+    for b=1:numel(blocks)
+        seg = blocks{b};
+        evRamps(b) = S.net_load(seg(end)) - S.net_load(seg(1));
+    end
+    evening_ramp = max(evRamps); 
+end
+
+% Curtail / UEE
+curt_MWh = sum(zeroIfEmpty(S.curt),'omitnan');
+vre_MWh  = sum(zeroIfEmpty(S.vreAv),'omitnan');
+curt_pct = NaN; 
+if vre_MWh > 0, curt_pct = 100 * curt_MWh / vre_MWh; end
+uee_MWh   = sum(zeroIfEmpty(S.uee),'omitnan');
+uee_hours = sum(zeroIfEmpty(S.uee) > 0,'omitnan');
+
+% Residual peak and firming gap (firming availability not wired here)
+[residual_peak_MW, ~] = max(S.net_load,[],'omitnan');
+firming_at_peak_MW     = NaN;
+firming_gap_at_peak_MW = NaN;
+
+% Package
+M = struct();
+M.residual_peak_MW         = residual_peak_MW;
+M.firming_at_peak_MW       = firming_at_peak_MW;
+M.firming_gap_at_peak_MW   = firming_gap_at_peak_MW;
+M.min_net_load             = min(S.net_load,[],'omitnan');
+M.net_spread_95_5          = pct(S.net_load,95) - pct(S.net_load,5);
+M.max_ramp_up_1h           = max([0; d1],[],'omitnan');
+M.max_ramp_dn_1h           = abs(min([0; d1],[],'omitnan'));
+M.max_ramp_up_3h           = max([0; w3],[],'omitnan');
+M.max_ramp_dn_3h           = abs(min([0; w3],[],'omitnan'));
+M.evening_ramp             = evening_ramp;
+M.curtail_MWh              = curt_MWh;
+M.curtail_pct              = curt_pct;
+M.uee_MWh                  = uee_MWh;
+M.uee_hours                = uee_hours;
+end
+
+function Tuse = perBatteryUsage_userNet(S, dtH)
+% Per-battery usage with user definition:
+% NetUsed_MWh = sum_t (P_chrg - P_dischrg) * dtH
+names = S.batt.names;
+Pdis  = S.batt.P_dis;   % MW
+Pchg  = S.batt.P_chg;   % MW
+
+if isempty(names)
+    Tuse = table(string.empty, [], [], [], [], [], ...
+        'VariableNames', {'Battery','NetUsed_MWh','Chg_MWh','Dis_MWh','PeakChg_MW','PeakDis_MW'});
+    return;
+end
+
+Chg_MWh      = sum(Pchg, 1, 'omitnan')' * dtH;   % Σ P_chrg
+Dis_MWh      = sum(Pdis, 1, 'omitnan')' * dtH;   % Σ P_dischrg
+NetUsed_MWh  = Chg_MWh - Dis_MWh;                % your definition
+PeakChg_MW   = max(Pchg, [], 1, 'omitnan')';
+PeakDis_MW   = max(Pdis, [], 1, 'omitnan')';
+
+Tuse = table(string(names(:)), NetUsed_MWh, Chg_MWh, Dis_MWh, PeakChg_MW, PeakDis_MW, ...
+    'VariableNames', {'Battery','NetUsed_MWh','Chg_MWh','Dis_MWh','PeakChg_MW','PeakDis_MW'});
+end
+
+function Tfill = outerJoinFill(Tin, allNames)
+% Ensure all batteries exist; fill missing with zeros and align order.
+allNames = string(allNames(:));
+if isempty(Tin)
+    z = zeros(numel(allNames), 5);
+    Tfill = table(allNames, z(:,1), z(:,2), z(:,3), z(:,4), z(:,5), ...
+        'VariableNames', {'Battery','NetUsed_MWh','Chg_MWh','Dis_MWh','PeakChg_MW','PeakDis_MW'});
+    return;
+end
+Tin.Battery = string(Tin.Battery);
+missing = setdiff(allNames, Tin.Battery, 'stable');
+if ~isempty(missing)
+    z = zeros(numel(missing), width(Tin)-1);
+    Tin = [Tin; table(missing, z(:,1), z(:,2), z(:,3), z(:,4), z(:,5), ...
+        'VariableNames', Tin.Properties.VariableNames)];
+    Tin.Battery = string(Tin.Battery);
+end
+[~, order] = ismember(allNames, Tin.Battery);
+Tfill = Tin(order, :);
+end
+
+function s = rowSum(T, cols)
+if isempty(cols), s = zeros(height(T),1);
+else, s = sum(T{:,cols}, 2, 'omitnan');
+end
+end
+
+function y = zeroIfEmpty(x)
+if isempty(x), y = zeros(0,1); else, y = x; end
+end
+
+function blocks = splitBlocks(t)
+if isempty(t), blocks = {[]}; return; end
+d = diff(t) > 1;
+edges = [0; find(d); numel(t)];
+blocks = cell(numel(edges)-1,1);
+for i=1:numel(blocks)
+    blocks{i} = t(edges(i)+1 : edges(i+1));
+end
+end
+
+function v = pct(x,p)
+x = x(:);
+try, v = prctile(x, p);
+catch, v = quantile(x, p/100);
+end
+end
+
+%% REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH Safe figure exporter REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
+function saveFigureSafe(f, outPng, dpi)
+    if nargin < 3, dpi = 150; end
+    if ~ishghandle(f) || ~strcmp(get(f,'Type'),'figure')
+        warning('saveFigureSafe:InvalidFigure','Figure handle invalid. Skipping save for %s', outPng);
+        return;
+    end
+    try
+        set(f,'Visible','on');          % use 'off' if desired
+        set(f,'Renderer','opengl');
+        drawnow; drawnow limitrate;
+        pause(0.02);
+        exportgraphics(f, outPng, 'Resolution', dpi);
+        return;
+    catch ME1
+        warning('exportgraphics failed: %s. Falling back to print...', ME1.message);
+        try
+            print(f, outPng, '-dpng', sprintf('-r%d', dpi));
+            return;
+        catch ME2
+            warning('print fallback failed: %s. Falling back to getframe...', ME2.message);
+            try
+                drawnow;
+                fr = getframe(f);
+                imwrite(fr.cdata, outPng);
+                return;
+            catch ME3
+                warning('getframe fallback failed: %s. Could not save %s', ME3.message, outPng);
+            end
+        end
+    end
+end
+
+##### SOURCE END #####
+-->
+</body>
+</html>

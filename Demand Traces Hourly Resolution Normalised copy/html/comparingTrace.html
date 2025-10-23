@@ -1,0 +1,269 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!--
+This HTML was auto-generated from MATLAB code.
+To make changes, update the MATLAB code and republish this document.
+      -->
+<title>comparingTrace</title>
+<meta name="generator" content="MATLAB 24.1">
+<link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
+<meta name="DC.date" content="2025-10-05">
+<meta name="DC.source" content="comparingTrace.m">
+<style type="text/css">
+html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
+
+html { min-height:100%; margin-bottom:1px; }
+html body { height:100%; margin:0px; font-family:Arial, Helvetica, sans-serif; font-size:10px; color:#000; line-height:140%; background:#fff none; overflow-y:scroll; }
+html body td { vertical-align:top; text-align:left; }
+
+h1 { padding:0px; margin:0px 0px 25px; font-family:Arial, Helvetica, sans-serif; font-size:1.5em; color:#d55000; line-height:100%; font-weight:normal; }
+h2 { padding:0px; margin:0px 0px 8px; font-family:Arial, Helvetica, sans-serif; font-size:1.2em; color:#000; font-weight:bold; line-height:140%; border-bottom:1px solid #d6d4d4; display:block; }
+h3 { padding:0px; margin:0px 0px 5px; font-family:Arial, Helvetica, sans-serif; font-size:1.1em; color:#000; font-weight:bold; line-height:140%; }
+
+a { color:#005fce; text-decoration:none; }
+a:hover { color:#005fce; text-decoration:underline; }
+a:visited { color:#004aa0; text-decoration:none; }
+
+p { padding:0px; margin:0px 0px 20px; }
+img { padding:0px; margin:0px 0px 20px; border:none; }
+p img, pre img, tt img, li img, h1 img, h2 img { margin-bottom:0px; }
+
+ul { padding:0px; margin:0px 0px 20px 23px; list-style:square; }
+ul li { padding:0px; margin:0px 0px 7px 0px; }
+ul li ul { padding:5px 0px 0px; margin:0px 0px 7px 23px; }
+ul li ol li { list-style:decimal; }
+ol { padding:0px; margin:0px 0px 20px 0px; list-style:decimal; }
+ol li { padding:0px; margin:0px 0px 7px 23px; list-style-type:decimal; }
+ol li ol { padding:5px 0px 0px; margin:0px 0px 7px 0px; }
+ol li ol li { list-style-type:lower-alpha; }
+ol li ul { padding-top:7px; }
+ol li ul li { list-style:square; }
+
+.content { font-size:1.2em; line-height:140%; padding: 20px; }
+
+pre, code { font-size:12px; }
+tt { font-size: 1.2em; }
+pre { margin:0px 0px 20px; }
+pre.codeinput { padding:10px; border:1px solid #d3d3d3; background:#f7f7f7; }
+pre.codeoutput { padding:10px 11px; margin:0px 0px 20px; color:#4c4c4c; }
+pre.error { color:red; }
+
+@media print { pre.codeinput, pre.codeoutput { word-wrap:break-word; width:100%; } }
+
+span.keyword { color:#0000FF }
+span.comment { color:#228B22 }
+span.string { color:#A020F0 }
+span.untermstring { color:#B20000 }
+span.syscmd { color:#B28C00 }
+span.typesection { color:#A0522D }
+
+.footer { width:auto; padding:10px 0px; margin:25px 0px 0px; border-top:1px dotted #878787; font-size:0.8em; line-height:140%; font-style:italic; color:#878787; text-align:left; float:none; }
+.footer p { margin:0px; }
+.footer a { color:#878787; }
+.footer a:hover { color:#878787; text-decoration:underline; }
+.footer a:visited { color:#878787; }
+
+table th { padding:7px 5px; text-align:left; vertical-align:middle; border: 1px solid #d6d4d4; font-weight:bold; }
+table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px solid #d6d4d4; }
+
+
+
+
+
+  </style>
+</head>
+<body>
+<div class="content">
+<h2>Contents</h2>
+<div>
+<ul>
+<li>
+<a href="#1">=== CONFIG ===</a>
+</li>
+<li>
+<a href="#2">=== LOAD AND EXPAND FUNCTION ===</a>
+</li>
+<li>
+<a href="#3">=== LOAD BOTH FILES ONCE ===</a>
+</li>
+<li>
+<a href="#4">=== LOOP OVER YEARS ===</a>
+</li>
+</ul>
+</div>
+<h2 id="1">=== CONFIG ===</h2>
+<pre class="codeinput">fname_ev    = <span class="string">'NSW_RefYear_2023_STEP_CHANGE_POE10_EV.csv'</span>;
+fname_evvpp = <span class="string">'NSW_RefYear_2023_STEP_CHANGE_POE10_EVVPP.csv'</span>;
+
+<span class="comment">% Years to plot</span>
+years = [2024 2025 2030 2035 2040 2045 2050];
+</pre>
+<h2 id="2">=== LOAD AND EXPAND FUNCTION ===</h2>
+<pre class="codeinput">
+<span class="keyword">function</span> [timeVec, powerVec] = load_trace(filename)
+    T = readtable(filename);
+    dates = datetime(T{:,1}, T{:,2}, T{:,3}); <span class="comment">% Year, Month, Day</span>
+    numDays = height(T);
+    hoursPerDay = 24;
+
+    timeVec = NaT(numDays*hoursPerDay,1);
+    powerVec = zeros(numDays*hoursPerDay,1);
+
+    idx = 1;
+    <span class="keyword">for</span> d = 1:numDays
+        <span class="keyword">for</span> h = 1:hoursPerDay
+            timeVec(idx) = dates(d) + hours(h-1);
+            powerVec(idx) = T{d, 3+h}; <span class="comment">% col 4 = hour 1</span>
+            idx = idx + 1;
+        <span class="keyword">end</span>
+    <span class="keyword">end</span>
+<span class="keyword">end</span>
+</pre>
+<h2 id="3">=== LOAD BOTH FILES ONCE ===</h2>
+<pre class="codeinput">[time_ev_all, val_ev_all] = load_trace(fname_ev);
+[time_evvpp_all, val_evvpp_all] = load_trace(fname_evvpp);
+</pre>
+<h2 id="4">=== LOOP OVER YEARS ===</h2>
+<pre class="codeinput">
+<span class="keyword">for</span> y = years
+    week_start = datetime(y,7,1);
+    week_end   = datetime(y,7,7,23,0,0);
+
+    <span class="comment">% --- filter to 1-week window ---</span>
+    mask_ev    = (time_ev_all &gt;= week_start) &amp; (time_ev_all &lt;= week_end);
+    mask_evvpp = (time_evvpp_all &gt;= week_start) &amp; (time_evvpp_all &lt;= week_end);
+
+    t_ev    = time_ev_all(mask_ev);
+    p_ev    = val_ev_all(mask_ev);
+    t_evvpp = time_evvpp_all(mask_evvpp);
+    p_evvpp = val_evvpp_all(mask_evvpp);
+
+    <span class="comment">% --- align and compute sum ---</span>
+    common_t = intersect(t_ev, t_evvpp);
+    [~, idx_ev] = ismember(common_t, t_ev);
+    [~, idx_evvpp] = ismember(common_t, t_evvpp);
+    p_sum = p_ev(idx_ev) + p_evvpp(idx_evvpp);
+
+    <span class="comment">% --- plot ---</span>
+    figure(<span class="string">'Color'</span>,<span class="string">'w'</span>,<span class="string">'Position'</span>,[100 100 900 700])
+
+    subplot(3,1,1)
+    plot(t_ev, p_ev, <span class="string">'b'</span>, <span class="string">'LineWidth'</span>,1.2)
+    title(sprintf(<span class="string">'EV Fleet Trace (VIC) &ndash; %d'</span>, y))
+    ylabel(<span class="string">'Power (MW)'</span>)
+    grid <span class="string">on</span>
+    xlim([week_start week_end])
+
+    subplot(3,1,2)
+    plot(t_evvpp, p_evvpp, <span class="string">'r'</span>, <span class="string">'LineWidth'</span>,1.2)
+    title(sprintf(<span class="string">'EVVPP Fleet Trace (VIC) &ndash; %d'</span>, y))
+    ylabel(<span class="string">'Power (MW)'</span>)
+    grid <span class="string">on</span>
+    xlim([week_start week_end])
+
+    subplot(3,1,3)
+    plot(common_t, p_sum, <span class="string">'k'</span>, <span class="string">'LineWidth'</span>,1.5)
+    title(sprintf(<span class="string">'Total Fleet Power (EV + EVVPP) &ndash; %d'</span>, y))
+    ylabel(<span class="string">'Power (MW)'</span>)
+    xlabel(<span class="string">'Time'</span>)
+    grid <span class="string">on</span>
+    xlim([week_start week_end])
+
+    <span class="comment">% optional: save figure automatically</span>
+    saveas(gcf, sprintf(<span class="string">'VIC_EV_Traces_%d.png'</span>, y))
+<span class="keyword">end</span>
+</pre>
+<img vspace="5" hspace="5" src="comparingTrace_01.png" alt=""> <img vspace="5" hspace="5" src="comparingTrace_02.png" alt=""> <img vspace="5" hspace="5" src="comparingTrace_03.png" alt=""> <img vspace="5" hspace="5" src="comparingTrace_04.png" alt=""> <img vspace="5" hspace="5" src="comparingTrace_05.png" alt=""> <img vspace="5" hspace="5" src="comparingTrace_06.png" alt=""> <img vspace="5" hspace="5" src="comparingTrace_07.png" alt=""> <p class="footer">
+<br>
+<a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2024a</a>
+<br>
+</p>
+</div>
+<!--
+##### SOURCE BEGIN #####
+%% === CONFIG ===
+fname_ev    = 'NSW_RefYear_2023_STEP_CHANGE_POE10_EV.csv';
+fname_evvpp = 'NSW_RefYear_2023_STEP_CHANGE_POE10_EVVPP.csv';
+
+% Years to plot
+years = [2024 2025 2030 2035 2040 2045 2050];
+
+%% === LOAD AND EXPAND FUNCTION ===
+function [timeVec, powerVec] = load_trace(filename)
+    T = readtable(filename);
+    dates = datetime(T{:,1}, T{:,2}, T{:,3}); % Year, Month, Day
+    numDays = height(T);
+    hoursPerDay = 24;
+
+    timeVec = NaT(numDays*hoursPerDay,1);
+    powerVec = zeros(numDays*hoursPerDay,1);
+
+    idx = 1;
+    for d = 1:numDays
+        for h = 1:hoursPerDay
+            timeVec(idx) = dates(d) + hours(h-1);
+            powerVec(idx) = T{d, 3+h}; % col 4 = hour 1
+            idx = idx + 1;
+        end
+    end
+end
+
+%% === LOAD BOTH FILES ONCE ===
+[time_ev_all, val_ev_all] = load_trace(fname_ev);
+[time_evvpp_all, val_evvpp_all] = load_trace(fname_evvpp);
+
+%% === LOOP OVER YEARS ===
+for y = years
+    week_start = datetime(y,7,1);
+    week_end   = datetime(y,7,7,23,0,0);
+
+    % REPLACE_WITH_DASH_DASH- filter to 1-week window REPLACE_WITH_DASH_DASH-
+    mask_ev    = (time_ev_all >= week_start) & (time_ev_all <= week_end);
+    mask_evvpp = (time_evvpp_all >= week_start) & (time_evvpp_all <= week_end);
+
+    t_ev    = time_ev_all(mask_ev);
+    p_ev    = val_ev_all(mask_ev);
+    t_evvpp = time_evvpp_all(mask_evvpp);
+    p_evvpp = val_evvpp_all(mask_evvpp);
+
+    % REPLACE_WITH_DASH_DASH- align and compute sum REPLACE_WITH_DASH_DASH-
+    common_t = intersect(t_ev, t_evvpp);
+    [~, idx_ev] = ismember(common_t, t_ev);
+    [~, idx_evvpp] = ismember(common_t, t_evvpp);
+    p_sum = p_ev(idx_ev) + p_evvpp(idx_evvpp);
+
+    % REPLACE_WITH_DASH_DASH- plot REPLACE_WITH_DASH_DASH-
+    figure('Color','w','Position',[100 100 900 700])
+    
+    subplot(3,1,1)
+    plot(t_ev, p_ev, 'b', 'LineWidth',1.2)
+    title(sprintf('EV Fleet Trace (VIC) – %d', y))
+    ylabel('Power (MW)')
+    grid on
+    xlim([week_start week_end])
+
+    subplot(3,1,2)
+    plot(t_evvpp, p_evvpp, 'r', 'LineWidth',1.2)
+    title(sprintf('EVVPP Fleet Trace (VIC) – %d', y))
+    ylabel('Power (MW)')
+    grid on
+    xlim([week_start week_end])
+
+    subplot(3,1,3)
+    plot(common_t, p_sum, 'k', 'LineWidth',1.5)
+    title(sprintf('Total Fleet Power (EV + EVVPP) – %d', y))
+    ylabel('Power (MW)')
+    xlabel('Time')
+    grid on
+    xlim([week_start week_end])
+
+    % optional: save figure automatically
+    saveas(gcf, sprintf('VIC_EV_Traces_%d.png', y))
+end
+
+##### SOURCE END #####
+-->
+</body>
+</html>
